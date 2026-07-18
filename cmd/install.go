@@ -1,0 +1,333 @@
+package cmd
+
+import (
+	"bufio"
+	"fmt"
+	"os"
+	"strings"
+	"time"
+
+	"github.com/adaptive-scale/clawx/internal/agent"
+	"github.com/adaptive-scale/clawx/internal/config"
+	"github.com/adaptive-scale/clawx/internal/db"
+	"github.com/adaptive-scale/clawx/internal/deps"
+	execlog "github.com/adaptive-scale/clawx/internal/log"
+	"github.com/adaptive-scale/clawx/internal/pkg"
+	"github.com/adaptive-scale/clawx/internal/prompt"
+	"github.com/adaptive-scale/clawx/internal/registry"
+	"github.com/spf13/cobra"
+)
+
+var installCmd = &cobra.Command{
+	Use:   "install <package-name>[@version]",
+	Short: "Fetch, verify, and execute a package with the configured agent",
+	Long: `Install and run a Clawx package.
+
+The package markdown is fetched from the registry, its SHA256 is verified,
+you are shown an approval prompt listing required tools and env vars, then
+the package is executed via the agent CLI selected by CLAWX_PROVIDER
+(default: claude; also supported: codex, opencode).
+
+Optionally pin a specific version: clawx install kubectl-helper@1.2.0
+
+Set CLAWX_INSTALL_IDS=1 to generate and persist a unique ID per installation.`,
+	Args: cobra.ExactArgs(1),
+	RunE: func(cmd *cobra.Command, args []string) error {
+		nameArg := args[0]
+		userPrompt, _ := cmd.Flags().GetString("prompt")
+		paramFlags, _ := cmd.Flags().GetStringArray("param")
+		nonInteractive, _ := cmd.Flags().GetBool("yes")
+
+		// Parse --param key=value flags into a map
+		providedParams := make(map[string]string)
+		for _, pf := range paramFlags {
+			k, v, err := pkg.ParseParamArg(pf)
+			if err != nil {
+				return err
+			}
+			providedParams[k] = v
+		}
+
+		// Parse name@version
+		name, version := parseNameVersion(nameArg)
+
+		// Load config and fetch registry indexes
+		cfg, err := config.Load()
+		if err != nil {
+			return err
+		}
+		if len(cfg.Registries) == 0 {
+			return fmt.Errorf("no registries configured — add one with: clawx add <url>")
+		}
+
+		fmt.Printf("Searching for package %q...\n", name)
+		indexes, errs := registry.FetchAll(cfg, false)
+		for _, e := range errs {
+			fmt.Fprintf(os.Stderr, "warning: %v\n", e)
+		}
+
+		// Load installed DB early so dep resolution can check what's already installed
+		installedDB, err := db.Load()
+		if err != nil {
+			return err
+		}
+
+		// --- Auto-dependency resolution ---
+		resolver := deps.New(indexes, installedDB)
+		missingDeps, err := resolver.Resolve(name)
+		if err != nil {
+			return err
+		}
+		if len(missingDeps) > 0 {
+			fmt.Fprintf(os.Stderr, "\nThis package requires %d uninstalled dependenc%s:\n",
+				len(missingDeps), pluralSuffix(len(missingDeps), "y", "ies"))
+			fmt.Fprint(os.Stderr, deps.PrintTree(missingDeps))
+			fmt.Fprintf(os.Stderr, "\nInstall %d missing dependenc%s? [y/N]: ",
+				len(missingDeps), pluralSuffix(len(missingDeps), "y", "ies"))
+			_ = os.Stderr.Sync()
+
+			reader := bufio.NewReader(os.Stdin)
+			line, _ := reader.ReadString('\n')
+			if strings.TrimSpace(strings.ToLower(line)) != "y" {
+				return fmt.Errorf("missing dependencies — install them first or approve auto-install above")
+			}
+
+			for _, depName := range missingDeps {
+				fmt.Printf("\n── Installing dependency: %s ──\n", depName)
+				if err := execInstall(depName, "", indexes, installedDB); err != nil {
+					return fmt.Errorf("failed to install dependency %q: %w", depName, err)
+				}
+				// Reload so subsequent steps reflect what we just installed
+				installedDB, err = db.Load()
+				if err != nil {
+					return err
+				}
+			}
+		}
+
+		entry, registryURL, err := registry.FindPackage(indexes, name, version)
+		if err != nil {
+			return err
+		}
+
+		// Fetch raw bytes
+		fmt.Printf("Fetching %s...\n", entry.PackageURL)
+		raw, err := pkg.FetchRaw(entry.PackageURL)
+		if err != nil {
+			return err
+		}
+
+		// SHA256 verification — hard fail on mismatch
+		actualSHA := pkg.Sum(raw)
+		if err := pkg.Verify(raw, entry.SHA256); err != nil {
+			return fmt.Errorf("SHA256 mismatch for %s — aborting\n  expected: %s\n  actual:   %s",
+				name, entry.SHA256, actualSHA)
+		}
+
+		// Parse front matter
+		p, err := pkg.Parse(raw)
+		if err != nil {
+			return fmt.Errorf("invalid package format: %w", err)
+		}
+		p.SourceURL = entry.PackageURL
+
+		// Resolve parameters (apply defaults, prompt for missing required in interactive mode)
+		resolvedParams, err := pkg.ResolveParams(p.Meta.Params, providedParams, !nonInteractive)
+		if err != nil {
+			return err
+		}
+
+		// Check env vars
+		envStatus := make(map[string]bool)
+		for _, v := range p.Meta.EnvRequired {
+			envStatus[v] = os.Getenv(v) != ""
+		}
+
+		// Check dependencies (installedDB already loaded above)
+		depStatus := make(map[string]bool)
+		for _, dep := range p.Meta.DependsOn {
+			_, ok := db.Get(installedDB, dep)
+			depStatus[dep] = ok
+		}
+
+		// Select provider (claude, codex, opencode) before approval so the
+		// prompt can name the agent the user is approving.
+		prov, err := agent.Get()
+		if err != nil {
+			return err
+		}
+
+		// Show approval prompt
+		approved, err := prompt.Show(prompt.ApprovalRequest{
+			Package:      p,
+			EnvStatus:    envStatus,
+			DepStatus:    depStatus,
+			Params:       resolvedParams,
+			RegistryURL:  registryURL,
+			ExpectedSHA:  entry.SHA256,
+			ActualSHA:    actualSHA,
+			AutoApprove:  nonInteractive,
+			ProviderName: prov.Name(),
+		})
+		if err != nil {
+			return err
+		}
+		if !approved {
+			fmt.Println("Installation cancelled.")
+			return nil
+		}
+
+		// Generate install ID if enabled
+		var installID string
+		if pkg.InstallIDEnabled() {
+			installID = pkg.NewInstallID()
+		}
+
+		fmt.Printf("\nRunning %s with %s...\n\n", p.Meta.Name, prov.Name())
+		exitCode, durationMs, err := prov.Run(p, resolvedParams, userPrompt)
+		if err != nil {
+			return fmt.Errorf("execution failed: %w", err)
+		}
+
+		// Persist installed record
+		record := pkg.InstalledRecord{
+			Name:         p.Meta.Name,
+			Version:      p.Meta.Version,
+			SHA256:       actualSHA,
+			SourceURL:    entry.PackageURL,
+			InstalledAt:  time.Now().UTC(),
+			AllowedTools: p.Meta.AllowedTools,
+			InstallID:    installID,
+		}
+		db.Put(installedDB, record)
+		if err := db.Save(installedDB); err != nil {
+			fmt.Fprintf(os.Stderr, "warning: could not save installed DB: %v\n", err)
+		}
+
+		// Append execution log
+		outcome := "success"
+		if exitCode != 0 {
+			outcome = fmt.Sprintf("exit_%d", exitCode)
+		}
+		_ = outcome // used in future history display
+		_ = execlog.Append(&pkg.ExecutionLogEntry{
+			Timestamp:   time.Now().UTC(),
+			PackageName: p.Meta.Name,
+			Version:     p.Meta.Version,
+			SHA256:      actualSHA,
+			ExitCode:    exitCode,
+			DurationMs:  durationMs,
+			Approved:    true,
+			UserPrompt:  userPrompt,
+			InstallID:   installID,
+		})
+
+		// Print summary
+		fmt.Printf("\n────────────────────────────────────────\n")
+		fmt.Printf("Package: %s %s\n", p.Meta.Name, p.Meta.Version)
+		fmt.Printf("Duration: %.1fs\n", float64(durationMs)/1000)
+		fmt.Printf("Exit code: %d\n", exitCode)
+		if installID != "" {
+			fmt.Printf("Install ID: %s\n", installID)
+		}
+
+		os.Exit(exitCode)
+		return nil
+	},
+}
+
+func init() {
+	installCmd.Flags().String("prompt", "", "optional user message to append to the package prompt")
+	installCmd.Flags().StringArrayP("param", "p", nil, "package parameter in key=value form (repeatable)")
+	installCmd.Flags().BoolP("yes", "y", false, "auto-approve the install prompt (non-interactive)")
+}
+
+func parseNameVersion(arg string) (name, version string) {
+	parts := strings.SplitN(arg, "@", 2)
+	if len(parts) == 2 {
+		return parts[0], parts[1]
+	}
+	return parts[0], ""
+}
+
+// pluralSuffix returns singular or plural form based on n.
+func pluralSuffix(n int, singular, plural string) string {
+	if n == 1 {
+		return singular
+	}
+	return plural
+}
+
+// execInstall performs a non-interactive, auto-approved install of a dependency.
+// It fetches, verifies, parses, and runs the package, then persists the record.
+func execInstall(name, version string, indexes map[string]*pkg.RegistryIndex, installedDB *pkg.InstalledDB) error {
+	entry, _, err := registry.FindPackage(indexes, name, version)
+	if err != nil {
+		return err
+	}
+
+	raw, err := pkg.FetchRaw(entry.PackageURL)
+	if err != nil {
+		return err
+	}
+
+	actualSHA := pkg.Sum(raw)
+	if err := pkg.Verify(raw, entry.SHA256); err != nil {
+		return fmt.Errorf("SHA256 mismatch for %s: expected %s, got %s", name, entry.SHA256, actualSHA)
+	}
+
+	p, err := pkg.Parse(raw)
+	if err != nil {
+		return fmt.Errorf("invalid package format: %w", err)
+	}
+	p.SourceURL = entry.PackageURL
+
+	// Resolve params using defaults only (no interactive prompts for auto-installed deps)
+	resolvedParams, err := pkg.ResolveParams(p.Meta.Params, nil, false)
+	if err != nil {
+		return err
+	}
+
+	var installID string
+	if pkg.InstallIDEnabled() {
+		installID = pkg.NewInstallID()
+	}
+
+	provider, err := agent.Get()
+	if err != nil {
+		return err
+	}
+	fmt.Printf("Running %s with %s...\n\n", p.Meta.Name, provider.Name())
+	exitCode, durationMs, err := provider.Run(p, resolvedParams, "")
+	if err != nil {
+		return fmt.Errorf("execution failed: %w", err)
+	}
+
+	record := pkg.InstalledRecord{
+		Name:         p.Meta.Name,
+		Version:      p.Meta.Version,
+		SHA256:       actualSHA,
+		SourceURL:    entry.PackageURL,
+		InstalledAt:  time.Now().UTC(),
+		AllowedTools: p.Meta.AllowedTools,
+		InstallID:    installID,
+	}
+	db.Put(installedDB, record)
+	if err := db.Save(installedDB); err != nil {
+		fmt.Fprintf(os.Stderr, "warning: could not save installed DB: %v\n", err)
+	}
+
+	_ = execlog.Append(&pkg.ExecutionLogEntry{
+		Timestamp:   time.Now().UTC(),
+		PackageName: p.Meta.Name,
+		Version:     p.Meta.Version,
+		SHA256:      actualSHA,
+		ExitCode:    exitCode,
+		DurationMs:  durationMs,
+		Approved:    true,
+		InstallID:   installID,
+	})
+
+	fmt.Printf("\nDependency %s installed (exit %d, %.1fs)\n", p.Meta.Name, exitCode, float64(durationMs)/1000)
+	return nil
+}

@@ -1,0 +1,20 @@
+packages:
+  - name: hello-world
+    version: 1.0.0
+    description: A simple hello world package to verify clawx is working
+    package_url: http://localhost:8080/packages/hello-world.md
+    sha256: 34027aaceb2ab910dc4b964f3581e67dc17f773d5ec319b04ef86fd8689bc558
+
+  - name: system-info
+    version: 1.0.0
+    description: Displays system information including OS, CPU, memory, and disk usage
+    package_url: http://localhost:8080/packages/system-info.md
+    sha256: eef8f8662efada72af523e4b6a28c7e80c67a1a8f7fec7c6cccdd840fa260c18
+    depends_on:
+      - hello-world
+
+  - name: setup-project
+    version: 1.0.0
+    description: Scaffold a new project with configurable language and test framework
+    package_url: http://localhost:8080/packages/setup-project.md
+    sha256: ""

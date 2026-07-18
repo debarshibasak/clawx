@@ -1,0 +1,16 @@
+name: demo-pipeline
+steps:
+  - package: hello-world
+    name: "Verify setup"
+
+  - package: system-info
+    name: "Collect diagnostics"
+    on_success_only: true
+
+  - package: setup-project
+    name: "Scaffold example project"
+    on_success_only: true
+    params:
+      project_name: clawx-demo
+      language: go
+      with_tests: "true"

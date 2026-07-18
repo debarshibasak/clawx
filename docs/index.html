@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>clawx — a package manager whose runtime is an agent</title>
+  <meta name="description" content="Clawx is an agent-driven package manager. Packages are markdown files with YAML front matter, verified by SHA256, approved by you, and executed via your agent CLI of choice." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%239B2D1F' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M2 22 L13 4'/%3E%3Cpath d='M7 22 L18 4'/%3E%3Cpath d='M12 22 L23 4'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <nav class="topnav">
+    <a class="brand" href="#top">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M2 22 L13 4" />
+          <path d="M7 22 L18 4" />
+          <path d="M12 22 L23 4" />
+        </svg>
+      </span>
+      clawx
+    </a>
+    <div class="topnav__edition">Vol. 01 — Edition mmxxvi</div>
+    <div class="topnav__links">
+      <a href="#how">how_it_works</a>
+      <a href="#format">format</a>
+      <a href="#providers">providers</a>
+      <a href="#cli">cli</a>
+      <a class="topnav__cta" href="https://github.com/adaptive-scale/clawx" target="_blank" rel="noopener">github&nbsp;↗</a>
+    </div>
+  </nav>
+
+  <main>
+    <header class="hero" id="top">
+      <div class="hero__rail">
+        <span>§ 001</span>
+        <span class="hero__rail-dot">●</span>
+        <span>An agent-runtime package manager</span>
+        <span class="hero__rail-spacer"></span>
+        <span>SHA<sub>256</sub>&nbsp;verified · human approved</span>
+      </div>
+
+      <h1 class="hero__title">
+        Install <em>agents</em><br />
+        like <span class="hero__under">packages</span>.
+      </h1>
+
+      <div class="hero__columns">
+        <p class="hero__lede">
+          A package is a markdown file. A registry is a GitHub repo or an HTTP
+          server. Every install <span class="hl">fetches</span>,
+          <span class="hl">verifies&nbsp;<code>SHA256</code></span>,
+          <span class="hl">prompts you for approval</span>, then
+          <span class="hl">executes</span> via the agent CLI of your choosing —
+          <code>claude</code>, <code>codex</code>, or <code>opencode</code>.
+        </p>
+
+        <aside class="hero__providers" aria-label="Runtime providers">
+          <span class="caps">runtime providers</span>
+          <ul>
+            <li>
+              <b>claude</b>
+              <span>tool boundary enforced at subprocess</span>
+            </li>
+            <li>
+              <b>codex</b>
+              <span>tool boundary delegated to codex sandbox</span>
+            </li>
+            <li>
+              <b>opencode</b>
+              <span>tool boundary delegated to opencode config</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="hero__terminal" aria-label="Example clawx install session">
+        <div class="terminal__frame">
+          <div class="terminal__bar">
+            <span>~/projects</span>
+            <span class="terminal__bar-meta">zsh — clawx — 92×24</span>
+          </div>
+          <pre class="terminal__body"><code><span class="t-prompt">$</span> <span class="t-cmd">clawx install setup-project --param project_name=atlas</span>
+<span class="t-dim">→ fetching index.yaml from github.com/adaptive-scale/clawx-registry</span>
+<span class="t-dim">→ resolved setup-project@1.0.0 (1 dependency satisfied)</span>
+<span class="t-ok">✓ sha256 verified</span> <span class="t-dim">bc4f3e&hellip;a8d29c</span>
+
+<span class="t-rule">────────────────────────────  approval  ────────────────────────────</span>
+  <span class="t-key">package </span> setup-project@1.0.0
+  <span class="t-key">provider</span> claude       <span class="t-dim">(allowed_tools enforced at subprocess)</span>
+  <span class="t-key">tools   </span> bash
+  <span class="t-key">params  </span> project_name=atlas, language=go, with_tests=true
+<span class="t-rule">────────────────────────────────────────────────────────────────────</span>
+
+<span class="t-cmd">Proceed? [Y/n] </span><span class="cursor">▌</span></code></pre>
+        </div>
+      </div>
+    </header>
+
+    <section class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>MARKDOWN PACKAGES</span><i>✕</i>
+        <span>SHA-256 VERIFIED</span><i>✕</i>
+        <span>HUMAN APPROVED</span><i>✕</i>
+        <span>AGENT EXECUTED</span><i>✕</i>
+        <span>NDJSON LOGGED</span><i>✕</i>
+        <span>NO CODE GENERATION</span><i>✕</i>
+        <span>NO COMPILE STEP</span><i>✕</i>
+        <span>MARKDOWN PACKAGES</span><i>✕</i>
+        <span>SHA-256 VERIFIED</span><i>✕</i>
+        <span>HUMAN APPROVED</span><i>✕</i>
+        <span>AGENT EXECUTED</span><i>✕</i>
+        <span>NDJSON LOGGED</span><i>✕</i>
+        <span>NO CODE GENERATION</span><i>✕</i>
+        <span>NO COMPILE STEP</span><i>✕</i>
+      </div>
+    </section>
+
+    <section class="how" id="how">
+      <div class="section-head">
+        <span class="section-num">§ 002</span>
+        <h2>The install pipeline.</h2>
+        <p>
+          Four governed steps stand between a registry entry and your shell.
+          Every <code>clawx install</code> runs the same path; nothing is a
+          shortcut.
+        </p>
+      </div>
+
+      <ol class="pipeline">
+        <li class="pipeline__step">
+          <span class="pipeline__num">01</span>
+          <h3>Fetch</h3>
+          <p>
+            The CLI loads <code>~/.clawx/config.json</code>, then concurrently
+            pulls each registry's <code>index.yaml</code> through a TTL-based
+            on-disk cache. <code>github.com/owner/repo</code> URLs normalize to
+            <code>raw.githubusercontent.com/owner/repo/main</code>.
+          </p>
+        </li>
+        <li class="pipeline__step">
+          <span class="pipeline__num">02</span>
+          <h3>Verify</h3>
+          <p>
+            The package markdown is downloaded, line endings normalized so SHAs
+            match across platforms, and its computed <code>SHA256</code> is
+            compared against the registry entry. A mismatch is a hard fail.
+          </p>
+        </li>
+        <li class="pipeline__step">
+          <span class="pipeline__num">03</span>
+          <h3>Approve</h3>
+          <p>
+            An interactive prompt lists required env vars, declared
+            <code>allowed_tools</code>, dependency status, resolved params, and
+            the selected provider — so you know exactly which agent you're
+            authorizing, and to do what.
+          </p>
+        </li>
+        <li class="pipeline__step">
+          <span class="pipeline__num">04</span>
+          <h3>Execute</h3>
+          <p>
+            The provider invokes its agent CLI with the markdown body as the
+            system prompt. The install is recorded in
+            <code>installed.json</code> and an NDJSON line is appended to
+            <code>execution.log</code>. The CLI exits with the agent's exit
+            code.
+          </p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="format" id="format">
+      <div class="section-head">
+        <span class="section-num">§ 003</span>
+        <h2>The package, anatomized.</h2>
+        <p>
+          YAML front matter delimited by <code>---</code>, followed by the
+          markdown body that becomes the agent's system prompt. The
+          <code>name</code> is required. Everything else is optional.
+        </p>
+      </div>
+
+      <div class="manuscript">
+        <div class="manuscript__meta">
+          <div><span>file</span>setup-project.md</div>
+          <div><span>version</span>1.0.0</div>
+          <div><span>sha256</span>bc4f3e…a8d29c</div>
+          <div><span>provider</span>claude</div>
+        </div>
+
+        <div class="manuscript__body">
+<pre><code><span class="m-rule">---</span>
+<span class="m-key">name</span><span class="m-punc">:</span> setup-project
+<span class="m-key">version</span><span class="m-punc">:</span> 1.0.0
+<span class="m-key">description</span><span class="m-punc">:</span> Scaffold a new project directory
+<span class="m-key">author</span><span class="m-punc">:</span> adaptive-scale
+<span class="m-key">allowed_tools</span><span class="m-punc">:</span>
+  <span class="m-punc">-</span> bash
+<span class="m-key">env_required</span><span class="m-punc">:</span> []
+<span class="m-key">depends_on</span><span class="m-punc">:</span> []
+<span class="m-key">params</span><span class="m-punc">:</span>
+  <span class="m-punc">-</span> name<span class="m-punc">:</span> project_name
+    type<span class="m-punc">:</span> string
+    required<span class="m-punc">:</span> true
+  <span class="m-punc">-</span> name<span class="m-punc">:</span> language
+    type<span class="m-punc">:</span> string
+    default<span class="m-punc">:</span> go
+<span class="m-rule">---</span>
+
+You are scaffolding a new software project.
+Use the bash tool to create the project structure.
+
+1. Create the directory <span class="m-tpl">{{.project_name}}</span>.
+2. Inside it, create a README.md with a heading
+   appropriate for <span class="m-tpl">{{.language}}</span>.
+3. Create a .gitignore appropriate for <span class="m-tpl">{{.language}}</span>.
+4. Print a summary of what was created.
+
+Keep the output concise. Do not install dependencies.</code></pre>
+        </div>
+
+        <aside class="manuscript__notes">
+          <div class="note">
+            <span class="note__caret">↘</span>
+            <p>
+              <b>Front matter.</b> Parsed into the canonical
+              <code>FrontMatter</code> struct. <code>name</code> is the only
+              required field.
+            </p>
+          </div>
+          <div class="note">
+            <span class="note__caret">↘</span>
+            <p>
+              <b>Allowed tools.</b> A security boundary <em>only</em> for the
+              claude provider — forwarded as <code>--allowedTools</code> to
+              the subprocess.
+            </p>
+          </div>
+          <div class="note">
+            <span class="note__caret">↘</span>
+            <p>
+              <b>Typed params.</b> Defaults applied; required params prompt at
+              install time. Resolved values are prepended to the body the
+              agent sees.
+            </p>
+          </div>
+          <div class="note">
+            <span class="note__caret">↘</span>
+            <p>
+              <b>Body.</b> The markdown that follows the second
+              <code>---</code> becomes the agent's system prompt verbatim.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="providers" id="providers">
+      <div class="section-head">
+        <span class="section-num">§ 004</span>
+        <h2>Three runtimes.<br />One contract.</h2>
+        <p>
+          Set <code>CLAWX_PROVIDER</code> to choose the agent. Each provider
+          implements the same <code>Provider</code> interface, but the security
+          model differs at the subprocess boundary.
+        </p>
+      </div>
+
+      <div class="providers__grid">
+        <article class="provider">
+          <header>
+            <span class="provider__num">i.</span>
+            <h3>claude</h3>
+            <span class="provider__tag">default</span>
+          </header>
+          <p>
+            Writes the markdown body to a temp file, passes it via
+            <code>--system-prompt-file</code>, and forwards
+            <code>allowed_tools</code> as <code>--allowedTools</code>.
+          </p>
+          <footer>
+            <span>tool boundary</span><b>subprocess-enforced</b>
+          </footer>
+        </article>
+
+        <article class="provider provider--accent">
+          <header>
+            <span class="provider__num">ii.</span>
+            <h3>codex</h3>
+          </header>
+          <p>
+            Invokes <code>codex exec -</code> and pipes the prompt via stdin.
+            <code>allowed_tools</code> is surfaced in the approval prompt; tool
+            governance is delegated to codex's approval and sandbox modes.
+          </p>
+          <footer>
+            <span>tool boundary</span><b>codex sandbox</b>
+          </footer>
+        </article>
+
+        <article class="provider">
+          <header>
+            <span class="provider__num">iii.</span>
+            <h3>opencode</h3>
+          </header>
+          <p>
+            Invokes <code>opencode run</code> with the prompt via stdin.
+            <code>allowed_tools</code> is surfaced to the user but enforcement
+            happens inside opencode's own configuration.
+          </p>
+          <footer>
+            <span>tool boundary</span><b>opencode config</b>
+          </footer>
+        </article>
+      </div>
+
+      <p class="providers__note">
+        <span class="providers__note-mark">※</span>
+        Adding a provider means implementing the <code>Provider</code>
+        interface, registering it in <code>agent.Get()</code>, and documenting
+        how (or whether) <code>allowed_tools</code> is honored. Keep the
+        asymmetry visible to anyone reviewing a package.
+      </p>
+    </section>
+
+    <section class="cli" id="cli">
+      <div class="section-head">
+        <span class="section-num">§ 005</span>
+        <h2>One binary,<br />nine commands.</h2>
+        <p>
+          The CLI lives behind <code>clawx</code>. Run <code>clawx help</code>
+          for the full surface; the most-used commands are listed below.
+        </p>
+      </div>
+
+      <div class="cli-table-wrap">
+        <table class="cli-table">
+          <thead>
+            <tr>
+              <th>cmd</th>
+              <th>signature</th>
+              <th>does</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>add</td>
+              <td><code>clawx add &lt;url&gt; [--server]</code></td>
+              <td>Register a registry. GitHub repos or clawx HTTP servers.</td>
+            </tr>
+            <tr>
+              <td>list</td>
+              <td><code>clawx list</code></td>
+              <td>List packages from every registered registry.</td>
+            </tr>
+            <tr>
+              <td>install</td>
+              <td><code>clawx install &lt;name&gt;[@version]</code></td>
+              <td>Fetch, verify, approve, execute. The critical path.</td>
+            </tr>
+            <tr>
+              <td>info</td>
+              <td><code>clawx info &lt;name&gt;</code></td>
+              <td>Tool-less agent summary of a package's intent.</td>
+            </tr>
+            <tr>
+              <td>uninstall</td>
+              <td><code>clawx uninstall &lt;name&gt;</code></td>
+              <td>Remove the install record from local state.</td>
+            </tr>
+            <tr>
+              <td>update</td>
+              <td><code>clawx update</code></td>
+              <td>Refresh registry caches.</td>
+            </tr>
+            <tr>
+              <td>history</td>
+              <td><code>clawx history</code></td>
+              <td>Replay the NDJSON execution log.</td>
+            </tr>
+            <tr>
+              <td>server</td>
+              <td><code>clawx server --dir &lt;path&gt;</code></td>
+              <td>Run the registry HTTP server. Index built at request time.</td>
+            </tr>
+            <tr>
+              <td>run</td>
+              <td><code>clawx run &lt;file.md&gt;</code></td>
+              <td>Execute a local package file without a registry.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="start">
+      <div class="section-head">
+        <span class="section-num">§ 006</span>
+        <h2>Begin.</h2>
+        <p>
+          Three steps from a fresh checkout to your first agent-installed
+          package.
+        </p>
+      </div>
+
+      <div class="start__grid">
+        <div class="start__step">
+          <span class="caps">i. build</span>
+          <pre><code>$ git clone https://github.com/\
+    adaptive-scale/clawx
+$ cd clawx
+$ go build -o clawx .</code></pre>
+        </div>
+        <div class="start__step">
+          <span class="caps">ii. add a registry</span>
+          <pre><code>$ ./clawx add \
+    github.com/adaptive-scale/clawx
+$ ./clawx list</code></pre>
+        </div>
+        <div class="start__step">
+          <span class="caps">iii. install</span>
+          <pre><code>$ ./clawx install hello-world
+✓ sha256 verified
+Proceed? [Y/n]</code></pre>
+        </div>
+      </div>
+
+      <div class="start__envs">
+        <span class="caps">environment flags</span>
+        <dl>
+          <div>
+            <dt><code>CLAWX_PROVIDER</code></dt>
+            <dd>Selects the agent CLI: <code>claude</code> (default),
+                <code>codex</code>, <code>opencode</code>.</dd>
+          </div>
+          <div>
+            <dt><code>CLAWX_PROVIDER_BIN</code></dt>
+            <dd>Absolute path override for the agent binary, bypassing
+                <code>$PATH</code> lookup.</dd>
+          </div>
+          <div>
+            <dt><code>CLAWX_INSTALL_IDS=1</code></dt>
+            <dd>Generates and persists a UUID per install, surfaced in
+                <code>installed.json</code> and the execution log.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <div class="colophon__cols">
+      <div>
+        <span class="caps">colophon</span>
+        <p>
+          Set in Instrument Serif and JetBrains Mono. No tracking. No build
+          step. Hand-typeset for adaptive-scale/clawx.
+        </p>
+      </div>
+      <div>
+        <span class="caps">repository</span>
+        <p>
+          <a href="https://github.com/adaptive-scale/clawx" target="_blank" rel="noopener">github.com/adaptive-scale/clawx</a><br />
+          MIT&nbsp;License — pull requests welcome.
+        </p>
+      </div>
+      <div>
+        <span class="caps">edition</span>
+        <p>
+          Vol. 01, mmxxvi.<br />
+          Adaptive&nbsp;Scale &mdash; <span class="colophon__quiet">team@adaptive.live</span>
+        </p>
+      </div>
+    </div>
+    <div class="colophon__claw" aria-hidden="true">
+      <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M30 190 L120 10" />
+        <path d="M70 190 L160 10" />
+        <path d="M110 190 L200 10" />
+      </svg>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
