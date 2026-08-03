@@ -107,12 +107,11 @@ The CLI ships with a built-in default registry — `https://raw.githubuserconten
 
 ### Releases
 
-Releases are cut manually. `make release VERSION=<tag>` cross-compiles the `PLATFORMS` matrix into `dist/` with a `checksums.txt`; publish with:
+Releases are cut manually. `make release VERSION=<tag>` cross-compiles the `PLATFORMS` matrix into `dist/` with a `checksums.txt`, then publishes via `gh`: it creates the GitHub release with generated notes, or — if a release for the tag already exists — uploads the assets to it with `--clobber`. The tag must already exist locally (the target fails fast otherwise):
 
 ```
 git tag -m "clawx <tag>" <tag> && git push origin <tag>
 make release VERSION=<tag>
-gh release create <tag> dist/*.tar.gz dist/checksums.txt --title <tag> --generate-notes
 ```
 
 The `install-clawx` package in `registry/packages/` resolves the latest release through the GitHub API and downloads by asset name, so keep the naming `clawx_<tag>_<os>_<arch>.tar.gz` stable.

@@ -37,8 +37,13 @@ install:
 smoke: build
 	./$(BINARY) server --dir $(FIXTURES) --port $(SERVER_PORT)
 
-# Cross-compile release archives into $(DIST)/ with a checksums file.
+# Cross-compile release archives into $(DIST)/ with a checksums file,
+# then publish them to a GitHub release for the $(VERSION) tag.
 release: test
+	@git rev-parse -q --verify "refs/tags/$(VERSION)" >/dev/null || { \
+		echo "error: tag $(VERSION) does not exist locally."; \
+		echo "create and push it first: git tag -m \"$(BINARY) $(VERSION)\" $(VERSION) && git push origin $(VERSION)"; \
+		exit 1; }
 	rm -rf $(DIST)
 	mkdir -p $(DIST)
 	@for platform in $(PLATFORMS); do \
@@ -51,7 +56,14 @@ release: test
 		rm -rf $$out; \
 	done
 	cd $(DIST) && shasum -a 256 *.tar.gz > checksums.txt
-	@echo "release $(VERSION) written to $(DIST)/"
+	@if gh release view $(VERSION) >/dev/null 2>&1; then \
+		echo "uploading assets to existing GitHub release $(VERSION)"; \
+		gh release upload $(VERSION) $(DIST)/*.tar.gz $(DIST)/checksums.txt --clobber; \
+	else \
+		echo "creating GitHub release $(VERSION)"; \
+		gh release create $(VERSION) $(DIST)/*.tar.gz $(DIST)/checksums.txt --title $(VERSION) --generate-notes; \
+	fi
+	@echo "release $(VERSION) published"
 
 help:
 	@echo "Targets:"
@@ -63,4 +75,4 @@ help:
 	@echo "  clean    - remove built binary"
 	@echo "  install  - go install ."
 	@echo "  smoke    - run registry server on :$(SERVER_PORT) against $(FIXTURES)"
-	@echo "  release  - cross-compile archives + checksums into $(DIST)/"
+	@echo "  release  - cross-compile archives + checksums into $(DIST)/ and upload to a GitHub release"
