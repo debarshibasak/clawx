@@ -28,7 +28,7 @@ End-to-end smoke test against the bundled fixtures in `testdata/`:
 ./clawx install hello-world
 ```
 
-Note: `install` shells out to the agent CLI selected by `CLAWX_PROVIDER` (default: `claude`; also `codex`, `opencode`). The binary is looked up via `PATH` plus a few common install locations; `CLAWX_PROVIDER_BIN` overrides the lookup entirely. See [internal/agent/agent.go](internal/agent/agent.go).
+Note: `install` shells out to the agent CLI selected by `CLAWX_PROVIDER` (default: `claude`; also `codex`, `opencode`, `gemini`, `agy`). The binary is looked up via `PATH` plus a few common install locations; `CLAWX_PROVIDER_BIN` overrides the lookup entirely. See [internal/agent/agent.go](internal/agent/agent.go).
 
 ## Architecture
 
@@ -45,6 +45,8 @@ The agent CLI is abstracted behind a `Provider` interface (`Name`, `Run`, `Summa
 - **claude** ([internal/agent/claude.go](internal/agent/claude.go)) — writes the markdown body to a temp file and passes it via `--system-prompt-file`; `allowed_tools` is forwarded as `--allowedTools`. This is the only provider where `allowed_tools` is enforced at the subprocess boundary.
 - **codex** ([internal/agent/codex.go](internal/agent/codex.go)) — invokes `codex exec -` and pipes the prompt via stdin. `allowed_tools` is **not** forwarded; Codex governs tool access through its own approval/sandbox modes.
 - **opencode** ([internal/agent/opencode.go](internal/agent/opencode.go)) — invokes `opencode run` with the prompt via stdin. `allowed_tools` is **not** forwarded; OpenCode governs tool access via its own config.
+- **gemini** ([internal/agent/gemini.go](internal/agent/gemini.go)) — delivers the markdown body as the system prompt via a temp file pointed to by the `GEMINI_SYSTEM_MD` env var (a full replacement of gemini's built-in prompt); the user prompt goes via `-p`. `allowed_tools` is **not** forwarded; Gemini CLI governs tool access via its own approval modes. Never pass `--yolo`.
+- **agy** ([internal/agent/agy.go](internal/agent/agy.go), alias `antigravity`) — invokes Google's Antigravity CLI with the whole prompt as the `-p` argument (agy documents no system-prompt-file or stdin mode). `allowed_tools` is **not** forwarded; agy governs tool access via its own permission prompts. Never pass `--dangerously-skip-permissions`.
 
 Shared helpers (`writeTempPrompt`, `exitCodeFrom`, the summarization system prompt) live in [internal/agent/common.go](internal/agent/common.go). When adding a new provider, implement the `Provider` interface, register it in `agent.Get()`, and document how (or whether) it honors the declared `allowed_tools`.
 
@@ -82,9 +84,14 @@ Flags: `--fast` (skip the scan and the agent — rank from `installed.json` alon
 
 Everything persisted by the CLI lives under `~/.clawx/`: `config.json` (registries + TTL), `cache/<url-sha>.json` (cached registry indexes with `FetchedAt` + `TTLSeconds`), `cache/repos/` (cloned git-backed registries), `installed.json` (installed records), and `execution.log` (NDJSON execution history). `config.EnsureDirs()` runs as a `PersistentPreRunE` on root so every subcommand sees the dirs.
 
+### Default registry
+
+The CLI ships with a built-in default registry — `https://raw.githubusercontent.com/debarshibasak/clawx/master/registry`, i.e. the [registry/](registry/) directory of this repo served over GitHub raw. `config.Load()` merges it into every loaded config (deduped by URL) so `list`/`install` work with no prior `clawx add`; it is never persisted to `config.json` unless the user adds it explicitly. Opt out with `CLAWX_NO_DEFAULT_REGISTRY=1`. Packages live in `registry/packages/`; after editing one, regenerate `registry/index.yaml` with `go run ./registry/genindex` or installs will fail SHA verification (see [registry/README.md](registry/README.md)).
+
 ### Environment flags
 
-- `CLAWX_PROVIDER` — selects the agent CLI: `claude` (default), `codex`, `opencode`. Unknown values error out at `agent.Get()`.
+- `CLAWX_PROVIDER` — selects the agent CLI: `claude` (default), `codex`, `opencode`, `gemini`, `agy` (alias `antigravity`). Unknown values error out at `agent.Get()`.
+- `CLAWX_NO_DEFAULT_REGISTRY=1` — don't inject the built-in default registry into the loaded config.
 - `CLAWX_PROVIDER_BIN` — absolute path override for the agent binary, bypassing `PATH` and fallback-location lookup.
 - `CLAWX_INSTALL_IDS=1` — generate and persist a UUID per install, surfaced in `InstalledRecord.InstallID` and each execution log entry ([internal/pkg/installid.go](internal/pkg/installid.go)).
 

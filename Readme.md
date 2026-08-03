@@ -8,15 +8,6 @@ prompt, and then executing it by handing the markdown body to an agent CLI as
 its system prompt. There is no code generation and no compilation step — the
 install *is* a governed agent invocation, and every one of them is logged.
 
-```
-clawx install setup-project --param project_name=atlas
-  → fetch index.yaml from the registry
-  → verify sha256
-  → approval prompt (tools, env vars, params, provider)
-  → run the agent
-  → record in ~/.clawx/installed.json + execution.log
-```
-
 ## Install
 
 ```sh
@@ -24,9 +15,9 @@ go build -o clawx .      # or: make build
 go install .             # or: make install
 ```
 
-Clawx shells out to an agent CLI, so you need one of `claude`, `codex` or
-`opencode` on your `PATH`. The default is `claude`; select another with
-`CLAWX_PROVIDER`.
+Clawx shells out to an agent CLI, so you need one of `claude`, `codex`,
+`opencode`, `gemini` or `agy` on your `PATH`. The default is `claude`; select
+another with `CLAWX_PROVIDER`.
 
 ## Quickstart
 
@@ -144,6 +135,8 @@ The agent CLI sits behind a `Provider` interface selected by `CLAWX_PROVIDER`.
 | `claude` (default) | `--system-prompt-file <tmp>` | Forwarded as `--allowedTools` — **enforced at the subprocess boundary**. |
 | `codex` | `codex exec -`, prompt via stdin | Not forwarded; governed by Codex's own approval/sandbox modes. |
 | `opencode` | `opencode run`, prompt via stdin | Not forwarded; governed by OpenCode's own config. |
+| `gemini` | system prompt via `GEMINI_SYSTEM_MD=<tmp>`, user prompt via `-p` | Not forwarded; governed by Gemini CLI's approval modes and settings. |
+| `agy` | `agy -p <prompt>` (Antigravity CLI; alias: `antigravity`) | Not forwarded; governed by agy's own permission prompts. |
 
 That asymmetry matters when reviewing packages: `allowed_tools` is a real
 security boundary only under `claude`. Everywhere else it is disclosure shown in
@@ -157,7 +150,7 @@ flag is passed at all.
 
 | Variable | Effect |
 | --- | --- |
-| `CLAWX_PROVIDER` | Agent CLI: `claude` (default), `codex`, `opencode`. |
+| `CLAWX_PROVIDER` | Agent CLI: `claude` (default), `codex`, `opencode`, `gemini`, `agy`. |
 | `CLAWX_PROVIDER_BIN` | Absolute path to the agent binary, bypassing `PATH` lookup. |
 | `CLAWX_INSTALL_IDS=1` | Generate and persist a UUID per install. |
 
