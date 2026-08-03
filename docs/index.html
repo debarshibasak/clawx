@@ -31,6 +31,7 @@
       <a href="#format">format</a>
       <a href="#providers">providers</a>
       <a href="#cli">cli</a>
+      <a href="#rolladice">rolladice</a>
       <a class="topnav__cta" href="https://github.com/adaptive-scale/clawx" target="_blank" rel="noopener">github&nbsp;↗</a>
     </div>
   </nav>
@@ -333,7 +334,7 @@ Keep the output concise. Do not install dependencies.</code></pre>
     <section class="cli" id="cli">
       <div class="section-head">
         <span class="section-num">§ 005</span>
-        <h2>One binary,<br />nine commands.</h2>
+        <h2>One binary,<br />ten commands.</h2>
         <p>
           The CLI lives behind <code>clawx</code>. Run <code>clawx help</code>
           for the full surface; the most-used commands are listed below.
@@ -371,6 +372,11 @@ Keep the output concise. Do not install dependencies.</code></pre>
               <td>Tool-less agent summary of a package's intent.</td>
             </tr>
             <tr>
+              <td>rolladice</td>
+              <td><code>clawx rolladice [--fast]</code></td>
+              <td>Read the workspace, read the registries, recommend what's next.</td>
+            </tr>
+            <tr>
               <td>uninstall</td>
               <td><code>clawx uninstall &lt;name&gt;</code></td>
               <td>Remove the install record from local state.</td>
@@ -392,17 +398,73 @@ Keep the output concise. Do not install dependencies.</code></pre>
             </tr>
             <tr>
               <td>run</td>
-              <td><code>clawx run &lt;file.md&gt;</code></td>
-              <td>Execute a local package file without a registry.</td>
+              <td><code>clawx run &lt;pipeline.yaml&gt;</code></td>
+              <td>Execute a multi-step pipeline of packages in sequence.</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <section class="start">
+    <section class="cli" id="rolladice">
       <div class="section-head">
         <span class="section-num">§ 006</span>
+        <h2>Roll the dice<br />on what's next.</h2>
+        <p>
+          <code>clawx rolladice</code> reads your workspace — projects,
+          libraries, containers, notable files — reads every registry catalog,
+          and ranks what you don't have yet. Scoring is
+          <span class="hl">deterministic and offline</span>: unmet dependencies
+          outrank packages that build on what you've installed, which outrank
+          workspace matches. Only manifests are opened; <code>.env</code> and
+          your source files are recorded by path and never read.
+        </p>
+      </div>
+
+      <div aria-label="Example clawx rolladice session">
+        <div class="terminal__frame">
+          <div class="terminal__bar">
+            <span>~/src/svc</span>
+            <span class="terminal__bar-meta">zsh — clawx — 92×24</span>
+          </div>
+          <pre class="terminal__body"><code><span class="t-prompt">$</span> <span class="t-cmd">clawx rolladice</span>
+
+  <span class="t-key">Workspace </span> ~/src/svc
+  <span class="t-key">Registries</span> 1 reachable, 6 package(s) in catalog
+
+  Detected:
+    <span class="t-ok">[*]</span> go                 go.mod (github.com/acme/svc)
+    <span class="t-ok">[*]</span> dockerfile         Dockerfile
+    <span class="t-ok">[*]</span> kubernetes         deploy/app.yaml
+    <span class="t-ok">[*]</span> ci:github-actions  .github/workflows/ci.yml
+
+  Roll:
+
+    1. go-ci-setup             v1.0.0     <span class="t-dim">score 72</span>
+       <span class="t-dim">- required by installed analytics</span>
+       <span class="t-dim">- matches your workspace: go, ci</span>
+       <span class="t-cmd">clawx install go-ci-setup</span>
+
+    2. docker-audit            v1.0.0     <span class="t-dim">score 18</span>
+       <span class="t-dim">- matches your workspace: docker, kubernetes</span>
+       <span class="t-cmd">clawx install docker-audit</span>
+
+<span class="t-dim">  Asking claude to weigh in (no tools granted)...</span><span class="cursor">▌</span></code></pre>
+        </div>
+      </div>
+
+      <p class="providers__note">
+        <code>--fast</code> skips both the workspace walk and the agent, ranking
+        purely from what you've already installed — it returns in milliseconds.
+        <code>--no-agent</code> prints the offline shortlist alone. The agent
+        pass, like <code>clawx info</code>, runs with
+        <span class="hl">no tools granted</span>.
+      </p>
+    </section>
+
+    <section class="start">
+      <div class="section-head">
+        <span class="section-num">§ 007</span>
         <h2>Begin.</h2>
         <p>
           Three steps from a fresh checkout to your first agent-installed
