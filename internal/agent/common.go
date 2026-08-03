@@ -21,6 +21,10 @@ const recommendSystemPrompt = "You are a Clawx package advisor. " +
 // prompt from stdin or argv have one, rather than blocking on an empty stdin.
 const recommendUserPrompt = "Recommend what I should install next."
 
+// summarizeUserPrompt fills the same role as recommendUserPrompt for
+// providers that require a non-empty user prompt alongside a system prompt.
+const summarizeUserPrompt = "Summarize what this package will do when executed."
+
 const summarizeSystemPrompt = "You are a package documentation assistant. " +
 	"The user will provide the body of a Clawx package (a markdown file with instructions for an AI agent). " +
 	"Summarize what the package will do when executed: what tasks it performs, what tools it uses, " +

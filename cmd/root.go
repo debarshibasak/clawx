@@ -13,7 +13,7 @@ var rootCmd = &cobra.Command{
 Packages are markdown files with YAML front matter hosted on registries
 (GitHub repos or clawx servers). Clawx verifies SHA256, shows an approval
 prompt, then executes the package via the agent CLI selected by
-CLAWX_PROVIDER (default: claude; also supported: codex, opencode).`,
+CLAWX_PROVIDER (default: claude; also supported: codex, opencode, gemini, agy).`,
 	PersistentPreRunE: func(cmd *cobra.Command, args []string) error {
 		return config.EnsureDirs()
 	},
