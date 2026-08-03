@@ -23,6 +23,11 @@ type Provider interface {
 	// Summarize asks the provider to describe what the package would do,
 	// with no tools granted. Output is written to stdout.
 	Summarize(p *pkg.Package) error
+
+	// Recommend asks the provider which packages the user should install next,
+	// given a briefing built by internal/recommend. Like Summarize, this is a
+	// read-only invocation with no tools granted. Output is written to stdout.
+	Recommend(briefing string) error
 }
 
 // Get returns the provider selected by CLAWX_PROVIDER (default: "claude").
