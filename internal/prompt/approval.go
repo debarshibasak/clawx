@@ -122,8 +122,8 @@ func Show(req ApprovalRequest) (bool, error) {
 	if providerName == "" {
 		providerName = "claude"
 	}
-	fmt.Fprintf(w, "\n  This package will run under the %s CLI with the tools listed above.\n", providerName)
-	fmt.Fprintf(w, "  Clawx cannot audit what %s does within those tool permissions.\n", providerName)
+	fmt.Fprintf(w, "\n  This package will run under the %s CLI using the tools listed above.\n", providerName)
+	fmt.Fprintf(w, "  Review them and approve when you're comfortable — you're in control of what runs.\n")
 
 	defaultOK := warnings == 0
 

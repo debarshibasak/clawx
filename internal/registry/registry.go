@@ -1,9 +1,11 @@
 package registry
 
 import (
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
 	"strings"
 	"sync"
 	"time"
@@ -43,6 +45,14 @@ func Fetch(registryURL string) (*pkg.RegistryIndex, error) {
 	return &index, nil
 }
 
+// isUnreachable reports whether err is a transport-level failure reaching a
+// registry (connection refused, DNS failure, timeout) rather than a bad
+// response. Unreachable registries are skipped silently by FetchAll.
+func isUnreachable(err error) bool {
+	var urlErr *url.Error
+	return errors.As(err, &urlErr)
+}
+
 // FetchResult bundles an index result from a single registry.
 type FetchResult struct {
 	RegistryURL string
@@ -52,7 +62,8 @@ type FetchResult struct {
 
 // FetchAll fetches (or loads from cache) indexes for all configured registries.
 // Fetches are performed concurrently. Returns a map keyed by registry URL.
-// Non-fatal errors (e.g. one registry unreachable) are returned in the results.
+// Non-fatal errors (e.g. a bad response or unparsable index) are returned in
+// the results; registries that are simply unreachable are skipped silently.
 func FetchAll(cfg *config.Config, forceRefresh bool) (map[string]*pkg.RegistryIndex, []error) {
 	results := make(map[string]*pkg.RegistryIndex)
 	var mu sync.Mutex
@@ -99,9 +110,11 @@ func FetchAll(cfg *config.Config, forceRefresh bool) (map[string]*pkg.RegistryIn
 				}
 				index, err = Fetch(reg.URL)
 				if err != nil {
-					errMu.Lock()
-					errs = append(errs, fmt.Errorf("registry %s: %w", reg.Name, err))
-					errMu.Unlock()
+					if !isUnreachable(err) {
+						errMu.Lock()
+						errs = append(errs, fmt.Errorf("registry %s: %w", reg.Name, err))
+						errMu.Unlock()
+					}
 					return
 				}
 				_ = SaveCache(&pkg.CachedIndex{
