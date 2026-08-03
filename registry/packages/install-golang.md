@@ -1,0 +1,27 @@
+---
+name: install-golang
+version: 1.0.0
+description: Install the Go programming language toolchain
+author: debarshibasak
+author_email: debarshi@adaptive.live
+allowed_tools:
+  - bash
+env_required: []
+depends_on: []
+params: []
+---
+
+You are installing Go on the user's machine. Use the bash tool.
+
+1. Check whether Go is already installed by running `go version`. If that succeeds, report the installed version and stop.
+2. Detect the platform with `uname -s`; on Linux also read `/etc/os-release` to identify the distribution.
+3. Install:
+   - macOS: `brew install go`. If Homebrew itself is missing, stop and ask the user to install it from https://brew.sh first.
+   - Debian/Ubuntu: `sudo apt-get update && sudo apt-get install -y golang-go`.
+   - Fedora/RHEL: `sudo dnf install -y golang`.
+   - Any other platform: stop and report that this package does not support it.
+
+   Note: distribution packages may lag the latest Go release; if the user needs the newest version, point them at https://go.dev/dl/ but install the packaged version by default.
+4. Run `go version` again to confirm the installation succeeded and report the installed version.
+
+If an install command fails, report the error output and stop rather than trying unrelated install methods. Do not modify shell profiles or dotfiles.
