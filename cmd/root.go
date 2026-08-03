@@ -105,6 +105,16 @@ func Execute() error {
 }
 
 func init() {
+	// Print the wordmark above the root help ("clawx" with no args, "clawx help",
+	// "clawx --help"), but not above per-subcommand help.
+	defaultHelp := rootCmd.HelpFunc()
+	rootCmd.SetHelpFunc(func(c *cobra.Command, args []string) {
+		if c == rootCmd {
+			writeBanner(c.OutOrStdout())
+		}
+		defaultHelp(c, args)
+	})
+
 	rootCmd.AddCommand(
 		addCmd,
 		listCmd,
