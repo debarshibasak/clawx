@@ -35,19 +35,23 @@ clawx run dockerize
 
 ## Packages
 
-| Package | Description | Depends on |
+The catalog currently holds **351** packages. Browse it with `clawx list`, or
+search it with `clawx search <term>`; [index.yaml](index.yaml) is the
+authoritative listing. Broadly:
+
+| Category | Count | Examples |
 |---|---|---|
-| `git-commit-pro` | Commit message for staged changes | — |
-| `readme-writer` | Generate README.md from the codebase | — |
-| `dockerize` | Dockerfile + .dockerignore | — |
-| `k8s-manifests` | Kubernetes Deployment/Service manifests | `dockerize` |
-| `gitignore-gen` | Create or extend .gitignore | — |
-| `license-adder` | Add a LICENSE file | — |
-| `changelog-gen` | CHANGELOG.md from git history | — |
-| `release-checklist` | Pre-release checklist + version bump | `changelog-gen` |
-| `test-scaffold` | Scaffold missing unit tests | — |
-| `gh-release-notes` | Draft GitHub release notes (needs `GITHUB_TOKEN`) | — |
-| `makefile-gen` | Makefile with standard targets | — |
+| `install-*` — install a tool on this machine | 187 | `install-docker`, `install-ripgrep`, `install-terraform`, `install-dbeaver` |
+| `setup-*` — run a service locally in Docker | 50 | `setup-postgres`, `setup-kafka`, `setup-keycloak`, `setup-qdrant` |
+| Project scaffolding & generators | ~40 | `dockerize`, `k8s-manifests`, `helm-chart-gen`, `gha-go-ci`, `openapi-gen` |
+| Code, test & security audits | ~35 | `code-review-local`, `dead-code-finder`, `secret-scanner`, `threat-model` |
+| Docs & release | ~15 | `readme-writer`, `adr-writer`, `runbook-gen`, `semver-advisor` |
+| Endpoint / MDM management | ~25 | `mdm-enrollment-report`, `device-compliance-report`, `filevault-status-report`, `osquery-inventory-query` |
+
+The endpoint management packages audit the machine they run on — enrollment
+state, disk encryption, firewall, patch level, startup items, trusted
+certificate roots — and are read-only by construction: they report and draft
+plans, they never enroll, wipe, or change a setting.
 
 ## Adding or editing a package
 
