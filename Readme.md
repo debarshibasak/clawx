@@ -10,19 +10,22 @@ install *is* a governed agent invocation, and every one of them is logged.
 
 ## Install
 
-Grab a prebuilt binary from the
-[latest release](https://github.com/debarshibasak/clawx/releases/latest):
+Install the latest release with one command (macOS and Linux):
 
 ```sh
-VERSION=v0.1.0                                    # latest release tag
-OS=$(uname -s | tr '[:upper:]' '[:lower:]')       # darwin | linux
-ARCH=$(uname -m | sed -e 's/x86_64/amd64/' -e 's/aarch64/arm64/')
-curl -fsSL "https://github.com/debarshibasak/clawx/releases/download/${VERSION}/clawx_${VERSION}_${OS}_${ARCH}.tar.gz" | tar xz
-sudo install -m 0755 clawx /usr/local/bin/clawx
+curl -fsSL https://raw.githubusercontent.com/debarshibasak/clawx/master/install.sh | sh
 ```
 
+The script detects your platform, verifies the archive against the release's
+`checksums.txt`, and installs to `/usr/local/bin` (falling back to
+`~/.local/bin`). Pin a version with `CLAWX_VERSION=v0.2.1` or change the
+destination with `CLAWX_INSTALL_DIR`. From a checkout, `make install-latest`
+runs the same script.
+
 Archives for darwin/linux (amd64, arm64) and windows/amd64 ship with every
-release, alongside a `checksums.txt`.
+release, alongside a `checksums.txt` — grab one manually from the
+[releases page](https://github.com/debarshibasak/clawx/releases/latest) if you
+prefer.
 
 Or build from source:
 

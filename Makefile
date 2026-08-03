@@ -6,7 +6,7 @@ VERSION     ?= $(shell git describe --tags --always --dirty)
 DIST        := dist
 PLATFORMS   := darwin/amd64 darwin/arm64 linux/amd64 linux/arm64 windows/amd64
 
-.PHONY: all build test vet tidy fmt clean install smoke release help
+.PHONY: all build test vet tidy fmt clean install install-latest smoke release help
 
 all: build
 
@@ -31,6 +31,10 @@ clean:
 
 install:
 	go install .
+
+# Download and install the latest released binary (verifies checksums.txt).
+install-latest:
+	sh ./install.sh
 
 # Run the bundled registry server for manual end-to-end testing.
 # In another terminal: ./clawx add http://localhost:$(SERVER_PORT) --server
@@ -74,5 +78,6 @@ help:
 	@echo "  fmt      - gofmt -s -w ."
 	@echo "  clean    - remove built binary"
 	@echo "  install  - go install ."
+	@echo "  install-latest - download and install the latest GitHub release via install.sh"
 	@echo "  smoke    - run registry server on :$(SERVER_PORT) against $(FIXTURES)"
 	@echo "  release  - cross-compile archives + checksums into $(DIST)/ and upload to a GitHub release"
