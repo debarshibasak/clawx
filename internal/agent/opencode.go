@@ -56,3 +56,20 @@ func (o *opencodeProvider) Summarize(p *pkg.Package) error {
 	cmd.Stderr = os.Stderr
 	return cmd.Run()
 }
+
+func (o *opencodeProvider) Recommend(briefing string) error {
+	bin, err := findBinary("opencode")
+	if err != nil {
+		return err
+	}
+
+	prompt := recommendSystemPrompt + "\n\n---\n\n" + briefing + "\n\n" + recommendUserPrompt
+
+	// No tool-scoping flag is forwarded; OpenCode's own permission model plus
+	// the system prompt keep this advisory-only.
+	cmd := exec.Command(bin, "run")
+	cmd.Stdin = stringReader(prompt)
+	cmd.Stdout = os.Stdout
+	cmd.Stderr = os.Stderr
+	return cmd.Run()
+}

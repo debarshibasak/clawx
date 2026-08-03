@@ -36,11 +36,11 @@ Clawx is an **agent-driven** "package manager." A package is a markdown file wit
 
 ### Two binaries, one module
 
-Both the CLI and registry server live in the same Go module and are built from [main.go](main.go) → [cmd/root.go](cmd/root.go). Subcommands: `add`, `list`, `install`, `info`, `uninstall`, `update`, `history`, `server`. The `server` subcommand starts the registry HTTP server from [server/server.go](server/server.go), which auto-builds `index.yaml` by scanning `*.md` files in its `--dir` at request time (no on-disk index file is written).
+Both the CLI and registry server live in the same Go module and are built from [main.go](main.go) → [cmd/root.go](cmd/root.go). Subcommands: `add`, `list`, `install`, `info`, `uninstall`, `update`, `history`, `run`, `rolladice`, `server`. The `server` subcommand starts the registry HTTP server from [server/server.go](server/server.go), which auto-builds `index.yaml` by scanning `*.md` files in its `--dir` at request time (no on-disk index file is written).
 
 ### Provider abstraction ([internal/agent/](internal/agent/))
 
-The agent CLI is abstracted behind a `Provider` interface (`Name`, `Run`, `Summarize`) selected at runtime by the `CLAWX_PROVIDER` env var via `agent.Get()` in [internal/agent/agent.go](internal/agent/agent.go). Built-in providers:
+The agent CLI is abstracted behind a `Provider` interface (`Name`, `Run`, `Summarize`, `Recommend`) selected at runtime by the `CLAWX_PROVIDER` env var via `agent.Get()` in [internal/agent/agent.go](internal/agent/agent.go). `Run` executes a package; `Summarize` (used by `info`) and `Recommend` (used by `rolladice`) are read-only invocations with **no tools granted**. Built-in providers:
 
 - **claude** ([internal/agent/claude.go](internal/agent/claude.go)) — writes the markdown body to a temp file and passes it via `--system-prompt-file`; `allowed_tools` is forwarded as `--allowedTools`. This is the only provider where `allowed_tools` is enforced at the subprocess boundary.
 - **codex** ([internal/agent/codex.go](internal/agent/codex.go)) — invokes `codex exec -` and pipes the prompt via stdin. `allowed_tools` is **not** forwarded; Codex governs tool access through its own approval/sandbox modes.
@@ -63,9 +63,20 @@ Shared helpers (`writeTempPrompt`, `exitCodeFrom`, the summarization system prom
 
 The CLI exits with the child agent process's exit code.
 
-### `info` is a separate, tool-less invocation
+### `info` and `rolladice` are separate, tool-less invocations
 
-`Provider.Summarize` is called from [cmd/info.go](cmd/info.go) with a system prompt that explicitly forbids tool use. For the `claude` provider this means **no** `--allowedTools` flag — the zero-tool posture is enforced at the subprocess boundary and is the security contract of `clawx info`. Other providers rely on prompt-level instructions plus their native sandboxing; do not add `--allowedTools` (or the equivalent) to any `Summarize` implementation.
+`Provider.Summarize` is called from [cmd/info.go](cmd/info.go), and `Provider.Recommend` from [cmd/rolladice.go](cmd/rolladice.go), each with a system prompt that explicitly forbids tool use. For the `claude` provider this means **no** `--allowedTools` flag — the zero-tool posture is enforced at the subprocess boundary and is the security contract of both commands. Other providers rely on prompt-level instructions plus their native sandboxing; do not add `--allowedTools` (or the equivalent) to any `Summarize` or `Recommend` implementation.
+
+### `rolladice` (workspace-aware recommendations)
+
+[cmd/rolladice.go](cmd/rolladice.go) answers "what should I install next?" by combining a local workspace scan with the catalogs served by the configured registries:
+
+1. Fetch every registry index (same cached path as `list`) and load `installed.json`.
+2. Unless `--fast`, walk `--dir` (default `.`) via [internal/scan](internal/scan/scan.go), classifying **projects** (ecosystem manifests), **libraries** (parsed from those manifests), **containers** (Dockerfile, compose, Kubernetes, Helm, devcontainer), and **notable files** (CI, IaC, build, test, lint, data, docs). The walk is bounded (depth, file count, per-kind caps) and skips vendored directories. Only manifests are read — `.env` files and source files are recorded by path and never opened.
+3. Turn the report into a signal vocabulary (`scan.Signals`) and rank uninstalled catalog packages with [internal/recommend](internal/recommend/recommend.go). Scoring is deterministic and offline: unmet dependencies of installed packages outrank packages that build on installed ones, which outrank workspace-signal and vocabulary matches. If fewer than `--limit` packages score, the list is topped up alphabetically.
+4. Print the shortlist, then hand a briefing (workspace + installed + catalog + shortlist, built by `recommend.Briefing`) to `Provider.Recommend` for a narrative recommendation.
+
+Flags: `--fast` (skip the scan and the agent — rank from `installed.json` alone, returns in milliseconds), `--no-agent` (print the offline shortlist only), `--dir`, `--refresh`, `--limit`. `internal/scan` and `internal/recommend` are pure functions over their inputs and are covered by unit tests — keep them deterministic so the shortlist never reorders between runs.
 
 ### User state lives in `~/.clawx/`
 

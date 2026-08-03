@@ -62,3 +62,20 @@ func (c *codexProvider) Summarize(p *pkg.Package) error {
 	cmd.Stderr = os.Stderr
 	return cmd.Run()
 }
+
+func (c *codexProvider) Recommend(briefing string) error {
+	bin, err := findBinary("codex")
+	if err != nil {
+		return err
+	}
+
+	prompt := recommendSystemPrompt + "\n\n---\n\n" + briefing + "\n\n" + recommendUserPrompt
+
+	// As in Summarize: no tool-scoping flag exists here, so the no-tools posture
+	// is carried by the system prompt plus Codex's own sandbox.
+	cmd := exec.Command(bin, "exec", "-")
+	cmd.Stdin = stringReader(prompt)
+	cmd.Stdout = os.Stdout
+	cmd.Stderr = os.Stderr
+	return cmd.Run()
+}

@@ -35,5 +35,6 @@ func init() {
 		historyCmd,
 		serverCmd,
 		runCmd,
+		rolladiceCmd,
 	)
 }

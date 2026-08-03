@@ -67,3 +67,27 @@ func (c *claudeProvider) Summarize(p *pkg.Package) error {
 	cmd.Stderr = os.Stderr
 	return cmd.Run()
 }
+
+func (c *claudeProvider) Recommend(briefing string) error {
+	bin, err := findBinary("claude")
+	if err != nil {
+		return err
+	}
+
+	// The briefing goes in the system prompt file rather than argv: it embeds a
+	// whole registry catalog and would otherwise risk ARG_MAX.
+	combined := recommendSystemPrompt + "\n\n---\n\n" + briefing
+	tmp, err := writeTempPrompt("clawx-rolladice-*.md", combined)
+	if err != nil {
+		return err
+	}
+	defer os.Remove(tmp)
+
+	// No --allowedTools: recommending is advisory and gets zero tool access,
+	// enforced at the subprocess boundary exactly as in Summarize.
+	cmd := exec.Command(bin, "--system-prompt-file", tmp, "--print", recommendUserPrompt)
+	cmd.Stdin = os.Stdin
+	cmd.Stdout = os.Stdout
+	cmd.Stderr = os.Stderr
+	return cmd.Run()
+}
