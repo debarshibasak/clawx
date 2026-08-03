@@ -145,6 +145,12 @@ packages:
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-certbot.md
       sha256: a8105aca9405e7d376241c0dd91ac5c82c76b29d0b9d7c3eb0bc3cb08fdebbb7
       depends_on: []
+    - name: install-clawx
+      description: Install or update the clawx binary from the latest GitHub release
+      version: 1.0.0
+      package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-clawx.md
+      sha256: 27a2ee21aa0d2f99254a0a40d009e358a49f319c039523be80c63240ad0e0451
+      depends_on: []
     - name: install-cmake
       description: Install the CMake build system generator
       version: 1.0.0

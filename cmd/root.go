@@ -28,6 +28,7 @@ func init() {
 	rootCmd.AddCommand(
 		addCmd,
 		listCmd,
+		searchCmd,
 		installCmd,
 		infoCmd,
 		uninstallCmd,

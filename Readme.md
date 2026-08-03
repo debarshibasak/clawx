@@ -10,6 +10,22 @@ install *is* a governed agent invocation, and every one of them is logged.
 
 ## Install
 
+Grab a prebuilt binary from the
+[latest release](https://github.com/debarshibasak/clawx/releases/latest):
+
+```sh
+VERSION=v0.1.0                                    # latest release tag
+OS=$(uname -s | tr '[:upper:]' '[:lower:]')       # darwin | linux
+ARCH=$(uname -m | sed -e 's/x86_64/amd64/' -e 's/aarch64/arm64/')
+curl -fsSL "https://github.com/debarshibasak/clawx/releases/download/${VERSION}/clawx_${VERSION}_${OS}_${ARCH}.tar.gz" | tar xz
+sudo install -m 0755 clawx /usr/local/bin/clawx
+```
+
+Archives for darwin/linux (amd64, arm64) and windows/amd64 ship with every
+release, alongside a `checksums.txt`.
+
+Or build from source:
+
 ```sh
 go build -o clawx .      # or: make build
 go install .             # or: make install
@@ -19,17 +35,29 @@ Clawx shells out to an agent CLI, so you need one of `claude`, `codex`,
 `opencode`, `gemini` or `agy` on your `PATH`. The default is `claude`; select
 another with `CLAWX_PROVIDER`.
 
-## Quickstart
+## Install clawx with clawx
 
-Serve the bundled fixtures as a registry, then install from it:
+Already have clawx? It updates itself the way it installs everything else — the
+built-in registry ships an `install-clawx` package that fetches the latest
+release, verifies its checksum, and installs the binary:
 
 ```sh
-./clawx server --dir ./testdata/packages --port 8080   # terminal 1
+clawx install install-clawx
+```
 
-./clawx add http://localhost:8080 --server             # terminal 2
-./clawx list
-./clawx rolladice
-./clawx install hello-world
+Like every install, it goes through the approval prompt first, and the
+execution is logged to `~/.clawx/execution.log`.
+
+## Quickstart
+
+Clawx ships with a built-in default registry (the [registry/](registry/)
+directory of this repo served over GitHub raw), so it works with no setup:
+
+```sh
+clawx list                        # browse the catalog
+clawx info gitignore-gen          # what would this package do?
+clawx install gitignore-gen       # fetch, verify, approve, execute
+clawx rolladice                   # what should I install next?
 ```
 
 ## Commands
@@ -38,6 +66,7 @@ Serve the bundled fixtures as a registry, then install from it:
 | --- | --- | --- |
 | `add` | `clawx add <url> [--server] [--name] [--ref]` | Register a registry: a git repo (default) or a clawx HTTP server. |
 | `list` | `clawx list [--refresh]` | List packages across every configured registry. |
+| `search` | `clawx search <term> [term...] [--refresh]` | Search packages by name and description; multiple terms must all match. |
 | `install` | `clawx install <name>[@version] [-p k=v] [--prompt] [-y]` | Fetch, verify, approve, execute. The critical path. |
 | `info` | `clawx info <name> [--no-summary]` | Package metadata, plus a tool-less agent summary of what it would do. |
 | `rolladice` | `clawx rolladice [--fast] [--dir] [--no-agent] [--limit]` | Scan your workspace and the registries, recommend what to install next. |
@@ -116,7 +145,7 @@ You are a project scaffolding assistant. Use the Input Parameters provided to…
 `depends_on` packages are resolved transitively and installed first,
 non-interactively. Fixtures live in [testdata/packages/](testdata/packages/).
 
-## Registries
+## Add a custom registry
 
 - **git** (default) — `clawx add github.com/owner/repo [--ref main]`. The repo
   is cloned under `~/.clawx/cache/repos/` and the index is built from its `*.md`
@@ -124,7 +153,18 @@ non-interactively. Fixtures live in [testdata/packages/](testdata/packages/).
 - **server** — `clawx add http://host:8080 --server`. Any `clawx server`
   instance, which builds `index.yaml` by scanning its `--dir` at request time.
 
+To try the server flavor against the bundled fixtures:
+
+```sh
+./clawx server --dir ./testdata/packages --port 8080   # terminal 1
+
+./clawx add http://localhost:8080 --server             # terminal 2
+./clawx list
+./clawx install hello-world
+```
+
 Indexes are cached on disk with a TTL (default 1h); `--refresh` bypasses it.
+Opt out of the built-in default registry with `CLAWX_NO_DEFAULT_REGISTRY=1`.
 
 ## Providers
 
@@ -152,6 +192,7 @@ flag is passed at all.
 | --- | --- |
 | `CLAWX_PROVIDER` | Agent CLI: `claude` (default), `codex`, `opencode`, `gemini`, `agy`. |
 | `CLAWX_PROVIDER_BIN` | Absolute path to the agent binary, bypassing `PATH` lookup. |
+| `CLAWX_NO_DEFAULT_REGISTRY=1` | Don't inject the built-in default registry. |
 | `CLAWX_INSTALL_IDS=1` | Generate and persist a UUID per install. |
 
 ## Local state

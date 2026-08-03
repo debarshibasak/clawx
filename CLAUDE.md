@@ -36,7 +36,7 @@ Clawx is an **agent-driven** "package manager." A package is a markdown file wit
 
 ### Two binaries, one module
 
-Both the CLI and registry server live in the same Go module and are built from [main.go](main.go) → [cmd/root.go](cmd/root.go). Subcommands: `add`, `list`, `install`, `info`, `uninstall`, `update`, `history`, `run`, `rolladice`, `server`. The `server` subcommand starts the registry HTTP server from [server/server.go](server/server.go), which auto-builds `index.yaml` by scanning `*.md` files in its `--dir` at request time (no on-disk index file is written).
+Both the CLI and registry server live in the same Go module and are built from [main.go](main.go) → [cmd/root.go](cmd/root.go). Subcommands: `add`, `list`, `search`, `install`, `info`, `uninstall`, `update`, `history`, `run`, `rolladice`, `server`. The `server` subcommand starts the registry HTTP server from [server/server.go](server/server.go), which auto-builds `index.yaml` by scanning `*.md` files in its `--dir` at request time (no on-disk index file is written).
 
 ### Provider abstraction ([internal/agent/](internal/agent/))
 
