@@ -1,7 +1,6 @@
 package server
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
 	"log"
@@ -9,7 +8,6 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
-	"time"
 
 	"github.com/adaptive-scale/clawx/internal/pkg"
 	"gopkg.in/yaml.v3"
@@ -33,10 +31,6 @@ func (s *Server) Start() error {
 	mux.HandleFunc("/index.json", s.handleIndexJSON)
 	mux.HandleFunc("/packages/", s.handlePackageFile)
 	mux.HandleFunc("/health", s.handleHealth)
-
-	// Best-effort registration with the agentkube manager. When the env
-	// fingerprint isn't present (local dev) the loop exits immediately.
-	go runRegistrationLoop(context.Background(), loadRegisterEnv(), s.Dir, 30*time.Second)
 
 	addr := fmt.Sprintf(":%d", s.Port)
 	log.Printf("clawx server listening on %s, serving packages from %s", addr, s.Dir)
