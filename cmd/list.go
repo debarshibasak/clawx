@@ -7,6 +7,7 @@ import (
 	"text/tabwriter"
 
 	"github.com/adaptive-scale/clawx/internal/config"
+	"github.com/adaptive-scale/clawx/internal/pager"
 	"github.com/adaptive-scale/clawx/internal/registry"
 	"github.com/spf13/cobra"
 )
@@ -16,9 +17,16 @@ var listCmd = &cobra.Command{
 	Short: "List packages from all configured registries",
 	Long: `List all packages available across all configured registries.
 
-Use --refresh to bypass the local cache and fetch fresh indexes.`,
+The listing is paged through $PAGER (falling back to less, then more) when it
+is printed to a terminal, so a large catalog is browsable: space or f pages
+forward, b pages back, /<term> searches, and q quits. Piped or redirected
+output is never paged, so 'clawx list | grep k8s' works unchanged.
+
+Use --refresh to bypass the local cache and fetch fresh indexes, and
+--no-pager (or CLAWX_NO_PAGER=1) to print everything at once.`,
 	RunE: func(cmd *cobra.Command, args []string) error {
 		refresh, _ := cmd.Flags().GetBool("refresh")
+		noPager, _ := cmd.Flags().GetBool("no-pager")
 
 		cfg, err := config.Load()
 		if err != nil {
@@ -78,7 +86,10 @@ Use --refresh to bypass the local cache and fetch fresh indexes.`,
 			return rows[i].name < rows[j].name
 		})
 
-		tw := tabwriter.NewWriter(os.Stdout, 0, 0, 2, ' ', 0)
+		out, closePager := pager.New(noPager)
+		defer closePager()
+
+		tw := tabwriter.NewWriter(out, 0, 0, 2, ' ', 0)
 		fmt.Fprintln(tw, "NAME\tVERSION\tDESCRIPTION\tREGISTRY")
 		fmt.Fprintln(tw, "----\t-------\t-----------\t--------")
 		for _, r := range rows {
@@ -90,10 +101,13 @@ Use --refresh to bypass the local cache and fetch fresh indexes.`,
 		}
 		tw.Flush()
 
+		fmt.Fprintf(out, "\n%d package(s). Narrow the list with: clawx search <term>\n", len(rows))
+
 		return nil
 	},
 }
 
 func init() {
 	listCmd.Flags().Bool("refresh", false, "bypass cache and fetch fresh registry indexes")
+	listCmd.Flags().Bool("no-pager", false, "print the full listing instead of paging it through $PAGER")
 }

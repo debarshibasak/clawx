@@ -94,7 +94,7 @@ The agent's final summary is shown only in verbose mode.
 | Command | Signature | Does |
 | --- | --- | --- |
 | `add` | `clawx add <url> [--server] [--name] [--ref]` | Register a registry: a git repo (default) or a clawx HTTP server. |
-| `list` | `clawx list [--refresh]` | List packages across every configured registry. |
+| `list` | `clawx list [--refresh] [--no-pager]` | List packages across every configured registry, paged through `$PAGER` when printed to a terminal. |
 | `search` | `clawx search <term> [term...] [--refresh]` | Search packages by name and description; multiple terms must all match. |
 | `run` | `clawx run <name>[@version] [-p k=v] [--prompt] [--verbose] [-y]` | Fetch, verify, approve, execute. The critical path. Aliased as `install`. |
 | `info` | `clawx info <name> [--no-summary]` | Package metadata, plus a tool-less agent summary of what it would do. |
@@ -223,6 +223,8 @@ flag is passed at all.
 | `CLAWX_PROVIDER_BIN` | Absolute path to the agent binary, bypassing `PATH` lookup. |
 | `CLAWX_NO_DEFAULT_REGISTRY=1` | Don't inject the built-in default registry. |
 | `CLAWX_INSTALL_IDS=1` | Generate and persist a UUID per install. |
+| `CLAWX_NO_PAGER=1` | Never page `clawx list` output, even on a terminal. |
+| `PAGER` | Pager used by `clawx list` (default: `less -FRX`, then `more`). |
 
 ## Local state
 
