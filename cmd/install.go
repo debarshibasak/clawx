@@ -18,25 +18,43 @@ import (
 	"github.com/spf13/cobra"
 )
 
-var installCmd = &cobra.Command{
-	Use:   "install <package-name>[@version]",
-	Short: "Fetch, verify, and execute a package with the configured agent",
-	Long: `Install and run a Clawx package.
+var runCmd = &cobra.Command{
+	Use:     "run <package-name>[@version] | <pipeline.yaml>",
+	Aliases: []string{"install"},
+	Short:   "Fetch, verify, and execute a package with the configured agent",
+	Long: `Run a Clawx package.
 
 The package markdown is fetched from the registry, its SHA256 is verified,
 you are shown an approval prompt listing required tools and env vars, then
 the package is executed via the agent CLI selected by CLAWX_PROVIDER
 (default: claude; also supported: codex, opencode, gemini, agy).
 
-Optionally pin a specific version: clawx install kubectl-helper@1.2.0
+Optionally pin a specific version: clawx run kubectl-helper@1.2.0
+
+If the argument is an existing .yaml/.yml file it is treated as a pipeline and
+executed step by step — the same as: clawx pipeline <file>
+
+Use --verbose to stream the agent's output (its narrative, tool calls, and todo
+list) as the package runs. Without it, clawx shows a single progress line.
+
+"install" is kept as an alias for backward compatibility.
 
 Set CLAWX_INSTALL_IDS=1 to generate and persist a unique ID per installation.`,
 	Args: cobra.ExactArgs(1),
 	RunE: func(cmd *cobra.Command, args []string) error {
 		nameArg := args[0]
+
+		// A pipeline file is dispatched to the pipeline runner so that
+		// `clawx run` covers both a single package and a chain of them.
+		if looksLikePipelineFile(nameArg) {
+			return runPipelineFile(cmd, nameArg)
+		}
 		userPrompt, _ := cmd.Flags().GetString("prompt")
 		paramFlags, _ := cmd.Flags().GetStringArray("param")
 		nonInteractive, _ := cmd.Flags().GetBool("yes")
+		if verbose, _ := cmd.Flags().GetBool("verbose"); verbose {
+			agent.SetVerbose(true)
+		}
 
 		// Parse --param key=value flags into a map
 		providedParams := make(map[string]string)
@@ -237,9 +255,11 @@ Set CLAWX_INSTALL_IDS=1 to generate and persist a unique ID per installation.`,
 }
 
 func init() {
-	installCmd.Flags().String("prompt", "", "optional user message to append to the package prompt")
-	installCmd.Flags().StringArrayP("param", "p", nil, "package parameter in key=value form (repeatable)")
-	installCmd.Flags().BoolP("yes", "y", false, "auto-approve the install prompt (non-interactive)")
+	runCmd.Flags().String("prompt", "", "optional user message to append to the package prompt")
+	runCmd.Flags().StringArrayP("param", "p", nil, "package parameter in key=value form (repeatable)")
+	runCmd.Flags().BoolP("yes", "y", false, "auto-approve the install prompt (non-interactive)")
+	runCmd.Flags().Bool("verbose", false, "stream the agent's output (text, tool calls, todo list) while the package runs")
+	runCmd.Flags().Bool("dry-run", false, "pipeline arguments only: validate every step without executing")
 }
 
 func parseNameVersion(arg string) (name, version string) {

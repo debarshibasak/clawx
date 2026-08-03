@@ -6,7 +6,7 @@ no server process required. Packages live in [packages/](packages/) and
 
 **This is the built-in default registry**: every clawx install merges
 `https://raw.githubusercontent.com/debarshibasak/clawx/master/registry` into
-its config automatically, so `clawx list` and `clawx install <name>` work out
+its config automatically, so `clawx list` and `clawx run <name>` work out
 of the box with no `clawx add`. Set `CLAWX_NO_DEFAULT_REGISTRY=1` to opt out.
 
 ## Using GitHub as the registry
@@ -30,7 +30,7 @@ Then:
 
 ```
 clawx list
-clawx install dockerize
+clawx run dockerize
 ```
 
 ## Packages
@@ -61,7 +61,7 @@ clawx install dockerize
    ```
 
 3. Commit both the package file and `index.yaml`. The index must be
-   regenerated on every content change — `clawx install` hard-fails on a
+   regenerated on every content change — `clawx run` hard-fails on a
    SHA256 mismatch.
 
 Note the `package_url` entries in `index.yaml` point at the `master` branch of

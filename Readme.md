@@ -37,16 +37,16 @@ another with `CLAWX_PROVIDER`.
 
 ## Install clawx with clawx
 
-Already have clawx? It updates itself the way it installs everything else — the
+Already have clawx? It updates itself the way it runs everything else — the
 built-in registry ships an `install-clawx` package that fetches the latest
 release, verifies its checksum, and installs the binary:
 
 ```sh
-clawx install install-clawx
+clawx run install-clawx
 ```
 
-Like every install, it goes through the approval prompt first, and the
-execution is logged to `~/.clawx/execution.log`.
+Like every run, it goes through the approval prompt first, and the execution is
+logged to `~/.clawx/execution.log`.
 
 ## Quickstart
 
@@ -55,10 +55,39 @@ directory of this repo served over GitHub raw), so it works with no setup:
 
 ```sh
 clawx list                        # browse the catalog
+clawx search docker               # find packages by name/description
 clawx info gitignore-gen          # what would this package do?
-clawx install gitignore-gen       # fetch, verify, approve, execute
-clawx rolladice                   # what should I install next?
+clawx run gitignore-gen           # fetch, verify, approve, execute
+clawx rolladice                   # what should I run next?
 ```
+
+`clawx help` prints the full guide — commands, package format, security model,
+environment variables and local state.
+
+## Watching a package run
+
+By default a run prints one live progress line — elapsed time, todo completion
+and the current tool call — and stays quiet otherwise:
+
+```
+⠹ claude · 12s · todos 1/4 · 3 tool calls · Bash: brew install htop
+```
+
+Pass `--verbose` (or set `CLAWX_VERBOSE=1`) to stream the agent's narrative, its
+tool calls and its todo list as they happen:
+
+```
+$ clawx run install-htop --verbose
+
+I'll start by checking whether htop is already installed.
+→ Bash: htop --version
+── todos ──
+  [x] Check for an existing htop
+  [>] Installing htop via Homebrew
+  [ ] Verify the installation
+```
+
+The agent's final summary is shown only in verbose mode.
 
 ## Commands
 
@@ -67,13 +96,13 @@ clawx rolladice                   # what should I install next?
 | `add` | `clawx add <url> [--server] [--name] [--ref]` | Register a registry: a git repo (default) or a clawx HTTP server. |
 | `list` | `clawx list [--refresh]` | List packages across every configured registry. |
 | `search` | `clawx search <term> [term...] [--refresh]` | Search packages by name and description; multiple terms must all match. |
-| `install` | `clawx install <name>[@version] [-p k=v] [--prompt] [-y]` | Fetch, verify, approve, execute. The critical path. |
+| `run` | `clawx run <name>[@version] [-p k=v] [--prompt] [--verbose] [-y]` | Fetch, verify, approve, execute. The critical path. Aliased as `install`. |
 | `info` | `clawx info <name> [--no-summary]` | Package metadata, plus a tool-less agent summary of what it would do. |
 | `rolladice` | `clawx rolladice [--fast] [--dir] [--no-agent] [--limit]` | Scan your workspace and the registries, recommend what to install next. |
 | `uninstall` | `clawx uninstall <name> [-y]` | Drop the install record from local state. |
 | `update` | `clawx update [name]` | Re-fetch packages, reinstall when the SHA or version changed. |
 | `history` | `clawx history [--limit]` | Replay the NDJSON execution log. |
-| `run` | `clawx run <pipeline.yaml> [--dry-run]` | Execute a multi-step pipeline of packages in sequence. |
+| `pipeline` | `clawx pipeline <pipeline.yaml> [--dry-run]` | Execute a multi-step pipeline of packages in sequence. `clawx run <file.yaml>` does the same. |
 | `server` | `clawx server --dir <path> [--port]` | Run the registry HTTP server. `index.yaml` is built at request time. |
 
 ### `clawx rolladice`
@@ -97,7 +126,7 @@ then matches all of that against the catalogs served by your registries.
        Prepare a Go service repository with linting and CI
        - required by installed analytics
        - matches your workspace: go, ci
-       clawx install base-setup
+       clawx run base-setup
 ```
 
 Ranking is deterministic and runs offline: unmet dependencies of installed
@@ -160,7 +189,7 @@ To try the server flavor against the bundled fixtures:
 
 ./clawx add http://localhost:8080 --server             # terminal 2
 ./clawx list
-./clawx install hello-world
+./clawx run hello-world
 ```
 
 Indexes are cached on disk with a TTL (default 1h); `--refresh` bypasses it.

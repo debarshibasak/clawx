@@ -199,7 +199,7 @@ func printRecommendations(ranked []recommend.Candidate) {
 		for _, r := range c.Reasons {
 			fmt.Printf("       - %s\n", r)
 		}
-		fmt.Printf("       clawx install %s\n", c.Entry.Name)
+		fmt.Printf("       clawx run %s\n", c.Entry.Name)
 	}
 }
 

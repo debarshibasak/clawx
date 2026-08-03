@@ -108,7 +108,7 @@ func Show(req ApprovalRequest) (bool, error) {
 			if satisfied {
 				fmt.Fprintf(w, "    [OK] %s\n", dep)
 			} else {
-				fmt.Fprintf(w, "    [!!] %-20s (NOT installed — run: clawx install %s)\n", dep, dep)
+				fmt.Fprintf(w, "    [!!] %-20s (NOT installed — run: clawx run %s)\n", dep, dep)
 				warnings++
 			}
 		}

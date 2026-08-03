@@ -89,14 +89,13 @@ the full install flow runs again (including the approval prompt).`,
 				fmt.Printf("  %s: SHA changed (content updated)\n", record.Name)
 			}
 
-			// Run the install flow by re-invoking the install command logic
-			// We do this via os.Args manipulation — simpler than duplicating install logic
+			// Re-invoke the run command's logic rather than duplicating it.
 			fmt.Printf("  Re-installing %s...\n", record.Name)
 			installArgs := []string{record.Name}
 			if entry.Version != "" {
 				installArgs = []string{record.Name + "@" + entry.Version}
 			}
-			if err := installCmd.RunE(installCmd, installArgs); err != nil {
+			if err := runCmd.RunE(runCmd, installArgs); err != nil {
 				fmt.Fprintf(os.Stderr, "  error updating %s: %v\n", record.Name, err)
 				continue
 			}

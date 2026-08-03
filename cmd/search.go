@@ -129,7 +129,7 @@ Use --refresh to bypass the local cache and fetch fresh indexes.`,
 		}
 		tw.Flush()
 
-		fmt.Printf("\n%d package(s) matched. Install with: clawx install <name>\n", len(rows))
+		fmt.Printf("\n%d package(s) matched. Run one with: clawx run <name>\n", len(rows))
 		return nil
 	},
 }

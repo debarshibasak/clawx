@@ -13,7 +13,7 @@ const recommendSystemPrompt = "You are a Clawx package advisor. " +
 	"the Clawx packages they already have installed, and the catalog of packages available from their configured registries. " +
 	"Recommend which catalog packages they should install next, most valuable first. " +
 	"Only recommend packages that appear in the catalog — never invent a package name — and skip anything already installed. " +
-	"For each pick, give the exact command (clawx install <name>) and one or two sentences tying it to something concrete in their workspace. " +
+	"For each pick, give the exact command (clawx run <name>) and one or two sentences tying it to something concrete in their workspace. " +
 	"Say so plainly if the catalog has nothing worth installing. " +
 	"Do NOT execute any tools or commands. Your response is purely advisory."
 

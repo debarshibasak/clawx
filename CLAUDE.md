@@ -25,10 +25,10 @@ End-to-end smoke test against the bundled fixtures in `testdata/`:
 ./clawx server --dir ./testdata/packages --port 8080   # terminal 1
 ./clawx add http://localhost:8080 --server             # terminal 2
 ./clawx list
-./clawx install hello-world
+./clawx run hello-world
 ```
 
-Note: `install` shells out to the agent CLI selected by `CLAWX_PROVIDER` (default: `claude`; also `codex`, `opencode`, `gemini`, `agy`). The binary is looked up via `PATH` plus a few common install locations; `CLAWX_PROVIDER_BIN` overrides the lookup entirely. See [internal/agent/agent.go](internal/agent/agent.go).
+Note: `run` shells out to the agent CLI selected by `CLAWX_PROVIDER` (default: `claude`; also `codex`, `opencode`, `gemini`, `agy`). The binary is looked up via `PATH` plus a few common install locations; `CLAWX_PROVIDER_BIN` overrides the lookup entirely. See [internal/agent/agent.go](internal/agent/agent.go).
 
 ## Architecture
 
@@ -36,23 +36,32 @@ Clawx is an **agent-driven** "package manager." A package is a markdown file wit
 
 ### Two binaries, one module
 
-Both the CLI and registry server live in the same Go module and are built from [main.go](main.go) → [cmd/root.go](cmd/root.go). Subcommands: `add`, `list`, `search`, `install`, `info`, `uninstall`, `update`, `history`, `run`, `rolladice`, `server`. The `server` subcommand starts the registry HTTP server from [server/server.go](server/server.go), which auto-builds `index.yaml` by scanning `*.md` files in its `--dir` at request time (no on-disk index file is written).
+Both the CLI and registry server live in the same Go module and are built from [main.go](main.go) → [cmd/root.go](cmd/root.go). Subcommands: `add`, `list`, `search`, `run`, `info`, `uninstall`, `update`, `history`, `pipeline`, `rolladice`, `server`. `run` is the package-execution path (defined in [cmd/install.go](cmd/install.go), aliased `install` for backward compatibility); when its argument is an existing `.yaml`/`.yml` file it delegates to `runPipelineFile` in [cmd/run.go](cmd/run.go), which also backs the `pipeline` subcommand. `clawx help` prints a full user guide from `rootCmd.Long`. The `server` subcommand starts the registry HTTP server from [server/server.go](server/server.go), which auto-builds `index.yaml` by scanning `*.md` files in its `--dir` at request time (no on-disk index file is written).
 
 ### Provider abstraction ([internal/agent/](internal/agent/))
 
 The agent CLI is abstracted behind a `Provider` interface (`Name`, `Run`, `Summarize`, `Recommend`) selected at runtime by the `CLAWX_PROVIDER` env var via `agent.Get()` in [internal/agent/agent.go](internal/agent/agent.go). `Run` executes a package; `Summarize` (used by `info`) and `Recommend` (used by `rolladice`) are read-only invocations with **no tools granted**. Built-in providers:
 
-- **claude** ([internal/agent/claude.go](internal/agent/claude.go)) — writes the markdown body to a temp file and passes it via `--system-prompt-file`; `allowed_tools` is forwarded as `--allowedTools`. This is the only provider where `allowed_tools` is enforced at the subprocess boundary.
+- **claude** ([internal/agent/claude.go](internal/agent/claude.go)) — writes the markdown body to a temp file and passes it via `--system-prompt-file`; `allowed_tools` is forwarded as `--allowedTools`. This is the only provider where `allowed_tools` is enforced at the subprocess boundary. `Run` is always headless (`--print`, plus a fallback user prompt when none is given) — without that the CLI opens its interactive REPL and the recorded exit code is meaningless. The prompt argument must precede `--allowedTools`, which is variadic and would otherwise swallow it. Output is requested as `--output-format stream-json` and rendered by [internal/agent/progress.go](internal/agent/progress.go).
 - **codex** ([internal/agent/codex.go](internal/agent/codex.go)) — invokes `codex exec -` and pipes the prompt via stdin. `allowed_tools` is **not** forwarded; Codex governs tool access through its own approval/sandbox modes.
 - **opencode** ([internal/agent/opencode.go](internal/agent/opencode.go)) — invokes `opencode run` with the prompt via stdin. `allowed_tools` is **not** forwarded; OpenCode governs tool access via its own config.
 - **gemini** ([internal/agent/gemini.go](internal/agent/gemini.go)) — delivers the markdown body as the system prompt via a temp file pointed to by the `GEMINI_SYSTEM_MD` env var (a full replacement of gemini's built-in prompt); the user prompt goes via `-p`. `allowed_tools` is **not** forwarded; Gemini CLI governs tool access via its own approval modes. Never pass `--yolo`.
 - **agy** ([internal/agent/agy.go](internal/agent/agy.go), alias `antigravity`) — invokes Google's Antigravity CLI with the whole prompt as the `-p` argument (agy documents no system-prompt-file or stdin mode). `allowed_tools` is **not** forwarded; agy governs tool access via its own permission prompts. Never pass `--dangerously-skip-permissions`.
 
+### Progress rendering ([internal/agent/progress.go](internal/agent/progress.go))
+
+`claudeProvider.Run` parses the CLI's `stream-json` event stream instead of forwarding stdout verbatim. `consumeClaudeStream` decodes one JSON event per line and feeds `claudeRenderer`, which has two modes:
+
+- **default** — a single live spinner line on **stderr** (`⠹ claude · 12s · todos 1/4 · 3 tool calls · Bash: brew install htop`), rewritten in place and cleared on exit. The agent's narrative and final summary are *not* printed; clawx's own footer reports the outcome. When stderr is not a TTY the spinner is suppressed and only todo transitions are logged, so piped output and CI logs stay clean.
+- **verbose** (`clawx run --verbose` → `agent.SetVerbose`, or `CLAWX_VERBOSE=1`) — streams assistant text, `→ Tool: detail` lines, and a rendered checkbox todo list on stdout as they arrive.
+
+`TodoWrite` tool calls are intercepted and turned into the todo display rather than shown as a tool call. Keep the parsing tolerant: unknown event types and unparsable lines are skipped, never fatal. The renderer is covered by table-free unit tests in `progress_test.go` that feed a fixture stream — extend those when adding event types.
+
 Shared helpers (`writeTempPrompt`, `exitCodeFrom`, the summarization system prompt) live in [internal/agent/common.go](internal/agent/common.go). When adding a new provider, implement the `Provider` interface, register it in `agent.Get()`, and document how (or whether) it honors the declared `allowed_tools`.
 
-### Install pipeline (the critical path)
+### Run pipeline (the critical path)
 
-[cmd/install.go](cmd/install.go) orchestrates the full flow and is the best single file to read to understand the system:
+[cmd/install.go](cmd/install.go) defines `runCmd` and orchestrates the full flow — the best single file to read to understand the system:
 
 1. Load `~/.clawx/config.json` ([internal/config](internal/config/config.go)).
 2. Concurrently fetch each registry's `index.yaml` with TTL-based on-disk caching under `~/.clawx/cache/` ([internal/registry/registry.go](internal/registry/registry.go), [internal/registry/cache.go](internal/registry/cache.go)). GitHub URLs like `github.com/owner/repo` are normalized to `raw.githubusercontent.com/owner/repo/main` by [internal/registry/github.go](internal/registry/github.go).
@@ -94,6 +103,19 @@ The CLI ships with a built-in default registry — `https://raw.githubuserconten
 - `CLAWX_NO_DEFAULT_REGISTRY=1` — don't inject the built-in default registry into the loaded config.
 - `CLAWX_PROVIDER_BIN` — absolute path override for the agent binary, bypassing `PATH` and fallback-location lookup.
 - `CLAWX_INSTALL_IDS=1` — generate and persist a UUID per install, surfaced in `InstalledRecord.InstallID` and each execution log entry ([internal/pkg/installid.go](internal/pkg/installid.go)).
+- `CLAWX_VERBOSE=1` — stream the agent's output as if `clawx run --verbose` had been passed ([internal/agent/progress.go](internal/agent/progress.go)).
+
+### Releases
+
+Releases are cut manually. `make release VERSION=<tag>` cross-compiles the `PLATFORMS` matrix into `dist/` with a `checksums.txt`; publish with:
+
+```
+git tag -m "clawx <tag>" <tag> && git push origin <tag>
+make release VERSION=<tag>
+gh release create <tag> dist/*.tar.gz dist/checksums.txt --title <tag> --generate-notes
+```
+
+The `install-clawx` package in `registry/packages/` resolves the latest release through the GitHub API and downloads by asset name, so keep the naming `clawx_<tag>_<os>_<arch>.tar.gz` stable.
 
 ### Package file format
 

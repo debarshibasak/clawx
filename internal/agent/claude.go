@@ -27,21 +27,40 @@ func (c *claudeProvider) Run(p *pkg.Package, params map[string]string, userPromp
 	}
 	defer os.Remove(tmp)
 
-	args := []string{"--system-prompt-file", tmp}
+	// Always run headless: without --print and a prompt, the claude CLI opens
+	// its interactive REPL and the recorded exit code is meaningless.
+	if userPrompt == "" {
+		userPrompt = "Execute the instructions in your system prompt now."
+	}
+	// stream-json (which requires --verbose) lets clawx render live progress
+	// from the event stream: a todo/tool spinner by default, the full output
+	// with clawx --verbose. The prompt must precede --allowedTools: it is a
+	// variadic flag and would swallow a trailing positional argument as
+	// another tool name.
+	args := []string{"--system-prompt-file", tmp, "--print", "--verbose",
+		"--output-format", "stream-json", userPrompt}
 	if tools := strings.Join(p.Meta.AllowedTools, ","); tools != "" {
 		args = append(args, "--allowedTools", tools)
-	}
-	if userPrompt != "" {
-		args = append(args, userPrompt)
 	}
 
 	cmd := exec.Command(bin, args...)
 	cmd.Stdin = os.Stdin
-	cmd.Stdout = os.Stdout
 	cmd.Stderr = os.Stderr
+	stdout, err := cmd.StdoutPipe()
+	if err != nil {
+		return 1, 0, err
+	}
 
 	start := time.Now()
-	err = cmd.Run()
+	if err := cmd.Start(); err != nil {
+		return 1, 0, err
+	}
+	ren := newClaudeRenderer()
+	// The agent's narrative (including its final summary) is only surfaced in
+	// verbose mode; the default UX is the spinner plus clawx's own footer.
+	_, _ = consumeClaudeStream(stdout, ren)
+	err = cmd.Wait()
+	ren.finish()
 	dur := time.Since(start).Milliseconds()
 	return exitCodeFrom(err, dur)
 }
