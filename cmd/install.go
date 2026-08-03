@@ -26,7 +26,7 @@ var installCmd = &cobra.Command{
 The package markdown is fetched from the registry, its SHA256 is verified,
 you are shown an approval prompt listing required tools and env vars, then
 the package is executed via the agent CLI selected by CLAWX_PROVIDER
-(default: claude; also supported: codex, opencode).
+(default: claude; also supported: codex, opencode, gemini, agy).
 
 Optionally pin a specific version: clawx install kubectl-helper@1.2.0
 
@@ -150,7 +150,7 @@ Set CLAWX_INSTALL_IDS=1 to generate and persist a unique ID per installation.`,
 			depStatus[dep] = ok
 		}
 
-		// Select provider (claude, codex, opencode) before approval so the
+		// Select provider (claude, codex, opencode, gemini, agy) before approval so the
 		// prompt can name the agent the user is approving.
 		prov, err := agent.Get()
 		if err != nil {

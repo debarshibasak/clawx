@@ -43,8 +43,12 @@ func Get() (Provider, error) {
 		return &codexProvider{}, nil
 	case "opencode":
 		return &opencodeProvider{}, nil
+	case "gemini":
+		return &geminiProvider{}, nil
+	case "agy", "antigravity":
+		return &agyProvider{}, nil
 	default:
-		return nil, fmt.Errorf("unknown CLAWX_PROVIDER %q (supported: claude, codex, opencode)", name)
+		return nil, fmt.Errorf("unknown CLAWX_PROVIDER %q (supported: claude, codex, opencode, gemini, agy)", name)
 	}
 }
 

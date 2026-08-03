@@ -19,7 +19,7 @@ type ApprovalRequest struct {
 	ExpectedSHA  string
 	ActualSHA    string
 	AutoApprove  bool   // if true, skip interactive prompt and approve automatically
-	ProviderName string // agent CLI that will execute the package (claude, codex, opencode)
+	ProviderName string // agent CLI that will execute the package (claude, codex, opencode, gemini, agy)
 }
 
 // Show renders the approval prompt to stderr and reads Y/n from stdin.
