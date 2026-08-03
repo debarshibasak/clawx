@@ -18,7 +18,7 @@ Examples:
   clawx server --dir /path/to/pkgs --port 9090
 
 Then add it as a registry:
-  clawx add http://localhost:8080`,
+  clawx add http://localhost:8080 --server`,
 	RunE: func(cmd *cobra.Command, args []string) error {
 		dir, _ := cmd.Flags().GetString("dir")
 		port, _ := cmd.Flags().GetInt("port")
