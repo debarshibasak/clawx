@@ -4,7 +4,6 @@ import (
 	"bufio"
 	"fmt"
 	"os"
-	"sort"
 	"strconv"
 	"strings"
 )
@@ -119,14 +118,4 @@ func FormatParamsSection(params []PackageParam, values map[string]string) string
 	}
 	sb.WriteString("\n---\n\n")
 	return sb.String()
-}
-
-// SortedParamKeys returns param keys in their declared order.
-func SortedParamKeys(values map[string]string) []string {
-	keys := make([]string, 0, len(values))
-	for k := range values {
-		keys = append(keys, k)
-	}
-	sort.Strings(keys)
-	return keys
 }
