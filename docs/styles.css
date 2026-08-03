@@ -291,7 +291,9 @@ code {
   letter-spacing: -0.005em;
 }
 
-.hero__lede .hl {
+.hero__lede .hl,
+.section-head p .hl,
+.providers__note .hl {
   background: linear-gradient(180deg, transparent 62%, color-mix(in oklab, var(--highlight) 65%, transparent) 62%, color-mix(in oklab, var(--highlight) 65%, transparent) 95%, transparent 95%);
   padding: 0 0.05em;
 }

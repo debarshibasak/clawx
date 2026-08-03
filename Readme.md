@@ -1,21 +1,184 @@
 # Clawx
 
-Clawx is a claude based package manager. 
+An agent-driven package manager.
 
-Package can be define with a markdown file. The markdown file's SHA is verified by the cli, and then execute claude "<markdown file>"
+A package is a **markdown file with YAML front matter**. Installing one means
+fetching it from a registry, verifying its SHA256, showing you an approval
+prompt, and then executing it by handing the markdown body to an agent CLI as
+its system prompt. There is no code generation and no compilation step — the
+install *is* a governed agent invocation, and every one of them is logged.
 
-All the executions are logged.
+```
+clawx install setup-project --param project_name=atlas
+  → fetch index.yaml from the registry
+  → verify sha256
+  → approval prompt (tools, env vars, params, provider)
+  → run the agent
+  → record in ~/.clawx/installed.json + execution.log
+```
 
-There are two parts to the project.
+## Install
 
-clawx cli and clawx server.
+```sh
+go build -o clawx .      # or: make build
+go install .             # or: make install
+```
 
-clawx server acts as a repo server. A github repo can also be a repo server.
+Clawx shells out to an agent CLI, so you need one of `claude`, `codex` or
+`opencode` on your `PATH`. The default is `claude`; select another with
+`CLAWX_PROVIDER`.
 
-clawx list, lists all the packages from repo. 
+## Quickstart
 
-clawx add <repo url> add the registry url.
+Serve the bundled fixtures as a registry, then install from it:
 
-clawx install <app name> does the SHA verification, fetch the markdown and run the sequence.
+```sh
+./clawx server --dir ./testdata/packages --port 8080   # terminal 1
 
-All the operations are summarized and recorded. Create a pseudo shell when claude is invoked. 
+./clawx add http://localhost:8080 --server             # terminal 2
+./clawx list
+./clawx rolladice
+./clawx install hello-world
+```
+
+## Commands
+
+| Command | Signature | Does |
+| --- | --- | --- |
+| `add` | `clawx add <url> [--server] [--name] [--ref]` | Register a registry: a git repo (default) or a clawx HTTP server. |
+| `list` | `clawx list [--refresh]` | List packages across every configured registry. |
+| `install` | `clawx install <name>[@version] [-p k=v] [--prompt] [-y]` | Fetch, verify, approve, execute. The critical path. |
+| `info` | `clawx info <name> [--no-summary]` | Package metadata, plus a tool-less agent summary of what it would do. |
+| `rolladice` | `clawx rolladice [--fast] [--dir] [--no-agent] [--limit]` | Scan your workspace and the registries, recommend what to install next. |
+| `uninstall` | `clawx uninstall <name> [-y]` | Drop the install record from local state. |
+| `update` | `clawx update [name]` | Re-fetch packages, reinstall when the SHA or version changed. |
+| `history` | `clawx history [--limit]` | Replay the NDJSON execution log. |
+| `run` | `clawx run <pipeline.yaml> [--dry-run]` | Execute a multi-step pipeline of packages in sequence. |
+| `server` | `clawx server --dir <path> [--port]` | Run the registry HTTP server. `index.yaml` is built at request time. |
+
+### `clawx rolladice`
+
+Rolls the dice on what to install next. It scans the current directory for
+**projects** (ecosystem manifests), **libraries** (parsed out of those
+manifests), **containers** (Dockerfile, compose, Kubernetes, Helm,
+devcontainer) and **notable files** (CI, IaC, build, test, lint, data, docs) —
+then matches all of that against the catalogs served by your registries.
+
+```
+  Detected:
+    [*] go                 go.mod (github.com/acme/svc)
+    [*] dockerfile         Dockerfile
+    [*] kubernetes         deploy/app.yaml
+    [*] ci:github-actions  .github/workflows/ci.yml
+
+  Roll:
+
+    1. base-setup               v1.0.0     score 72
+       Prepare a Go service repository with linting and CI
+       - required by installed analytics
+       - matches your workspace: go, ci
+       clawx install base-setup
+```
+
+Ranking is deterministic and runs offline: unmet dependencies of installed
+packages outrank packages that build on installed ones, which outrank
+workspace-signal and shared-vocabulary matches. The shortlist is then handed to
+the agent, which explains the picks — a read-only call with no tools granted.
+
+- `--fast` skips both the workspace walk *and* the agent, ranking purely from
+  what you already have installed. It returns in milliseconds.
+- `--no-agent` prints the offline shortlist without invoking any agent.
+
+Only manifest files are ever opened. `.env` files and your source files are
+recorded by path and never read.
+
+## Package format
+
+YAML front matter delimited by `---`, followed by the markdown body that becomes
+the agent's system prompt. Only `name` is required.
+
+```markdown
+---
+name: setup-project
+version: 1.0.0
+description: Scaffold a new project directory
+author: adaptive-scale
+author_email: team@adaptive.live
+allowed_tools:
+  - bash
+env_required: []
+depends_on: []
+params:
+  - name: project_name
+    type: string          # string | int | bool
+    required: true
+    description: Directory to create
+  - name: language
+    type: string
+    required: false
+    default: go
+---
+
+You are a project scaffolding assistant. Use the Input Parameters provided to…
+```
+
+`depends_on` packages are resolved transitively and installed first,
+non-interactively. Fixtures live in [testdata/packages/](testdata/packages/).
+
+## Registries
+
+- **git** (default) — `clawx add github.com/owner/repo [--ref main]`. The repo
+  is cloned under `~/.clawx/cache/repos/` and the index is built from its `*.md`
+  files.
+- **server** — `clawx add http://host:8080 --server`. Any `clawx server`
+  instance, which builds `index.yaml` by scanning its `--dir` at request time.
+
+Indexes are cached on disk with a TTL (default 1h); `--refresh` bypasses it.
+
+## Providers
+
+The agent CLI sits behind a `Provider` interface selected by `CLAWX_PROVIDER`.
+
+| Provider | Invocation | `allowed_tools` |
+| --- | --- | --- |
+| `claude` (default) | `--system-prompt-file <tmp>` | Forwarded as `--allowedTools` — **enforced at the subprocess boundary**. |
+| `codex` | `codex exec -`, prompt via stdin | Not forwarded; governed by Codex's own approval/sandbox modes. |
+| `opencode` | `opencode run`, prompt via stdin | Not forwarded; governed by OpenCode's own config. |
+
+That asymmetry matters when reviewing packages: `allowed_tools` is a real
+security boundary only under `claude`. Everywhere else it is disclosure shown in
+the approval prompt.
+
+`clawx info` and `clawx rolladice` are the exceptions — both are read-only calls
+whose system prompt forbids tool use, and under `claude` no `--allowedTools`
+flag is passed at all.
+
+## Environment
+
+| Variable | Effect |
+| --- | --- |
+| `CLAWX_PROVIDER` | Agent CLI: `claude` (default), `codex`, `opencode`. |
+| `CLAWX_PROVIDER_BIN` | Absolute path to the agent binary, bypassing `PATH` lookup. |
+| `CLAWX_INSTALL_IDS=1` | Generate and persist a UUID per install. |
+
+## Local state
+
+Everything persisted lives under `~/.clawx/`:
+
+```
+config.json        registries + cache TTL
+cache/<sha>.json   cached registry indexes
+cache/repos/       cloned git-backed registries
+installed.json     install records
+execution.log      NDJSON execution history
+```
+
+## Development
+
+```sh
+make build     # go build -o clawx .
+make test      # go test ./...
+make vet       # go vet ./...
+make fmt       # gofmt -s -w .
+make smoke     # serve ./testdata/packages on :8080
+```
