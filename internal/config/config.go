@@ -19,6 +19,37 @@ const (
 	RegistryTypeServer = "server"
 )
 
+// Default registry baked into every clawx install. It is merged into the
+// loaded config unless already present, so `list`/`install` work without a
+// prior `clawx add`. Set CLAWX_NO_DEFAULT_REGISTRY=1 to disable.
+const (
+	DefaultRegistryName = "debarshibasak/clawx"
+	DefaultRegistryURL  = "https://raw.githubusercontent.com/debarshibasak/clawx/master/registry"
+)
+
+func defaultRegistry() RegistryConfig {
+	return RegistryConfig{
+		Name:   DefaultRegistryName,
+		URL:    DefaultRegistryURL,
+		RawURL: DefaultRegistryURL,
+		Type:   RegistryTypeServer,
+	}
+}
+
+// ensureDefaultRegistry prepends the built-in default registry unless the
+// user already has it (by URL) or opted out via CLAWX_NO_DEFAULT_REGISTRY=1.
+func ensureDefaultRegistry(cfg *Config) {
+	if os.Getenv("CLAWX_NO_DEFAULT_REGISTRY") == "1" {
+		return
+	}
+	for _, r := range cfg.Registries {
+		if r.URL == DefaultRegistryURL {
+			return
+		}
+	}
+	cfg.Registries = append([]RegistryConfig{defaultRegistry()}, cfg.Registries...)
+}
+
 // RegistryConfig is one entry in the registries list.
 type RegistryConfig struct {
 	Name    string `json:"name"`
@@ -66,8 +97,22 @@ func EnsureDirs() error {
 	return nil
 }
 
-// Load reads ~/.clawx/config.json. Returns an empty config if the file doesn't exist.
+// Load reads ~/.clawx/config.json and merges in the built-in default
+// registry (see ensureDefaultRegistry). Returns a config containing only the
+// default registry if the file doesn't exist.
 func Load() (*Config, error) {
+	cfg, err := loadFromDisk()
+	if err != nil {
+		return nil, err
+	}
+	ensureDefaultRegistry(cfg)
+	return cfg, nil
+}
+
+// loadFromDisk reads the config file verbatim, without injecting the default
+// registry. Used by write paths so the built-in default is never persisted
+// unless the user adds it explicitly.
+func loadFromDisk() (*Config, error) {
 	data, err := os.ReadFile(ConfigPath())
 	if os.IsNotExist(err) {
 		return &Config{DefaultTTL: 3600}, nil
@@ -92,7 +137,7 @@ func Save(cfg *Config) error {
 
 // AddRegistry appends a new registry to the config, erroring on duplicate URL.
 func AddRegistry(entry RegistryConfig) error {
-	cfg, err := Load()
+	cfg, err := loadFromDisk()
 	if err != nil {
 		return err
 	}

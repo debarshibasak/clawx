@@ -4,6 +4,11 @@ This directory is a self-contained clawx registry served straight from GitHub â€
 no server process required. Packages live in [packages/](packages/) and
 [index.yaml](index.yaml) is the pre-built registry index with pinned SHA256s.
 
+**This is the built-in default registry**: every clawx install merges
+`https://raw.githubusercontent.com/debarshibasak/clawx/master/registry` into
+its config automatically, so `clawx list` and `clawx install <name>` work out
+of the box with no `clawx add`. Set `CLAWX_NO_DEFAULT_REGISTRY=1` to opt out.
+
 ## Using GitHub as the registry
 
 **Git mode (default, no index needed).** Clones the repo into
