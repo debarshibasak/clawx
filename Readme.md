@@ -10,13 +10,148 @@
 
 # Clawx
 
-An agent-driven package manager.
+[![CI](https://github.com/debarshibasak/clawx/actions/workflows/ci.yml/badge.svg)](https://github.com/debarshibasak/clawx/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/debarshibasak/clawx)](https://github.com/debarshibasak/clawx/releases/latest)
 
-A package is a **markdown file with YAML front matter**. Installing one means
-fetching it from a registry, verifying its SHA256, showing you an approval
-prompt, and then executing it by handing the markdown body to an agent CLI as
-its system prompt. There is no code generation and no compilation step — the
-install *is* a governed agent invocation, and every one of them is logged.
+Reusable, versioned, checksummed tasks for coding agents — run with Claude Code,
+Codex, Gemini CLI, OpenCode, or Antigravity. Search → inspect → approve →
+execute, with a log of everything that ran.
+
+![clawx demo: search, info, approval, execution, history](docs/demo.gif)
+
+*The whole idea in 30 seconds: find a package, ask an agent what it would do,
+review the approval prompt (checksum, parameters, tool grants), let your agent
+execute it, and see the run land in your history. The output above is replayed
+from a real recorded session ([docs/demo/](docs/demo/)).*
+
+A Clawx **package** is a markdown file with YAML front matter. The front matter
+declares metadata — name, version, typed parameters, dependencies, the tools the
+package wants. The body becomes the **system prompt** of an agent CLI.
+"Installing" a package means: fetch it from a registry, verify its SHA256
+against the index, show an approval prompt, execute it under the agent you
+chose, and append the outcome to an execution log. There is no code generation
+and no compilation — the install *is* a governed agent invocation.
+
+> [!WARNING]
+> **Security model — read this before running packages.**
+>
+> A package is a prompt executed by an agent with real tool access on your
+> machine. Treat running one with the same suspicion as `curl | sh`.
+>
+> - **`allowed_tools` is enforced at the subprocess boundary only under the
+>   `claude` provider**, where it is forwarded as `--allowedTools`. Under
+>   `codex`, `opencode`, `gemini`, and `agy` it is **disclosure in the approval
+>   prompt, not a Clawx-enforced boundary** — those CLIs govern tool access
+>   through their own sandboxing and approval modes.
+> - SHA256 verification proves the file you run is byte-identical to what the
+>   registry indexed. It says nothing about whether those bytes are safe. A
+>   registry is a trust root: only add registries you trust, and use
+>   `clawx info` to have a tool-less agent summarize a package before running it.
+> - Agents are not deterministic and can misinterpret instructions. The
+>   approval prompt and the execution log exist to bound and audit that risk,
+>   not to eliminate it.
+
+## Why not shell scripts?
+
+Fair question — it's the first one everybody asks. A shell script encodes a
+*mechanism*: the exact commands that worked on the machines its author
+anticipated. A Clawx package encodes *intent* — the goal, the constraints, the
+verification steps — and the agent picks the mechanism for the machine in front
+of it. The same `dockerize` package containerizes a Go, Node, or Python repo
+because it detects the ecosystem instead of assuming it; a script would need a
+case statement per ecosystem, per package manager, per layout, and it still
+breaks on the repo its author never saw.
+
+On top of that, packages carry infrastructure scripts never accumulated:
+
+- **Typed parameters** — declared in front matter with defaults; missing
+  required ones are prompted for, not discovered as an unbound variable at
+  runtime.
+- **Dependencies** — `depends_on` resolves transitively against your
+  registries and installs first.
+- **Provider portability** — one package runs under `claude`, `codex`,
+  `opencode`, `gemini`, or `agy`; switching agents is an env var, not a rewrite.
+- **A governed run** — SHA256 verification against the registry index, then an
+  approval prompt listing the tools, env vars, and parameter values *before*
+  anything executes.
+- **An execution trail** — every run appends package, version, SHA, exit code,
+  and duration to `~/.clawx/execution.log`. You can answer "what ran on this
+  machine, when, and did it succeed?"
+
+And the honest counterpoint: an agent run is slower than a script and not
+deterministic — the same package produces a different transcript each time. If
+your task is fully mechanical, keep the shell script (a package can simply call
+it). Clawx is for the judgment-shaped tasks where scripts rot: auditing,
+migrating, configuring against whatever the repository actually contains.
+
+## How it compares
+
+| | Clawx | Shell scripts | Makefiles | Ansible | Agent skills | Prompt libraries |
+| --- | --- | --- | --- | --- | --- | --- |
+| Unit encodes | intent + constraints | commands | build graph + commands | desired state | instructions for one agent | text |
+| Handles environments the author never saw | yes (agent adapts) | no | no | only what modules cover | yes | n/a — nothing executes |
+| Typed parameters | yes | ad-hoc `$1` | vars | yes | no | no |
+| Dependencies between units | yes | no | targets, same file | roles | no | no |
+| Works across agent CLIs | yes (5 providers) | n/a | n/a | n/a | no — one product | copy-paste anywhere |
+| Pre-run approval listing tool access | yes | no | no | no | product-dependent | no |
+| Content verification (checksum vs index) | yes | no | no | galaxy signing (opt-in) | no | no |
+| Execution log | yes | no | no | yes | no | no |
+| Deterministic | **no** | yes | yes | mostly | no | n/a |
+| Runs without an agent / offline | **no** | yes | yes | yes | no | yes |
+
+Candidly: if the task is deterministic, a script or Makefile is strictly
+better. If you manage fleets of machines toward a desired state, that's
+Ansible. Agent skills are the closest cousin — but they're tied to a single
+agent product and ship without versioned distribution, checksums, approval
+gates, or an execution log. Prompt libraries share text; nothing fetches,
+verifies, executes, or records it. Clawx occupies the gap: **distributable,
+verifiable, auditable tasks that need judgment at runtime.**
+
+## Showcase
+
+The packages that show what the model is for — multi-step, context-aware work,
+not `brew install` with extra steps:
+
+**[`go-modernize`](registry/packages/go-modernize.md)** — audit an aging Go
+repo: toolchain drift, deprecated APIs (`ioutil`, `strings.Title`, ...), idiom
+drift, outdated deps, vet/lint. Writes a risk-grouped `MODERNIZE.md`;
+with `-p apply=true` it applies the mechanical fixes and proves build and tests
+stay green (it refuses to touch a dirty working tree, and reverts anything that
+breaks). This is the package in the demo above.
+
+```sh
+clawx run go-modernize                    # report only
+clawx run go-modernize -p apply=true      # apply safe fixes, re-verify
+```
+
+**[`ci-baseline`](registry/packages/ci-baseline.md)** — detect the ecosystem,
+then set up the three layers everyone postpones: a linter config, a GitHub
+Actions workflow running the repo's *actual* build/test/lint commands, and
+pre-commit hooks (`pre-commit` or `lefthook`). Respects anything that already
+exists, runs the linter once, and tells you whether the first CI run will be
+green.
+
+```sh
+clawx run ci-baseline -p hook_manager=lefthook
+```
+
+**[`docker-image-diet`](registry/packages/docker-image-diet.md)** — build your
+image, rank its layers, rewrite the Dockerfile (multi-stage split, slimmer
+base, cache hygiene, `.dockerignore`), rebuild, and report before/after sizes
+from real builds. If it can't make the image smaller, it restores the original
+and says so.
+
+```sh
+clawx run docker-image-diet
+```
+
+Alongside those: [`repo-security-review`](registry/packages/repo-security-review.md),
+[`setup-github-actions`](registry/packages/setup-github-actions.md),
+[`dockerfile-audit`](registry/packages/dockerfile-audit.md),
+[`migrate-eslint-config`](registry/packages/migrate-eslint-config.md),
+[`prepare-open-source-release`](registry/packages/prepare-open-source-release.md),
+and 350+ more install, setup, audit, and scaffolding packages in the
+[built-in registry](registry/packages/).
 
 ## Install
 
@@ -69,8 +204,9 @@ directory of this repo served over GitHub raw), so it works with no setup:
 ```sh
 clawx list                        # browse the catalog
 clawx search docker               # find packages by name/description
-clawx info gitignore-gen          # what would this package do?
-clawx run gitignore-gen           # fetch, verify, approve, execute
+clawx info go-modernize           # what would this package do?
+clawx run go-modernize            # fetch, verify, approve, execute
+clawx history                     # what has run on this machine?
 clawx rolladice                   # what should I run next?
 ```
 
@@ -83,21 +219,21 @@ By default a run prints one live progress line — elapsed time, todo completion
 and the current tool call — and stays quiet otherwise:
 
 ```
-⠹ claude · 12s · todos 1/4 · 3 tool calls · Bash: brew install htop
+⠹ claude · 12s · todos 1/4 · 3 tool calls · Bash: go vet ./...
 ```
 
 Pass `--verbose` (or set `CLAWX_VERBOSE=1`) to stream the agent's narrative, its
 tool calls and its todo list as they happen:
 
 ```
-$ clawx run install-htop --verbose
+$ clawx run go-modernize --verbose
 
-I'll start by checking whether htop is already installed.
-→ Bash: htop --version
+Baseline is green (build ✅, tests ✅). Auditing the source now.
+→ Bash: go vet ./...
 ── todos ──
-  [x] Check for an existing htop
-  [>] Installing htop via Homebrew
-  [ ] Verify the installation
+  [x] Establish build/test baseline
+  [>] Audit for deprecated APIs
+  [ ] Write MODERNIZE.md
 ```
 
 The agent's final summary is shown only in verbose mode.
@@ -187,6 +323,10 @@ You are a project scaffolding assistant. Use the Input Parameters provided to…
 `depends_on` packages are resolved transitively and installed first,
 non-interactively. Fixtures live in [testdata/packages/](testdata/packages/).
 
+Want to write one? **[Create your first Clawx package in five
+minutes](docs/first-package.md)** walks through template → local test → pull
+request, with a real transcript.
+
 ## Add a custom registry
 
 - **git** (default) — `clawx add github.com/owner/repo [--ref main]`. The repo
@@ -220,9 +360,9 @@ The agent CLI sits behind a `Provider` interface selected by `CLAWX_PROVIDER`.
 | `gemini` | system prompt via `GEMINI_SYSTEM_MD=<tmp>`, user prompt via `-p` | Not forwarded; governed by Gemini CLI's approval modes and settings. |
 | `agy` | `agy -p <prompt>` (Antigravity CLI; alias: `antigravity`) | Not forwarded; governed by agy's own permission prompts. |
 
-That asymmetry matters when reviewing packages: `allowed_tools` is a real
-security boundary only under `claude`. Everywhere else it is disclosure shown in
-the approval prompt.
+This is the asymmetry the warning at the top of this README is about:
+`allowed_tools` is a real security boundary only under `claude`. Everywhere
+else it is disclosure shown in the approval prompt.
 
 `clawx info` and `clawx rolladice` are the exceptions — both are read-only calls
 whose system prompt forbids tool use, and under `claude` no `--allowedTools`
@@ -236,6 +376,7 @@ flag is passed at all.
 | `CLAWX_PROVIDER_BIN` | Absolute path to the agent binary, bypassing `PATH` lookup. |
 | `CLAWX_NO_DEFAULT_REGISTRY=1` | Don't inject the built-in default registry. |
 | `CLAWX_INSTALL_IDS=1` | Generate and persist a UUID per install. |
+| `CLAWX_VERBOSE=1` | Stream agent output as if `--verbose` was passed. |
 | `CLAWX_NO_PAGER=1` | Never page `clawx list` output, even on a terminal. |
 | `PAGER` | Pager used by `clawx list` (default: `less -FRX`, then `more`). |
 
@@ -250,6 +391,17 @@ cache/repos/       cloned git-backed registries
 installed.json     install records
 execution.log      NDJSON execution history
 ```
+
+## Contributing
+
+The easiest contribution doesn't require reading any Go: **write a package**.
+Start with [Create your first Clawx package in five minutes](docs/first-package.md),
+then look at the
+[`good first issue`](https://github.com/debarshibasak/clawx/labels/good%20first%20issue)
+label. [CONTRIBUTING.md](CONTRIBUTING.md) covers the codebase itself,
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) explains how the pieces fit, and
+[ROADMAP.md](ROADMAP.md) is where the project is headed. Security reports go
+through [SECURITY.md](SECURITY.md).
 
 ## Development
 

@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Build
+        run: go build ./...
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Test
+        run: go test ./...
+
+      - name: gofmt
+        run: |
+          out=$(gofmt -s -l .)
+          if [ -n "$out" ]; then
+            echo "files need gofmt -s:"; echo "$out"; exit 1
+          fi
+
+      # A package edit without a regenerated index means every install of that
+      # package fails SHA verification — catch it in CI, not in the field.
+      - name: Registry index is up to date
+        run: |
+          go run ./registry/genindex
+          git diff --exit-code registry/index.yaml

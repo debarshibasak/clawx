@@ -1,0 +1,47 @@
+name: Bug report
+description: Something in clawx (CLI or server) misbehaves
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Clawx version
+      description: Output of `clawx --version`, or the commit if built from source
+    validations:
+      required: true
+  - type: dropdown
+    id: provider
+    attributes:
+      label: Provider
+      options: [claude, codex, opencode, gemini, agy, "not provider-related"]
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS / arch
+      placeholder: macOS 15 arm64, Ubuntu 24.04 amd64, ...
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Exact commands. If a package run is involved, name the package and registry.
+      placeholder: |
+        1. clawx add ...
+        2. clawx run ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Output / logs
+      description: Terminal output; `CLAWX_VERBOSE=1` output if a run is involved. Redact anything sensitive.
+      render: shell

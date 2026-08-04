@@ -80,7 +80,7 @@ func (c *claudeProvider) Summarize(p *pkg.Package) error {
 
 	// No --allowedTools: zero tool access for summarization, enforced at the
 	// subprocess boundary. Do not add allowed tools here.
-	cmd := exec.Command(bin, "--system-prompt-file", tmp, "--print")
+	cmd := exec.Command(bin, "--system-prompt-file", tmp, "--print", summarizeUserPrompt)
 	cmd.Stdin = os.Stdin
 	cmd.Stdout = os.Stdout
 	cmd.Stderr = os.Stderr

@@ -5,7 +5,7 @@ import "time"
 // PackageParam declares a typed input parameter for a parameterized package.
 type PackageParam struct {
 	Name        string `yaml:"name"`
-	Type        string `yaml:"type"`        // "string" | "int" | "bool" (default: "string")
+	Type        string `yaml:"type"` // "string" | "int" | "bool" (default: "string")
 	Required    bool   `yaml:"required"`
 	Default     string `yaml:"default"`
 	Description string `yaml:"description"`

@@ -1,0 +1,74 @@
+# Tag-triggered release: cross-compile the same matrix as `make release`,
+# generate checksums.txt, sign it with keyless cosign (GitHub OIDC), and
+# publish everything to the GitHub release for the tag.
+#
+# Asset naming (clawx_<tag>_<os>_<arch>.tar.gz) is load-bearing: install.sh
+# and the install-clawx registry package resolve assets by that name.
+#
+# Verify a download:
+#   cosign verify-blob checksums.txt \
+#     --signature checksums.txt.sig --certificate checksums.txt.pem \
+#     --certificate-identity-regexp 'github.com/debarshibasak/clawx' \
+#     --certificate-oidc-issuer https://token.actions.githubusercontent.com
+#   shasum -a 256 -c checksums.txt --ignore-missing
+
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+  id-token: write # cosign keyless signing
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Test
+        run: go test ./...
+
+      - name: Cross-compile
+        env:
+          VERSION: ${{ github.ref_name }}
+        run: |
+          rm -rf dist && mkdir -p dist
+          for platform in darwin/amd64 darwin/arm64 linux/amd64 linux/arm64 windows/amd64; do
+            os=${platform%/*}; arch=${platform#*/}
+            ext=""; [ "$os" = "windows" ] && ext=".exe"
+            out="dist/clawx_${VERSION}_${os}_${arch}"
+            echo "building $out"
+            GOOS=$os GOARCH=$arch CGO_ENABLED=0 \
+              go build -trimpath -ldflags "-s -w" -o "$out/clawx$ext" .
+            tar -czf "$out.tar.gz" -C "$out" "clawx$ext"
+            rm -rf "$out"
+          done
+          cd dist && shasum -a 256 *.tar.gz > checksums.txt
+
+      - uses: sigstore/cosign-installer@v3
+
+      - name: Sign checksums
+        run: |
+          cosign sign-blob --yes dist/checksums.txt \
+            --output-signature dist/checksums.txt.sig \
+            --output-certificate dist/checksums.txt.pem
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ github.ref_name }}
+        run: |
+          if gh release view "$VERSION" >/dev/null 2>&1; then
+            gh release upload "$VERSION" dist/*.tar.gz dist/checksums.txt dist/checksums.txt.sig dist/checksums.txt.pem --clobber
+          else
+            gh release create "$VERSION" dist/*.tar.gz dist/checksums.txt dist/checksums.txt.sig dist/checksums.txt.pem \
+              --title "$VERSION" --generate-notes
+          fi

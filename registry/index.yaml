@@ -60,6 +60,12 @@ packages:
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/changelog-gen.md
       sha256: 2ae4146b62ca210b37167fdcfddda6971ec4d6720cd54d2d03b73c9c69af7bbb
       depends_on: []
+    - name: ci-baseline
+      description: Set up CI, a linter, and pre-commit hooks for the detected ecosystem, configured against how this repository actually builds
+      version: 1.0.0
+      package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/ci-baseline.md
+      sha256: 9dc46082401232dc9cd44034e9155e2711a5c7f21e6060074e1993711331c522
+      depends_on: []
     - name: circular-dependency-finder
       description: Detect import cycles and report how to break them
       version: 1.0.0
@@ -164,6 +170,12 @@ packages:
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/docker-compose-gen.md
       sha256: 9bf5f35921c08e0047a4538e209b4b472e56c43cbee136d6ddc1304558e3513a
       depends_on: []
+    - name: docker-image-diet
+      description: Build a Docker image, find what makes it heavy, rewrite the Dockerfile to shrink it, and prove the size drop with real before/after builds
+      version: 1.0.0
+      package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/docker-image-diet.md
+      sha256: 5ebfb3f83c02717fee4c2272f5233c7429ca5ff6cd4c36cea9d9e42ba165f806
+      depends_on: []
     - name: docker-security-audit
       description: Audit the project's Dockerfiles and images for security problems
       version: 1.0.0
@@ -171,6 +183,12 @@ packages:
       sha256: 39400ae95abb7e11e6d2ef3e95872f73a30acbf56986dd3c290628ce717853ac
       depends_on:
         - install-trivy
+    - name: dockerfile-audit
+      description: Audit every Dockerfile in the repository for correctness, size, caching, and security problems — report only, no edits
+      version: 1.0.0
+      package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/dockerfile-audit.md
+      sha256: fe361ae5e187f82adb7412ec12fedd80eef98019a9d6f533de057be48a1c66bc
+      depends_on: []
     - name: dockerize
       description: Add a production-ready Dockerfile and .dockerignore to the current project
       version: 1.0.0
@@ -328,6 +346,12 @@ packages:
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/gitlab-ci-gen.md
       sha256: 8c9eee2c3ef5f0563fd5fa0061694049a8a35c055e827fa3dfdd9ebc3df87370
+      depends_on: []
+    - name: go-modernize
+      description: Audit an aging Go repository — toolchain, deprecated APIs, outdated deps, lint findings — and optionally apply the safe fixes with tests green before and after
+      version: 1.0.0
+      package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/go-modernize.md
+      sha256: 1288a61b266af1ee11a67d042b52655b772c7a46011450b1717ce75bacd4aa13
       depends_on: []
     - name: go-project-scaffold
       description: Scaffold an idiomatic Go project layout with build tooling
@@ -1662,6 +1686,12 @@ packages:
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/mermaid-erd.md
       sha256: cc52cbde9367bf80c1618693b53367ffa52d90ed3282cb65354194f0c9bdf5ac
       depends_on: []
+    - name: migrate-eslint-config
+      description: Migrate a legacy .eslintrc configuration to ESLint flat config, verified by running the linter before and after
+      version: 1.0.0
+      package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/migrate-eslint-config.md
+      sha256: abaaa1876340895f47ed45a75d50b1ac1a3bb6c8015e765358025c02a38e4d35
+      depends_on: []
     - name: onboarding-guide
       description: Write a new-developer onboarding guide by verifying the setup path end to end
       version: 1.0.0
@@ -1723,6 +1753,12 @@ packages:
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/precommit-hooks.md
       sha256: 503f917bf3987130fe3cdfaa8571cad74d6b05dddca5c4307ff05940f35f1641
       depends_on: []
+    - name: prepare-open-source-release
+      description: Get a private repository ready to open-source — license, docs, community files, secret sweep — and produce a go/no-go checklist
+      version: 1.0.0
+      package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/prepare-open-source-release.md
+      sha256: 1dd8c394be7fecbb18a7cfbb73b2a2629cdec4c8d2ea5398f6c79875140d94a1
+      depends_on: []
     - name: prettier-setup
       description: Add Prettier code formatting to a Node.js project
       version: 1.0.0
@@ -1759,6 +1795,12 @@ packages:
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/renovate-config.md
       sha256: c1ed96f732a16927fe8254f55254511975a7e5c780867754e1946ac3383bbb4b
+      depends_on: []
+    - name: repo-security-review
+      description: Review a repository for leaked secrets, vulnerable dependencies, over-privileged CI, and dangerous code patterns, and write a prioritized report
+      version: 1.0.0
+      package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/repo-security-review.md
+      sha256: 515781b8aaba002e287cd6e24c86a25694f162b1839ecc9620d98adc0fc11332
       depends_on: []
     - name: rest-api-scaffold
       description: Scaffold a REST API service with health checks, config, and tests
@@ -1874,6 +1916,12 @@ packages:
       sha256: 08c0ccdcb01f3fdc85b5f5920f0bf223fd7d8dbb19c486be355630d449701d45
       depends_on:
         - install-docker
+    - name: setup-github-actions
+      description: Detect the ecosystem and add a GitHub Actions CI workflow that runs this repository's real build, test, and lint commands
+      version: 1.0.0
+      package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/setup-github-actions.md
+      sha256: 550870cd553fc08657bd8d354ed32758a233380fe3b52f9c70fc0b6326be2a7c
+      depends_on: []
     - name: setup-grafana
       description: Run a local Grafana instance in Docker
       version: 1.0.0

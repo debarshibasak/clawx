@@ -1,0 +1,38 @@
+name: Package proposal
+description: Propose a new package for the built-in registry (or ask for feedback before writing it)
+labels: [package]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Writing it yourself is easy and doesn't require Go —
+        see [Create your first Clawx package in five minutes](https://github.com/debarshibasak/clawx/blob/master/docs/first-package.md).
+        This template is for proposing the idea first.
+  - type: input
+    id: name
+    attributes:
+      label: Package name
+      placeholder: kebab-case, e.g. terraform-drift-report
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What it does
+      description: The task, step by step. What does the user have at the end that they didn't before?
+    validations:
+      required: true
+  - type: input
+    id: tools
+    attributes:
+      label: Tools needed
+      placeholder: bash
+    validations:
+      required: true
+  - type: textarea
+    id: safety
+    attributes:
+      label: Safety posture
+      description: Is it report-only? What must it never do? What parameter gates destructive/impactful steps?
+    validations:
+      required: true

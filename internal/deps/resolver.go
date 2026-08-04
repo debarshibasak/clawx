@@ -29,8 +29,8 @@ func New(indexes map[string]*pkg.RegistryIndex, installed *pkg.InstalledDB) *Res
 // Returns an error if a cycle is detected or a declared dep is not in any registry.
 func (r *Resolver) Resolve(rootName string) ([]string, error) {
 	var order []string
-	visited := make(map[string]bool)   // fully resolved
-	inStack := make(map[string]bool)   // currently on the DFS stack (cycle detection)
+	visited := make(map[string]bool) // fully resolved
+	inStack := make(map[string]bool) // currently on the DFS stack (cycle detection)
 
 	if err := r.visit(strings.ToLower(rootName), visited, inStack, &order, nil); err != nil {
 		return nil, err
