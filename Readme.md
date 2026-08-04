@@ -172,6 +172,50 @@ release, alongside a `checksums.txt` — grab one manually from the
 [releases page](https://github.com/debarshibasak/clawx/releases/latest) if you
 prefer.
 
+### Windows (PowerShell)
+
+The Windows archive is named `clawx_<tag>_windows_amd64.tar.gz`. In
+PowerShell, download it with the matching `checksums.txt`, verify the SHA256,
+and put `clawx.exe` in a directory on your user `PATH`:
+
+```powershell
+$tag = "v0.2.1" # replace with the release tag you downloaded
+$archive = "clawx_${tag}_windows_amd64.tar.gz"
+$base = "https://github.com/debarshibasak/clawx/releases/download/$tag"
+
+Invoke-WebRequest "$base/$archive" -OutFile ".\$archive"
+Invoke-WebRequest "$base/checksums.txt" -OutFile .\checksums.txt
+$expected = Get-Content .\checksums.txt |
+  Where-Object { $_ -match "\s$([regex]::Escape($archive))$" } |
+  ForEach-Object { ($_ -split "\s+")[0] } |
+  Select-Object -First 1
+if (-not $expected) { throw "No checksum found for $archive" }
+$actual = (Get-FileHash ".\$archive" -Algorithm SHA256).Hash.ToLowerInvariant()
+if ($actual -ne $expected.ToLowerInvariant()) { throw "SHA256 verification failed" }
+
+tar -xzf ".\$archive"
+$installDir = Join-Path $env:USERPROFILE "bin"
+New-Item -ItemType Directory -Force $installDir | Out-Null
+Move-Item -Force .\clawx.exe (Join-Path $installDir "clawx.exe")
+$userPath = [Environment]::GetEnvironmentVariable("Path", "User")
+$pathEntries = @($userPath -split ";" | Where-Object { $_ })
+if ($pathEntries -notcontains $installDir) {
+  [Environment]::SetEnvironmentVariable("Path", (($pathEntries + $installDir) -join ";"), "User")
+}
+$env:Path = "$installDir;$env:Path"
+clawx --help
+```
+
+PowerShell stores Clawx state under `%USERPROFILE%\.clawx` (the equivalent of
+`~/.clawx` on macOS/Linux). `clawx list` uses `$env:PAGER` when stdout is a
+terminal and falls back to `more`; use `clawx list --no-pager` or set
+`$env:CLAWX_NO_PAGER = "1"` for non-interactive output.
+
+WSL is a separate environment: a Linux Clawx binary uses the Linux home
+directory (`~/.clawx`) and Linux provider CLIs. A Windows binary launched from
+PowerShell uses `%USERPROFILE%\.clawx` and needs the selected provider CLI on
+the Windows `PATH`; the two environments do not share state automatically.
+
 Or build from source:
 
 ```sh
