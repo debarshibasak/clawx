@@ -49,6 +49,10 @@ REGISTRIES
   Indexes are cached under ~/.clawx/cache with a TTL (default 1h). Set
   CLAWX_NO_DEFAULT_REGISTRY=1 to drop the built-in default registry.
 
+VERSION
+    clawx version                    version, commit, build date, platform
+    clawx version --short            just the version, for scripts
+
 PACKAGE FORMAT
   YAML front matter delimited by ---, then the markdown body that becomes the
   agent's system prompt. Only "name" is required.
@@ -115,6 +119,10 @@ func init() {
 		defaultHelp(c, args)
 	})
 
+	// Enables "clawx --version" alongside the "clawx version" subcommand.
+	rootCmd.Version = versionString()
+	rootCmd.SetVersionTemplate("clawx {{.Version}}\n")
+
 	rootCmd.AddCommand(
 		addCmd,
 		listCmd,
@@ -127,5 +135,6 @@ func init() {
 		serverCmd,
 		pipelineCmd,
 		rolladiceCmd,
+		versionCmd,
 	)
 }

@@ -370,6 +370,7 @@ The agent's final summary is shown only in verbose mode.
 | `history` | `clawx history [--limit]` | Replay the NDJSON execution log. |
 | `pipeline` | `clawx pipeline <pipeline.yaml> [--dry-run]` | Execute a multi-step pipeline of packages in sequence. `clawx run <file.yaml>` does the same. |
 | `server` | `clawx server --dir <path> [--port]` | Run the registry HTTP server. `index.yaml` is built at request time. |
+| `version` | `clawx version [--short]` | Print the version, commit, build date, and platform. `clawx --version` prints just the version. |
 
 ### `clawx rolladice`
 

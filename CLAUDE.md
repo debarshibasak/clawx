@@ -116,6 +116,8 @@ make release VERSION=<tag>
 
 The `install-clawx` package in `registry/packages/` resolves the latest release through the GitHub API and downloads by asset name, so keep the naming `clawx_<tag>_<os>_<arch>.tar.gz` stable.
 
+`make build`, `make install`, and `make release` link build stamps into `cmd` via `-ldflags -X` (`cmd.version`, `cmd.commit`, `cmd.date`) and `clawx version` reports them ([cmd/version.go](cmd/version.go)). A plain `go build .` leaves them unset; `versionString`/`commitString`/`buildDate` then fall back to `debug.ReadBuildInfo` (the module version for `go install`, the `vcs.revision`/`vcs.time` stamps otherwise), so the command never reports an empty version. Setting `rootCmd.Version` is what gives cobra the `--version` flag.
+
 ### Package file format
 
 YAML front matter delimited by `---` on its own line, followed by the markdown body that becomes the agent's system prompt. See the authoritative struct in [internal/pkg/types.go](internal/pkg/types.go) (`FrontMatter`) and fixtures in [testdata/packages/](testdata/packages/). `name` is required; everything else is optional.
