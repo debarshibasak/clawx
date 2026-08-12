@@ -9,6 +9,7 @@ import (
 	"github.com/adaptive-scale/clawx/internal/agent"
 	"github.com/adaptive-scale/clawx/internal/config"
 	"github.com/adaptive-scale/clawx/internal/db"
+	"github.com/adaptive-scale/clawx/internal/deps"
 	"github.com/adaptive-scale/clawx/internal/pkg"
 	"github.com/adaptive-scale/clawx/internal/recommend"
 	"github.com/adaptive-scale/clawx/internal/registry"
@@ -83,6 +84,9 @@ touches no source files and starts no agent, so it returns immediately.`,
 			Installed: installed,
 			Signals:   signals,
 			Limit:     limit,
+			// Tools the machine already has count as satisfied, so we never
+			// recommend install-git to someone who plainly has git.
+			Present: deps.PresentOnSystem(indexes),
 		}
 		ranked := recommend.Rank(in)
 

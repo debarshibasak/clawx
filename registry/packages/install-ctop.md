@@ -9,6 +9,8 @@ allowed_tools:
 env_required: []
 depends_on:
   - install-docker
+provides:
+  - ctop
 params: []
 ---
 

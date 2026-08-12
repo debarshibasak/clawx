@@ -97,8 +97,9 @@ Set CLAWX_INSTALL_IDS=1 to generate and persist a unique ID per installation.`,
 			return err
 		}
 		if len(missingDeps) > 0 {
-			fmt.Fprintf(os.Stderr, "\nThis package requires %d uninstalled dependenc%s:\n",
-				len(missingDeps), pluralSuffix(len(missingDeps), "y", "ies"))
+			fmt.Fprintf(os.Stderr, "\nThis package requires %d dependenc%s that %s not on this system:\n",
+				len(missingDeps), pluralSuffix(len(missingDeps), "y", "ies"),
+				pluralSuffix(len(missingDeps), "is", "are"))
 			fmt.Fprint(os.Stderr, deps.PrintTree(missingDeps))
 			fmt.Fprintf(os.Stderr, "\nInstall %d missing dependenc%s? [y/N]: ",
 				len(missingDeps), pluralSuffix(len(missingDeps), "y", "ies"))
@@ -121,6 +122,9 @@ Set CLAWX_INSTALL_IDS=1 to generate and persist a unique ID per installation.`,
 					return err
 				}
 			}
+			// The resolver holds the pre-install DB; rebind it so the approval
+			// prompt below reports the state we just created.
+			resolver = deps.New(indexes, installedDB)
 		}
 
 		entry, registryURL, err := registry.FindPackage(indexes, name, version)
@@ -161,11 +165,11 @@ Set CLAWX_INSTALL_IDS=1 to generate and persist a unique ID per installation.`,
 			envStatus[v] = os.Getenv(v) != ""
 		}
 
-		// Check dependencies (installedDB already loaded above)
+		// Check dependencies — satisfied means installed by clawx *or* already
+		// present on the system (see deps.Resolver.Satisfied).
 		depStatus := make(map[string]bool)
 		for _, dep := range p.Meta.DependsOn {
-			_, ok := db.Get(installedDB, dep)
-			depStatus[dep] = ok
+			depStatus[dep] = resolver.Satisfied(dep)
 		}
 
 		// Select provider (claude, codex, opencode, gemini, agy) before approval so the

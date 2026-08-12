@@ -43,6 +43,12 @@ type Input struct {
 	Installed *pkg.InstalledDB              // may be nil
 	Signals   []string                      // workspace vocabulary; empty in --fast mode
 	Limit     int                           // 0 means DefaultLimit
+	// Present names catalog packages the machine already satisfies without
+	// clawx having installed them — typically deps.PresentOnSystem, i.e. the
+	// tools found on PATH. They are treated exactly like installed packages:
+	// never recommended, and never counted as a missing dependency. Passed in
+	// rather than probed here so ranking stays pure and deterministic.
+	Present []string
 }
 
 // Rank scores every uninstalled package in the catalog and returns the best
@@ -60,6 +66,9 @@ func Rank(in Input) []Candidate {
 		for name := range in.Installed.Packages {
 			installed[strings.ToLower(name)] = true
 		}
+	}
+	for _, name := range in.Present {
+		installed[strings.ToLower(strings.TrimSpace(name))] = true
 	}
 
 	catalog := flatten(in.Indexes)

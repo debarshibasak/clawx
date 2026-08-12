@@ -8,6 +8,9 @@ allowed_tools:
   - bash
 env_required: []
 depends_on: []
+provides:
+  - node
+  - npm
 params: []
 ---
 

@@ -8,6 +8,8 @@ allowed_tools:
   - bash
 env_required: []
 depends_on: []
+provides:
+  - k6
 params: []
 ---
 

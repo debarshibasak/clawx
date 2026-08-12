@@ -99,7 +99,9 @@ On top of that, packages carry infrastructure scripts never accumulated:
   required ones are prompted for, not discovered as an unbound variable at
   runtime.
 - **Dependencies** — `depends_on` resolves transitively against your
-  registries and installs first.
+  registries. A dependency whose `provides` binaries are already on your PATH
+  counts as met; anything genuinely missing is listed for your approval before
+  it is installed.
 - **Provider portability** — one package runs under `claude`, `codex`,
   `opencode`, `gemini`, or `agy`; switching agents is an env var, not a rewrite.
 - **A governed run** — SHA256 verification against the registry index, then an
@@ -435,8 +437,30 @@ params:
 You are a project scaffolding assistant. Use the Input Parameters provided to…
 ```
 
-`depends_on` packages are resolved transitively and installed first,
-non-interactively. Fixtures live in [testdata/packages/](testdata/packages/).
+`depends_on` packages are resolved transitively before the package runs. A
+dependency is considered satisfied if clawx has installed it before, or if every
+executable it declares under `provides` is already on your PATH — so a machine
+that already has Docker is never asked to install it. Whatever is left is shown
+as a tree and installed only after you approve:
+
+```
+This package requires 1 dependency that is not on this system:
+    └─ install-docker (not found)
+
+Install 1 missing dependency? [y/N]:
+```
+
+An `install-*` package declares what it puts on PATH:
+
+```yaml
+name: install-gh-cli
+provides:
+  - gh
+```
+
+Omit `provides` when there is no PATH binary to look for — a GUI app or a shell
+function — and clawx falls back to its own installation records.
+Fixtures live in [testdata/packages/](testdata/packages/).
 
 Want to write one? **[Create your first Clawx package in five
 minutes](docs/first-package.md)** walks through template → local test → pull

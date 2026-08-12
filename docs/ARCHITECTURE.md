@@ -21,7 +21,7 @@ server/                 registry HTTP server (`clawx server`)
 internal/agent/         Provider interface + claude/codex/opencode/gemini/agy
 internal/pkg/           package parsing, SHA256, params, types
 internal/registry/      index fetching, TTL cache, github URL normalization
-internal/deps/          transitive depends_on resolution
+internal/deps/          transitive depends_on resolution (installed.json + PATH)
 internal/prompt/        the approval prompt
 internal/config/        ~/.clawx/config.json
 internal/db/            ~/.clawx/installed.json
@@ -41,7 +41,7 @@ testdata/packages/      fixtures for the e2e smoke flow
 config.Load ──► registry.FetchAll (concurrent, TTL cache)
       │
       ▼
-deps.Resolve ──► auto-install missing depends_on (approval: auto)
+deps.Resolve ──► install missing depends_on (prompted; PATH-satisfied deps pruned)
       │
       ▼
 pkg.FetchRaw ──► CRLF→LF normalize ──► pkg.Verify (SHA256, hard fail)

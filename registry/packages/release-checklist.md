@@ -9,6 +9,7 @@ allowed_tools:
 env_required: []
 depends_on:
   - changelog-gen
+  - install-git
 params:
   - name: version
     type: string

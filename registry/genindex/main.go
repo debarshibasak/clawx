@@ -49,6 +49,7 @@ func main() {
 			PackageURL:  strings.TrimRight(*baseURL, "/") + "/" + filepath.Base(path),
 			SHA256:      pkg.Sum(raw),
 			DependsOn:   p.Meta.DependsOn,
+			Provides:    p.Meta.Provides,
 		})
 	}
 

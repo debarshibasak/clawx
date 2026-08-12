@@ -8,6 +8,7 @@ allowed_tools:
   - bash
 env_required: []
 depends_on:
+  - install-nodejs
   - install-playwright
 params: []
 ---

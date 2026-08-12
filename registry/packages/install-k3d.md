@@ -10,6 +10,8 @@ env_required: []
 depends_on:
   - install-docker
   - install-kubectl
+provides:
+  - k3d
 params: []
 ---
 

@@ -7,7 +7,8 @@ author_email: debarshi@adaptive.live
 allowed_tools:
   - bash
 env_required: []
-depends_on: []
+depends_on:
+  - install-git
 params:
   - name: license
     type: string

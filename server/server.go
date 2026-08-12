@@ -67,6 +67,7 @@ func (s *Server) buildIndex(baseURL string) (*pkg.RegistryIndex, error) {
 			PackageURL:  fmt.Sprintf("%s/packages/%s", strings.TrimRight(baseURL, "/"), filename),
 			SHA256:      sha,
 			DependsOn:   p.Meta.DependsOn,
+			Provides:    p.Meta.Provides,
 		}
 		index.Packages = append(index.Packages, entry)
 	}

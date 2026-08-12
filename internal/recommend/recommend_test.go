@@ -186,3 +186,26 @@ func TestBriefingMarksFastModeWorkspace(t *testing.T) {
 		t.Errorf("fast-mode briefing should say the workspace was not scanned:\n%s", b)
 	}
 }
+
+// A tool the machine already has is not a gap to fill: it must neither be
+// recommended nor counted as a missing dependency of something installed.
+func TestRankTreatsPresentToolsAsSatisfied(t *testing.T) {
+	idx := catalog(
+		pkg.RegistryEntry{Name: "git-commit-pro", Description: "Commit helper", DependsOn: []string{"install-git"}},
+		pkg.RegistryEntry{Name: "install-git", Description: "Install git", Provides: []string{"git"}},
+		pkg.RegistryEntry{Name: "zebra", Description: "Unrelated tool"},
+	)
+	in := Input{Indexes: idx, Installed: installedDB("git-commit-pro"), Present: []string{"install-git"}}
+
+	for _, c := range Rank(in) {
+		if strings.EqualFold(c.Entry.Name, "install-git") {
+			t.Fatalf("git is already on the system, must not be recommended: %v", names(Rank(in)))
+		}
+	}
+
+	// Without Present it is the top recommendation — that is the case Present suppresses.
+	bare := Rank(Input{Indexes: idx, Installed: installedDB("git-commit-pro")})
+	if len(bare) == 0 || bare[0].Entry.Name != "install-git" {
+		t.Fatalf("baseline: expected install-git first, got %v", names(bare))
+	}
+}

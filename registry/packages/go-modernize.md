@@ -7,7 +7,9 @@ author_email: debarshi@adaptive.live
 allowed_tools:
   - bash
 env_required: []
-depends_on: []
+depends_on:
+  - install-git
+  - install-golang
 params:
   - name: apply
     type: bool

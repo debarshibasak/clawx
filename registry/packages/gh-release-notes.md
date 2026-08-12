@@ -8,7 +8,9 @@ allowed_tools:
   - bash
 env_required:
   - GITHUB_TOKEN
-depends_on: []
+depends_on:
+  - install-gh-cli
+  - install-git
 params:
   - name: tag
     type: string

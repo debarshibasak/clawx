@@ -58,8 +58,9 @@ packages:
       description: Generate CHANGELOG.md from the git history
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/changelog-gen.md
-      sha256: 2ae4146b62ca210b37167fdcfddda6971ec4d6720cd54d2d03b73c9c69af7bbb
-      depends_on: []
+      sha256: e22c97cdfe913ec2fa0dcfe20a6c4a7d3be45719072f17344862690568a29e3f
+      depends_on:
+        - install-git
     - name: ci-baseline
       description: Set up CI, a linter, and pre-commit hooks for the detected ecosystem, configured against how this repository actually builds
       version: 1.0.0
@@ -76,14 +77,16 @@ packages:
       description: Review the working diff before it becomes a pull request
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/code-review-local.md
-      sha256: 002eabb3a5ce04a17d590b6872ee680dbc61d5cb2ddf9c2cc77193be7ba6e469
-      depends_on: []
+      sha256: 09a33a559865c31586420c5136941be93f47e72fc3e5801ee05237bc605885b7
+      depends_on:
+        - install-git
     - name: codeowners-gen
       description: Generate a CODEOWNERS file from git history and directory structure
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/codeowners-gen.md
-      sha256: eb35e79c9e2d6586284332b5cd1859ac4f9cb00afa82b8c3d70f1f013d15ccdb
-      depends_on: []
+      sha256: bd8962679df32fe81e7837483aa061931b91f94820f205db6af7e2cc2ad96f9b
+      depends_on:
+        - install-git
     - name: commitlint-setup
       description: Enforce Conventional Commits with commitlint and a commit-msg hook
       version: 1.0.0
@@ -94,8 +97,9 @@ packages:
       description: Report the most complex functions in the codebase and why they are hard to change
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/complexity-report.md
-      sha256: b9c556dc64b1a05267a2d41e3e170242c008bc2b01b938f5af1622949521960f
-      depends_on: []
+      sha256: 7bbebf82ab3ae282c2c20db13d70009bfb96d82740a9713dc315fa6d72f66675
+      depends_on:
+        - install-git
     - name: configuration-profile-report
       description: Inventory the macOS configuration profiles installed on this device
       version: 1.0.0
@@ -106,8 +110,9 @@ packages:
       description: Generate a CONTRIBUTING.md grounded in how the project actually builds and tests
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/contributing-gen.md
-      sha256: 60e1ff21604f2850e1b59aabe19815f0fe44730a7c2cc64980b669df04e81ea2
-      depends_on: []
+      sha256: 9db67efc0a0a01e3d73976d9ff49b32e0ce5676490014898b800ed3a524d4891
+      depends_on:
+        - install-git
     - name: db-migration-scaffold
       description: Set up database migrations and write the first migration from the current schema
       version: 1.0.0
@@ -174,8 +179,9 @@ packages:
       description: Build a Docker image, find what makes it heavy, rewrite the Dockerfile to shrink it, and prove the size drop with real before/after builds
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/docker-image-diet.md
-      sha256: 5ebfb3f83c02717fee4c2272f5233c7429ca5ff6cd4c36cea9d9e42ba165f806
-      depends_on: []
+      sha256: eba2a2fcb058db6f05f6e3fa61b2bff76b7b6efdc479224729163ea79f8f3211
+      depends_on:
+        - install-docker
     - name: docker-security-audit
       description: Audit the project's Dockerfiles and images for security problems
       version: 1.0.0
@@ -199,8 +205,9 @@ packages:
       description: Add missing docstrings or doc comments to a package, in the language's idiom
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/docstring-writer.md
-      sha256: 9abb8628c54157724a761dfa2964ea41f4201caa363a4ccf3f4a052a44be1c30
-      depends_on: []
+      sha256: e9564e759e29c29ced9388f4adfb0d7e06c9d698c789a9136a24c2249fea186d
+      depends_on:
+        - install-git
     - name: duplicate-code-finder
       description: Find duplicated code blocks and report consolidation candidates
       version: 1.0.0
@@ -211,8 +218,9 @@ packages:
       description: Scaffold Playwright end-to-end tests for the web application
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/e2e-playwright-scaffold.md
-      sha256: 15b42d2e8703ffd6d66bfc08b8e0882f034b4ff7ade2f04cbc5bf21ac3628e40
+      sha256: de08a837cd69d9b04060f61736fa40f6a91775612124c277df886fb76b863807
       depends_on:
+        - install-nodejs
         - install-playwright
     - name: editorconfig-gen
       description: Generate an .editorconfig matching the project's existing code style
@@ -230,8 +238,9 @@ packages:
       description: Audit .env files in the project for risky patterns without printing secret values
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/env-file-audit.md
-      sha256: 6796005763a6f79e1dc986ad3da8fa94b4d2672091afff0d34d28d76896e4acb
-      depends_on: []
+      sha256: 25aabfc2d1e7e51a4909531fca0b71e74835fc06f04b814dcd97d8a864405912
+      depends_on:
+        - install-git
     - name: error-handling-audit
       description: Audit error handling for swallowed, mishandled, and unwrapped errors
       version: 1.0.0
@@ -272,8 +281,10 @@ packages:
       description: Draft GitHub release notes for a tag using the gh CLI
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/gh-release-notes.md
-      sha256: 09a74803b82a9918bdbf83dbdc764156d999e3bb584ce2c2dea8311dbe54162d
-      depends_on: []
+      sha256: 8bba77696470c9aefd817cc87e033583b69cf5db22837236a8f968edfbe058f4
+      depends_on:
+        - install-gh-cli
+        - install-git
     - name: gha-codeql
       description: Add a GitHub Actions workflow running CodeQL code scanning
       version: 1.0.0
@@ -284,9 +295,10 @@ packages:
       description: Add a GitHub Actions workflow that builds and publishes a container image to GHCR
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/gha-docker-publish.md
-      sha256: 5a6d5a8967f1b4517be0f0e386700b96d9f6faf870f4cac36050a00553d48c6d
+      sha256: e5086983754fabcf3e2d78c17c2a23d257082b322bb1bda63c4bb6c730ae1a1c
       depends_on:
         - dockerize
+        - install-git
     - name: gha-go-ci
       description: Add a GitHub Actions CI workflow for a Go project (build, vet, test)
       version: 1.0.0
@@ -315,32 +327,37 @@ packages:
       description: Report stale and merged branches, with a reviewed deletion plan
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/git-branch-cleanup.md
-      sha256: 23182fe64f59e9c2cc008bc1ae70bc5e4ae6160232579174f755527758fd0341
-      depends_on: []
+      sha256: dac0e92cab3ef3c6818ffbbcce4d3366ab0b72a69cd5fd1967b17d8cbb756fd3
+      depends_on:
+        - install-git
     - name: git-commit-pro
       description: Write a high-quality commit message for the currently staged changes
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/git-commit-pro.md
-      sha256: 72683bba3af9b330bf7b9d128768f432cc14c5f1e99cfe3b8b062c93a6d00499
-      depends_on: []
+      sha256: 930cbd16524765eb944b6652d9b0c26781f74f3065d50eb6801007c909c0f532
+      depends_on:
+        - install-git
     - name: git-large-file-report
       description: Find the largest objects in git history and explain the repository's size
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/git-large-file-report.md
-      sha256: e27ba8df84520fe9a31ddc92e3175a1dea310623ab9246c1d3075f5c34540858
-      depends_on: []
+      sha256: 1f72098e0863f88c73b92e69f9be59b6af864b0e9f704da2d0ae8b85ebf6bc8f
+      depends_on:
+        - install-git
     - name: git-stats-report
       description: Summarize repository activity from git history
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/git-stats-report.md
-      sha256: 194e35d931505d336e8af490d53294623d358e5f4e02c8280858a440898bd7e0
-      depends_on: []
+      sha256: 3a965453c23f58cf05cf9e16ce4b17fc1c4fb57402fe684692c4e64819c732da
+      depends_on:
+        - install-git
     - name: gitignore-gen
       description: Create or extend .gitignore based on the ecosystems detected in the project
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/gitignore-gen.md
-      sha256: c7126b325326b95e2aa2a7d57b03f2e2faff9484babb3e590a2e45899d57422a
-      depends_on: []
+      sha256: b1f62d9dc6a09b818fa3f02f30e2d8b969ada89f23d0691d1def6beac05ebacb
+      depends_on:
+        - install-git
     - name: gitlab-ci-gen
       description: Generate a .gitlab-ci.yml pipeline for the current project
       version: 1.0.0
@@ -351,14 +368,17 @@ packages:
       description: Audit an aging Go repository — toolchain, deprecated APIs, outdated deps, lint findings — and optionally apply the safe fixes with tests green before and after
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/go-modernize.md
-      sha256: 1288a61b266af1ee11a67d042b52655b772c7a46011450b1717ce75bacd4aa13
-      depends_on: []
+      sha256: eac078a06d350c2fa0c2edbf7aa71bc8ae61fdc3e6af409cd937b5cc4b5fee8a
+      depends_on:
+        - install-git
+        - install-golang
     - name: go-project-scaffold
       description: Scaffold an idiomatic Go project layout with build tooling
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/go-project-scaffold.md
-      sha256: 747c471a3900cfa2490d0cf1d82c8c75fd4e25643d3ec397112f40fea2c8e02a
+      sha256: 54a49409620e83cb77d0d1d81c96f159b33b90fb21c29a2997ac0097ef183fc6
       depends_on:
+        - install-git
         - install-golang
     - name: grpc-service-scaffold
       description: Scaffold a gRPC service from a .proto definition, with codegen wired up
@@ -378,170 +398,224 @@ packages:
       description: Install act to run GitHub Actions workflows locally
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-act.md
-      sha256: dfde45d8b8d93ed904aeb64271b81ea8573c4d534e7482fdffa3c68026309712
+      sha256: bf6a0b2b8c9fac5f404faa347214dd3dfbfb017897a38bcbc5567cf483d5c558
       depends_on:
         - install-docker
+      provides:
+        - act
     - name: install-air
       description: Install Air for live-reloading Go applications during development
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-air.md
-      sha256: 8b4a9e37360a6316758038f7ccfd0d6663f3338a070acb3ea25ee13723c98b4a
+      sha256: ff4618419194b3cad9eb6701d10c3ad19d97c251d1edc4d33e4a90bbf15c375c
       depends_on:
         - install-golang
+      provides:
+        - air
     - name: install-ansible
       description: Install Ansible for configuration management and automation
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-ansible.md
-      sha256: c259901311b4d8286616882763b58cdfc7a83075d40f660f4da2c5c4a4abf12e
+      sha256: 3172d37e7e06bac6e5f4f3b3f82618f6d9afd71ea3d9204ceb4be8f48692c7af
       depends_on: []
+      provides:
+        - ansible
     - name: install-argocd
       description: Install the Argo CD CLI for GitOps continuous delivery
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-argocd.md
-      sha256: b9b6e1345899df3d4ad918438047e762cd0cb6248bf5454eb35f0babe226a1e1
+      sha256: 23dd851ccf3a62b0e775cb0ce42beb496520e49095d963bdda9f7190ac8ae184
       depends_on: []
+      provides:
+        - argocd
     - name: install-asdf
       description: Install the asdf runtime version manager
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-asdf.md
-      sha256: 9d400b8514238967cb3db4c65d5c21e9a344e62a395876abacd05f4b75c4bd97
+      sha256: 5139fe49b785354d7b0c5020747c0590ca724d00caa74bf8b4dfdd5f31107a16
       depends_on: []
+      provides:
+        - asdf
     - name: install-awscli
       description: Install the AWS command-line interface v2
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-awscli.md
-      sha256: bf01490eebb35d8c4df191ec0d226cfcd7ee0e1b32dbf081a33779477c5e12ff
+      sha256: d84fd9d53eca53522c97dae074e7386e13a924b011f1eee07424be8ff8c40f48
       depends_on: []
+      provides:
+        - aws
     - name: install-azure-cli
       description: Install the Microsoft Azure command-line interface
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-azure-cli.md
-      sha256: 63e4f63ec5737074e6d6373d8da4a1175ccd611d0065d87cf6b6942c08a1e7a4
+      sha256: b2e3097729d107abf224b5003a332365cdbb9807a3280ed0995778a31bd8b212
       depends_on: []
+      provides:
+        - az
     - name: install-bat
       description: Install bat, a cat clone with syntax highlighting
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-bat.md
-      sha256: 0003bb0c8d6b8e8583ea5db34f986c65968bde0b4fd4ed1071c13a697a607d93
+      sha256: d7a9ad862eb20e4e36b249efc08598362a9a5878d1143bb7cf52aab219d417dd
       depends_on: []
+      provides:
+        - bat
     - name: install-bazel
       description: Install Bazel via bazelisk
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-bazel.md
-      sha256: 8de0d3dc9974d5c810bf1e3c959ea65e8b8fc189163b381696ba3f36f29c73a8
+      sha256: b19bc9e89eed11145323a1caa0cb3c1d009be0c753536de4661c307f488a9442
       depends_on: []
+      provides:
+        - bazel
     - name: install-black
       description: Install the black Python formatter
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-black.md
-      sha256: 2ffa7eacc1766cfe5caada34bca52260019d075314b3674dea1317bd0eb5ec66
+      sha256: a9c52b3664a99c40fd72f8804491272159446245c75b4f68707dc3e804243f24
       depends_on:
         - install-pipx
+      provides:
+        - black
     - name: install-btop
       description: Install the btop resource monitor
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-btop.md
-      sha256: a16f41e5a8d1475a7da5364c9ebee12d86c6933e9b8aabdc0a3a9cee91305536
+      sha256: 3723fc4376996f559fb001c7c9c8e2d01cff3211a998ef1db27ec1e615172f61
       depends_on: []
+      provides:
+        - btop
     - name: install-buf
       description: Install buf for linting and building Protocol Buffers
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-buf.md
-      sha256: b5743510fab9105c7d7d50a8520230681a9db190821ddea4f12333c91fe6300b
+      sha256: f5e75e3fcc9aa51862a94260f6a6d2319cfa68b28d03582b53c5fc6c0eeff5f8
       depends_on: []
+      provides:
+        - buf
     - name: install-bun
       description: Install the Bun JavaScript runtime and package manager
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-bun.md
-      sha256: 30e89554b53010df323141b7efe07e5da66bffbca0ec04a672bf779dc9c68fc1
+      sha256: 7be3b245e2f7ff6e34f1faa17a1d6fe71793fe2bc20dee61388312bd47ec9acc
       depends_on: []
+      provides:
+        - bun
     - name: install-caddy
       description: Install the Caddy web server
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-caddy.md
-      sha256: 11fd361d039340278aa166da58c841d9fcf669eddca2ca8062009122548ca013
+      sha256: efea3720b258ebfa34b77ba3f25c54a92bea75481afc5aacf9ba84ead25516ff
       depends_on: []
+      provides:
+        - caddy
     - name: install-certbot
       description: Install Certbot for obtaining Let's Encrypt certificates
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-certbot.md
-      sha256: a8105aca9405e7d376241c0dd91ac5c82c76b29d0b9d7c3eb0bc3cb08fdebbb7
+      sha256: 6a202ec7e396733e2c01550f226f6b1de991c7a07c596350622bae8b23002f92
       depends_on: []
+      provides:
+        - certbot
     - name: install-checkov
       description: Install Checkov for infrastructure-as-code scanning
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-checkov.md
-      sha256: bc7a2180fc3291cbef3c618ca72d4166bdb26c93364d76c08957e6fa7cc0c9b4
+      sha256: 373ded7e6a43af5c891837657f3813d94bacb53bebc7ac78124e14108bf48068
       depends_on:
         - install-pipx
+      provides:
+        - checkov
     - name: install-chezmoi
       description: Install the chezmoi dotfiles manager
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-chezmoi.md
-      sha256: 602824917a0f1c9954a56281c69c9e7e22613925e929963ba6ff24059a287dd1
+      sha256: 7b44995513425a25d68512ec9eb5823dbebad1d7f19ed04c7530617b1b7cb9d2
       depends_on: []
+      provides:
+        - chezmoi
     - name: install-circleci-cli
       description: Install the CircleCI command-line interface
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-circleci-cli.md
-      sha256: 8a695b30b434e6f26a1f49140e65c08fd405f989b0d19f8842b87800ddb9d57c
+      sha256: 164a24254197ab7f2a87c72a52625923c659efcc2acd403c5b29a60bd8f28306
       depends_on: []
+      provides:
+        - circleci
     - name: install-clawx
       description: Install or update the clawx binary from the latest GitHub release
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-clawx.md
-      sha256: 27a2ee21aa0d2f99254a0a40d009e358a49f319c039523be80c63240ad0e0451
+      sha256: 870c09314eb64e67c10f0865e78458b1ad346293df94f8ea7216c440531ff428
       depends_on: []
+      provides:
+        - clawx
     - name: install-cloudflared
       description: Install the cloudflared Cloudflare Tunnel client
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-cloudflared.md
-      sha256: 2b1167c18d6fb99fa6c904dbaf5928bd98d1ca0d0c6c00855654a5a22d4e5134
+      sha256: 1c663a768b5bf8e9a96d945604aab829aecb78593ca6ea718ff48751a348afea
       depends_on: []
+      provides:
+        - cloudflared
     - name: install-cmake
       description: Install the CMake build system generator
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-cmake.md
-      sha256: c059066f28b9d34097c46c89e172ffec03ac3bfdcf3e5a942dbb5fe6168453f9
+      sha256: 1cb3d78916407896a8cb955fe99a98423ea176e0d76ea17d75dec1dfd82af681
       depends_on: []
+      provides:
+        - cmake
     - name: install-composer
       description: Install Composer, the PHP dependency manager
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-composer.md
-      sha256: 70b352303157684d7571859234d3df4f652394c60b70e4d1b22cfdf7e0117eb9
+      sha256: ce1fbb35f674121281bb35c762e810cfcbcf91d0a11f792a74d3f705dde648d5
       depends_on: []
+      provides:
+        - composer
     - name: install-cosign
       description: Install cosign for signing and verifying container images
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-cosign.md
-      sha256: b91bab4fb9d791b67506415003ca7329fe4e80551d42b51be81a0c0d43df74c7
+      sha256: 92ca3bdb18e7ac1b1846e844a7d2c1b9b5fe1e9afec905adf6bcd01de5a6a8a4
       depends_on: []
+      provides:
+        - cosign
     - name: install-crane
       description: Install crane for working with container registry images
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-crane.md
-      sha256: 6be10faa1196924aac9520208f4c61a3262eab4c9c2e8e7517501f3b536824e3
+      sha256: 5f14e19f8e7f34b81aa5e80b50935d61d8a6179239ba2774018773864caf1a88
       depends_on: []
+      provides:
+        - crane
     - name: install-ctop
       description: Install ctop for live container resource metrics
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-ctop.md
-      sha256: aefba9aa6bd24d8907c7a4510ebcc2a6d0a95f211238de48d6f741d51009f1ab
+      sha256: 4d963dd1482e3019f5c3c527ff5e3e6d71155daaed1a9c7df8d76c1f30388e38
       depends_on:
         - install-docker
+      provides:
+        - ctop
     - name: install-cue
       description: Install the CUE configuration language toolchain
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-cue.md
-      sha256: 0df485c2eb2395f9a1d9f5789b6f90e7014a9db99b10909fa3a029eb6824cb30
+      sha256: 2eadcd2dba4c861dc5afcb87ea1d1ecac08cdd6a020ba82007404ec9c947d18f
       depends_on: []
+      provides:
+        - cue
     - name: install-dagger
       description: Install the Dagger CI pipeline engine CLI
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-dagger.md
-      sha256: 0292e8fcb6a80ebc2a364a460d446469b75af4a721c72efac3144e1015a1c244
+      sha256: 4716d39399e5687c2d1effb7608013fbf0d35b657415464c01876643f66496bb
       depends_on:
         - install-docker
+      provides:
+        - dagger
     - name: install-dbeaver
       description: Install DBeaver Community Edition, a free universal database GUI client
       version: 1.0.0
@@ -552,407 +626,537 @@ packages:
       description: Install the Delve debugger for Go
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-delve.md
-      sha256: 0f088178fc07898b20af0d72b1230e48653b6147601db43dc190d887ad40e766
+      sha256: 8a0a9c6367e7ba185ba6d29b3ab87b84bae9aee6da6e0e9a6c4d098707c0f5d4
       depends_on:
         - install-golang
+      provides:
+        - dlv
     - name: install-deno
       description: Install the Deno JavaScript and TypeScript runtime
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-deno.md
-      sha256: e21082db77770a0f7d0bed29d88707a03a005af86654d60cd1cfd1cb67e11c25
+      sha256: 6dbb4da788d6e4b36b3d63ddebc01f06ed657d50f2e36877cff7072397ec03b3
       depends_on: []
+      provides:
+        - deno
     - name: install-difftastic
       description: Install difftastic, a syntax-aware diff tool
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-difftastic.md
-      sha256: fd1136d9c1b68dc8332bb55ed807a4fca55d099875db2f79b2854a693d2bd822
+      sha256: 179ab4b860e6f263e9f8cacc024ac73b9a4afa9cf93ebb27297c08b1cebc72e2
       depends_on: []
+      provides:
+        - difft
     - name: install-direnv
       description: Install direnv, a per-directory environment variable manager
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-direnv.md
-      sha256: e154adc10d0c5a51ca111258a3730e5798521caf6c9d0af0ec2c5f16b522844d
+      sha256: d70d5f5d143687fcf239dac721b7107f8ee7e70b59c0c6fcaa5a4ffc01e1318c
       depends_on: []
+      provides:
+        - direnv
     - name: install-dive
       description: Install dive for exploring Docker image layers
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-dive.md
-      sha256: a6c0de26ea3554a7f3cfc3c3829f21d151bde49f5631fb88498d8d576e263e85
+      sha256: 78fe075cd150384fe32f6c0df41928f249927750aabbd0e7d48f7c4f7791e2bc
       depends_on: []
+      provides:
+        - dive
     - name: install-docker
       description: Install the Docker container engine and CLI
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-docker.md
-      sha256: 6375a147698fdd6213fc578c72eb1041ea3407b4c3c728fabc4042c54fa99faf
+      sha256: 56b9faea40db67d2426752d2c7406f8a3b710c6831e2e669fa514f8607395018
       depends_on: []
+      provides:
+        - docker
     - name: install-doctl
       description: Install doctl, the DigitalOcean command-line client
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-doctl.md
-      sha256: cf4d3210a82970206e7c87e4dc788e9a9dd3b0ae8fa5705db6ca11b43686c10f
+      sha256: 39dd54aa261a73254ae018b0ba63d186a9abdf9749d9ca4cb8ca16562b19b8eb
       depends_on: []
+      provides:
+        - doctl
     - name: install-duckdb
       description: Install the DuckDB analytical database CLI
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-duckdb.md
-      sha256: 8765d5c5833f0630a97fbb82fc0053457a634939cbb683297738ae3fc972109d
+      sha256: 6d2e0f3307c768587cdc8ae2af8b614feaeac95b9da5c585d0850669f3c343cb
       depends_on: []
+      provides:
+        - duckdb
     - name: install-duf
       description: Install duf, a friendly disk usage and free space viewer
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-duf.md
-      sha256: 511c18a0471c114453a01e2b6d5fbe412f78fcd9ffc3b3c6024ff92f5878b37e
+      sha256: ea45a7d75f951e3769fe37953575c6106cc507527ef64e9aca0cd6d772139dcf
       depends_on: []
+      provides:
+        - duf
     - name: install-eksctl
       description: Install eksctl for managing Amazon EKS clusters
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-eksctl.md
-      sha256: d4b9ce06acdb3de8ba6ac829349bf56b1227681f6aae0c2d31d793c1bec3f4f0
+      sha256: a0591ec41b14db7dfbc33d9a55a222d6753110c5e0d0831558884569c773ba09
       depends_on: []
+      provides:
+        - eksctl
     - name: install-elixir
       description: Install the Elixir programming language
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-elixir.md
-      sha256: 51bf4a4ceba6b46bc4c3f72656b23690da0ba1912b60b74e8567c649b0f99969
+      sha256: 82ddaa00c3ada97a9990b3e4d3c19afc1fd318e567669769fc91663bca7d78b5
       depends_on: []
+      provides:
+        - elixir
     - name: install-entr
       description: Install entr for running commands when files change
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-entr.md
-      sha256: 374e908178eafcc7f88a15dfee7c79dcfb404e85bbab1bbb7c277f5a98bfc57b
+      sha256: d0a21ab3c0fd0856a21d8d623c4f2bd501be4ab8e1a32a4b5f56ed9289a8dfae
       depends_on: []
+      provides:
+        - entr
     - name: install-esbuild
       description: Install the esbuild JavaScript bundler
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-esbuild.md
-      sha256: 5ef29b1264fc5959f7821919cf8efc33bf0a321ba701dd321f4a15bc07568f78
+      sha256: 00c00010245e38c5944d399029a1259aa2d6a9e9dacf2e5de2d4477d0d328156
       depends_on:
         - install-nodejs
+      provides:
+        - esbuild
     - name: install-eza
       description: Install eza, a modern replacement for ls
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-eza.md
-      sha256: 67ba356f488f931d8f06b6a41aea16e9370e0e6ee4cfff99dba1780dbc3f0df5
+      sha256: ff2d83bf5f9d4a2d1ad879576b23b2eea052eb654f3a1b5024ecad599d63b938
       depends_on: []
+      provides:
+        - eza
     - name: install-fd
       description: Install fd, a fast and user-friendly alternative to find
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-fd.md
-      sha256: 8893316c5bffcd901b94bbbf3194e1ca4484a3452f6c274fcf5c01799fed61be
+      sha256: b263fe42a5df3f5a95d82426e559558a91384d87c685f0da9b46299c22dd1e4f
       depends_on: []
+      provides:
+        - fd
     - name: install-ffmpeg
       description: Install FFmpeg for audio and video processing
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-ffmpeg.md
-      sha256: 78fd0b8599d5027c4f0559f28d8c5f8149892bd1d6914ae98719f50a209360c5
+      sha256: a8fdd24514249bf2d0363e31230c055b5908a91d80b33af85032007367e6ddeb
       depends_on: []
+      provides:
+        - ffmpeg
     - name: install-firebase-cli
       description: Install the Firebase command-line interface
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-firebase-cli.md
-      sha256: 8e064510dad1c849d6f3482b756ccba7716045b7d4be130f9038714c2a434b24
+      sha256: 2eac73731c73e998dc037c343cd9ba8b7ac5b01453cc85ac39ba1ed055224fbe
       depends_on:
         - install-nodejs
+      provides:
+        - firebase
     - name: install-fleetctl
       description: Install fleetctl, the Fleet (osquery MDM) command-line client
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-fleetctl.md
-      sha256: 56e41d31f95fddb8bb0a70ddfd6eff120b83929023f10cedddcad23106a72a88
+      sha256: 1c3f8f5e31505b1a573a8fd5c786016f9ea5cebdd023c716a1e8cc97fbe91b26
       depends_on: []
+      provides:
+        - fleetctl
     - name: install-flux
       description: Install the Flux GitOps CLI
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-flux.md
-      sha256: e28621aad7956faff3a4f474df272bf010f0d90eac014c94d44208ad822649c2
+      sha256: 34c7c10a8688e642ebbd9b6fe4bb98e12015d4bd0fb5b7eaeaac1745cebf3188
       depends_on:
         - install-kubectl
+      provides:
+        - flux
     - name: install-flyctl
       description: Install flyctl, the Fly.io command-line tool
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-flyctl.md
-      sha256: d600a31e83188b0601d77f7fc8cdd4d4a2b42875884329b69ca9310046123f23
+      sha256: 8afa62f7f7189846262df1ad536b97a720f55044e210bc517bfa7a122f8a4985
       depends_on: []
+      provides:
+        - flyctl
     - name: install-fnm
       description: Install the fnm Node.js version manager
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-fnm.md
-      sha256: 17e3ab1198b8d367b9fffdc7a22650107a081cf7f72f1ed1dcb032ca4aff3b6a
+      sha256: 3c7e133726d1cfadda85cac925efb9460eca457960e2edfc349fec93bf0f87ea
       depends_on: []
+      provides:
+        - fnm
     - name: install-fzf
       description: Install fzf, a general-purpose command-line fuzzy finder
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-fzf.md
-      sha256: 4ef004b8535de396fe8aad02c72b76b1fd132e092c964be238846890edf0e8af
+      sha256: 76d277475393892bb48656ca62d228d30adfa64220738f14c8be3ec3cd65bfed
       depends_on: []
+      provides:
+        - fzf
     - name: install-gcloud
       description: Install the Google Cloud CLI (gcloud)
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-gcloud.md
-      sha256: ae2271cbe1056c49ae81304ec2332f218c3c56cf3ad5c6d45fdf3d236e5fc155
+      sha256: 7ed936ecb4c9028b29b1b89647765896d7559d36c8e80b07e409a0ca74063c00
       depends_on: []
+      provides:
+        - gcloud
     - name: install-gh-cli
       description: Install gh, the official GitHub command-line tool
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-gh-cli.md
-      sha256: c8f7b4a094f159aa920bddcfadbea587f9c8cafacbc757b9404d95089fecfc22
+      sha256: 8f0dc77e25722eaf502f170ac539c7aaf2e2a8f4bb0a6a9fcda9baa8baf1f324
       depends_on: []
+      provides:
+        - gh
     - name: install-git-filter-repo
       description: Install git-filter-repo for rewriting git history
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-git-filter-repo.md
-      sha256: 1a3bf769512f82b25b4312449edc71bf177d7a15b357a04140c9c71ae9ef16a9
+      sha256: 391178166eaa1e784c5daa2a6bd84ae4ed674e1dabbb00210f9b4c30cf812bfa
       depends_on:
         - install-git
+      provides:
+        - git-filter-repo
     - name: install-git-lfs
       description: Install the Git Large File Storage extension
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-git-lfs.md
-      sha256: 6a77071a94d682b46fe010957a46f8f626f66d16b5df6df3138f395766fa9b43
+      sha256: be285423fccea80a3339ff0cb75cdcdab8a2c5d8bdfc6fdc04e421ca96afb0a3
       depends_on: []
+      provides:
+        - git-lfs
     - name: install-git
       description: Install the Git version control system
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-git.md
-      sha256: 944b648b2fadf4fc9405781c2a20a39298549598335b5669f0098c43a0b12222
+      sha256: bd1f32600b8c603f1bbaa48a9d05a812590a22cc49c0d7cc774201aac17197f2
       depends_on: []
+      provides:
+        - git
     - name: install-gitleaks
       description: Install gitleaks for detecting secrets in git repositories
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-gitleaks.md
-      sha256: c53ba69b926f3643d7911ca1669c5d93952f7c3be2bc46c8a418a7f345beb73e
+      sha256: 8342c9c1c718bb583b5362d46f023dd76f2f54d632a71fccade3aa2c64c0a328
       depends_on: []
+      provides:
+        - gitleaks
     - name: install-glab
       description: Install glab, the GitLab command-line interface
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-glab.md
-      sha256: bea314683fd8cbd1e1998052e3a9331c9e634b5d66c2b6c2ab25f58acb77d075
+      sha256: ca8fcf5bcd70869fca3fbd353a5045d52aef5fe85a7403c5a8246cf79f6d3bf7
       depends_on: []
+      provides:
+        - glab
     - name: install-goimports
       description: Install goimports for formatting Go code and managing imports
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-goimports.md
-      sha256: 1af8c309a93c172fe6c37b9654970e241bacdc2a2954124d061077887fd15c19
+      sha256: 79542ed5733116bb12366e218cc7e4f41474ba0a6f4a2b5cee6ccd8d05bb5ad9
       depends_on:
         - install-golang
+      provides:
+        - goimports
     - name: install-golang
       description: Install the Go programming language toolchain
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-golang.md
-      sha256: 232ab2f3028d07678e7f774077c6cfae42099827f1605cccc27c6fa25cd0db9d
+      sha256: 2e3f9af26c428e6662845d4ea05925274d5ae30918ed4ef6f56731cc79022d4d
       depends_on: []
+      provides:
+        - go
     - name: install-golangci-lint
       description: Install golangci-lint, the Go meta-linter
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-golangci-lint.md
-      sha256: 6ef639510b2254f3e40525594438c4b380f2c82daf8b3c82b6512712689b8917
+      sha256: 2d462479a35ce65b46dec584b9d2f5ea5deaa56dab4a4778db7068118273dc96
       depends_on:
         - install-golang
+      provides:
+        - golangci-lint
     - name: install-goreleaser
       description: Install GoReleaser for automating Go release builds
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-goreleaser.md
-      sha256: fdd7993b2c04bdea5358f78a63565f905d2cb8848a0e3a2592d21aade74b7072
+      sha256: 943004a2a1cc972f7b1363289a66c6052ab23ac476e88632ff06362474aadab3
       depends_on:
         - install-golang
+      provides:
+        - goreleaser
     - name: install-gradle
       description: Install the Gradle build tool
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-gradle.md
-      sha256: 899532f623991c21595763245a097ffd7943de5c318c50ac777250f3e2ff6c2b
+      sha256: dacc2803f4d3c472faf8bd563e6e667cc2aff196abb4b3c6e79506b9d67d313a
       depends_on: []
+      provides:
+        - gradle
     - name: install-graphviz
       description: Install Graphviz for rendering DOT graphs
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-graphviz.md
-      sha256: d1aae51197c9c6d984bf07c6a33772e4116ddeebc4cf6fee4b3cd0f1ca79722f
+      sha256: d18bf7e49c3506977c6f5d0fe9d964348bb745900f4c34321e88f881d4e04c08
       depends_on: []
+      provides:
+        - dot
     - name: install-gron
       description: Install gron for making JSON greppable
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-gron.md
-      sha256: 230f4c566d18a976e175ee1aa4af175ffda2095d72fd49fd5f90a3d0c34dd63f
+      sha256: 2a3f1943770aefd30aa062fa02331d08e742535e885e4176fc53a978e1c68093
       depends_on: []
+      provides:
+        - gron
     - name: install-grpcurl
       description: Install grpcurl for interacting with gRPC servers from the command line
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-grpcurl.md
-      sha256: 9a4540ba9289035b55ddaa80ff365433e10a6a662f2a6b052b7c9490407c1242
+      sha256: 37aa30e0e2a83afa49d3e57340b7fcdb1365332f8074b9720e942303899fd6f2
       depends_on: []
+      provides:
+        - grpcurl
     - name: install-grype
       description: Install Grype for container and filesystem vulnerability scanning
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-grype.md
-      sha256: 859433f2b9401d7e137a8b18889c4cd2f78994bf181260f25879409e716f46f3
+      sha256: f55af99baa021b466b69142a2c853bec9cd264da3051e9fa73d6fb2d1b0b3dcf
       depends_on: []
+      provides:
+        - grype
     - name: install-hadolint
       description: Install hadolint, a Dockerfile linter
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-hadolint.md
-      sha256: 6a9c8da8fe859f12b2706f89384132f0a45ab2e84d7077ba7d227377b2d8975b
+      sha256: 72e09b540f196473c42fbb80925f49c825716864a9f3cc759aa2e6a38c3ef292
       depends_on: []
+      provides:
+        - hadolint
     - name: install-helm-docs
       description: Install helm-docs for generating Helm chart documentation
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-helm-docs.md
-      sha256: 3fe9f2ff861bbd3bcb995cce58ce3c32ca533d8f056c571fd87f0db99f172477
+      sha256: c147050c9c9ae2ea360c8243a3126bab359147ea3f6ca26856793b71bdcb9cc5
       depends_on:
         - install-helm
+      provides:
+        - helm-docs
     - name: install-helm
       description: Install Helm, the Kubernetes package manager
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-helm.md
-      sha256: 0b3bd9ac28e115fa70472c059517879188028bf14d9e17944e82e4c419415e8d
+      sha256: 6f6b2e392675772e181ba4b48c286bc6cc2a34316a563518b4cb6e7fcf587494
       depends_on: []
+      provides:
+        - helm
     - name: install-helmfile
       description: Install helmfile for declarative Helm releases
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-helmfile.md
-      sha256: acbca6f1570dfe5cccd024454cf4c160bfd8ce30bb29bf633efbb5ac2e033987
+      sha256: a6297dbc7c6669d447df8c1f5b43df9697c94a6f6d33ef4f565afff4ec79cccb
       depends_on:
         - install-helm
+      provides:
+        - helmfile
     - name: install-htop
       description: Install htop, an interactive process viewer
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-htop.md
-      sha256: 7bfd20eb96cf0a73aeee9b4de7dfbb02259de26cd58ff86df9b2f1092d9a0135
+      sha256: 8e5e9620c7ff743a303fcb4a3249f016c761a9ec10a421551bd530b20ba520af
       depends_on: []
+      provides:
+        - htop
     - name: install-httpie
       description: Install HTTPie, a human-friendly HTTP client
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-httpie.md
-      sha256: 87a9bb8f182e8ebd76667491d183febcb8dab1b72d72532309ddcd72bb05f527
+      sha256: 94c3f6c2d9a40d0e75156338e3e166cced065445f0b9d8ef44cfa855981d9653
       depends_on: []
+      provides:
+        - http
     - name: install-hugo
       description: Install the Hugo static site generator
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-hugo.md
-      sha256: 10b1593fc4434af6cf517b5f81795c708322a29e7cafa4bbaf5d7f87e71dfc0d
+      sha256: 20b9c8cb55670bb52f299c3f07e1021cf65e6adecc3046c72636073f574e3438
       depends_on: []
+      provides:
+        - hugo
     - name: install-hurl
       description: Install Hurl for running and testing HTTP requests from files
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-hurl.md
-      sha256: 41257cd3dd6a3340f10cc3c6ff79e9371d39cb14a89247a3b3f148a0f8df76f2
+      sha256: 1f764a463bb10c58f5798e21c4babbfae1c0b1d85583f5b5c6e481b05c65a8e0
       depends_on: []
+      provides:
+        - hurl
     - name: install-hyperfine
       description: Install hyperfine, a command-line benchmarking tool
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-hyperfine.md
-      sha256: fa9183d10c9974efeabf6f2f83569ffc0c2261a66676ed8dd34cd8fb10e32568
+      sha256: 5d77e59f15396b95e2a128ef1ca09b670f4bc82c24b432b85de7a3065248f65c
       depends_on: []
+      provides:
+        - hyperfine
     - name: install-imagemagick
       description: Install ImageMagick for command-line image manipulation
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-imagemagick.md
-      sha256: 90267f05eb807ef47b7f86c5dc6625d42e5ba3a262356b3032d74df6c2a43ee8
+      sha256: 467d3fcacb34413287ec2dbff44a1a2602ab22192bb0421cab505c6ae270a5bd
       depends_on: []
+      provides:
+        - magick
     - name: install-istioctl
       description: Install istioctl, the Istio service mesh CLI
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-istioctl.md
-      sha256: 25f1b4e0aea3915cc70d4639000ccf52cac524dc42aadc1d6f3d53c59217be6b
+      sha256: 5238254f1a99cee628c137961312fdf08caeca59eea29536eaf016e4103e9f8e
       depends_on:
         - install-kubectl
+      provides:
+        - istioctl
     - name: install-jq
       description: Install the jq command-line JSON processor
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-jq.md
-      sha256: d66183516219fa79e29426996955e9b4db3a2aed65bad2c0c963d195c75274d7
+      sha256: e5e79bfbacda58dfae7d348704b1c00ca53dffdfcf588e1e941b7441537e0e08
       depends_on: []
+      provides:
+        - jq
     - name: install-jupyter
       description: Install JupyterLab via pipx
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-jupyter.md
-      sha256: 13d94b6bf1a77e0bd962f5bb57fbf6ac25c13ee44a40d2dc50125945b125c40a
+      sha256: ff05fb8623a0b78031fc594e53c38bc05396ca792c8f8e6d3f029da0e962a16f
       depends_on:
         - install-pipx
+      provides:
+        - jupyter
     - name: install-just
       description: Install the just command runner
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-just.md
-      sha256: 9ec4a536ea2a26149eec0ba774b84b8943702283fec7fbd98266bf28348e378a
+      sha256: 3d5e6e6b3157a50017d2b513382b58e071ed27cb2dfe1ebbe86390f0ead2d2e5
       depends_on: []
+      provides:
+        - just
     - name: install-k3d
       description: Install k3d for running k3s Kubernetes clusters in Docker
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-k3d.md
-      sha256: bf5a19ef498ecd7ffb6f8b92247daf4149158ea775bc0040ed8c1a5888f0a31d
+      sha256: dd172c956950bd01fca31ff7d514dde91018bc6e4a4abc63fec7ca5aec44864d
       depends_on:
         - install-docker
         - install-kubectl
+      provides:
+        - k3d
     - name: install-k6
       description: Install the k6 load testing tool
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-k6.md
-      sha256: 339d4ca2472ee30158034a26088abe5348f2bcf96b02f003abba1f9972a03d30
+      sha256: 6abb15d147b498511f22725553f0fa79db6328074b9ed9f29410b9ac994148a4
       depends_on: []
+      provides:
+        - k6
     - name: install-k9s
       description: Install k9s, a terminal UI for Kubernetes clusters
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-k9s.md
-      sha256: c9891ea72b8d3be470028ea57996a54815a2178a1882ee823c2c3b876d703b32
+      sha256: 16ecdd57d0447651d8dd1283a483a80b2b8799d89fbdf970fe2fb7043087fb1b
       depends_on: []
+      provides:
+        - k9s
     - name: install-kcat
       description: Install kcat, the Kafka command-line producer and consumer
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-kcat.md
-      sha256: 5786a9b8ede416d6132b9efb57109e4f8f8aff1dca7c6f247cad047e9b47608e
+      sha256: 5db48c3d0c01a378580bebf20269ec0807215a54dc1f68ae1ed73d361e7946e0
       depends_on: []
+      provides:
+        - kcat
     - name: install-kind
       description: Install kind for running local Kubernetes clusters in Docker
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-kind.md
-      sha256: bf6e0e2e827403bd18fbbcfc22637cae85ce98b8e2f119df7b888d2cc8099d97
+      sha256: 440017794df73abbde2fb9114f8106d970a0baa84cc2b322589401cea36b3633
       depends_on: []
+      provides:
+        - kind
     - name: install-kubeconform
       description: Install kubeconform for validating Kubernetes manifests
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-kubeconform.md
-      sha256: 9b8868def4cca4e172b103124dc31bb6634a7176ac827af2d7fccbb81bd527e8
+      sha256: 9a24812e6a08be9ecb1e6a7d36321b2cb939c6c0897bb8f802448434c6a8c5d6
       depends_on: []
+      provides:
+        - kubeconform
     - name: install-kubectl
       description: Install kubectl, the Kubernetes command-line tool
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-kubectl.md
-      sha256: 99a0eca94e229a17eb2e0631fef1a94deb5959bac6d57d7e3d99faf8ebe6eaf5
+      sha256: d548530b448c62f4044e736e6e72b425421153e573e87dcbabb94734ac0f75e7
       depends_on: []
+      provides:
+        - kubectl
     - name: install-kubectx
       description: Install kubectx and kubens for fast Kubernetes context and namespace switching
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-kubectx.md
-      sha256: c1c3898aa88c0d37f6121406e8eb02157c96db1cde8cd4d13cb9039c73b591cd
+      sha256: fc59c091b158e9444f30616277850945a0193775cde52fc64494c26f74f6e4a3
       depends_on: []
+      provides:
+        - kubectx
     - name: install-kubeseal
       description: Install kubeseal for encrypting Kubernetes Sealed Secrets
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-kubeseal.md
-      sha256: f117d24e467de1d9219ce47aca96e83a22cd81fb5a352585434ca33b6dab2bbb
+      sha256: 74caba82b2ff6ec65f5f339d64cab04ee70f472d89644534a2800387afaad41b
       depends_on:
         - install-kubectl
+      provides:
+        - kubeseal
     - name: install-kustomize
       description: Install kustomize for template-free Kubernetes configuration
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-kustomize.md
-      sha256: 49e9859b359217f05d59fbe0f8ad5f4da1015861ed9c65dcbbd9ac6468d0d011
+      sha256: 58319b0e2bddd40ddb19ecd49a9ba471b9d933895937b571ed98759de1084c2c
       depends_on: []
+      provides:
+        - kustomize
     - name: install-lazydocker
       description: Install lazydocker, a terminal UI for Docker
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-lazydocker.md
-      sha256: 45c3efa3d24febaf15755fef41df5c6da85804f29596e61c37a313962964fa4f
+      sha256: f68852582c2603fb4791d1c45e12d1b972bebebf4ddedbbb849b9d2f03f7f788
       depends_on: []
+      provides:
+        - lazydocker
     - name: install-lazygit
       description: Install lazygit, a terminal UI for git
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-lazygit.md
-      sha256: 4fcaeb3531636e14378746a3929772f4cb13a42ba51a860ccc4bc7d974f896c3
+      sha256: 4ae40af3f2da95efa84e1fa535a1a2e731c5a30db99f2a87a8673054f1407850
       depends_on: []
+      provides:
+        - lazygit
     - name: install-lefthook
       description: Install the lefthook git hooks manager
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-lefthook.md
-      sha256: 0344a919cf1f8497578a9afc909fc341baf4ece88883d59c16b289a3dbd981b6
+      sha256: 40003bf6433d595f4669a593d71a6e3db311cf5b6c3b26839fca089c4e868df2
       depends_on: []
+      provides:
+        - lefthook
     - name: install-lens
       description: Install Lens Desktop (kubelens), the Kubernetes IDE
       version: 1.0.0
@@ -964,134 +1168,177 @@ packages:
       description: Install markdownlint-cli2 for linting Markdown files
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-markdownlint.md
-      sha256: d1505d14d2a65cce7f8ca51f23d06dee80f2a63629bc9724fd1200920738c80e
+      sha256: bef941fc37e60287ba6b0dc4e6dc719f9da7ce04f7b95126942073edf594eab5
       depends_on:
         - install-nodejs
+      provides:
+        - markdownlint-cli2
     - name: install-maven
       description: Install the Maven build tool for Java
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-maven.md
-      sha256: 46abbb6c112a064751ea341f46caa38ee298fd1c4ce84368b2cf5b315591bc77
+      sha256: 63fc09807651cc3c40d5584250c55eb7c3a5c4bc5d7875b80dc9f52875b83610
       depends_on: []
+      provides:
+        - mvn
     - name: install-migrate
       description: Install the migrate CLI for database schema migrations
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-migrate.md
-      sha256: c407504ba3b288c582c33282d25fb3ff9b4a208b9aeb5ff2d29174fa62a13f3c
+      sha256: b5e9287ad9ec549ad1862a898a7be65b864f56317bc4d0322181143ab8ab168e
       depends_on:
         - install-golang
+      provides:
+        - migrate
     - name: install-minikube
       description: Install Minikube for running a local Kubernetes cluster
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-minikube.md
-      sha256: 71415bd99df4ff268afaa85bd283dd234ef9209c4abb49ac78220d85a77ff87c
+      sha256: 1d16ad77a0a262216c406ff97b96cde62712cc27ffcadb03e40aeaa98023ea0c
       depends_on: []
+      provides:
+        - minikube
     - name: install-mise
       description: Install the mise dev tool version manager
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-mise.md
-      sha256: 9a6666e3d13a8ddc90e354070c200270499b344ca1dd6b6775632cf71bacf383
+      sha256: b978ed8f64f3bbaa6276ea3aeb7f0c396eb7dfe603cda7f439f2f2f53f0e13cf
       depends_on: []
+      provides:
+        - mise
     - name: install-mist-cli
       description: Install mist-cli for downloading macOS installers and IPSW firmware
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-mist-cli.md
-      sha256: 2f3114684ee7d6a0134ed3ef2ced6abbce95199f5679b06372bf72a775130fe2
+      sha256: 5cf1366ec8578bc6d5ae8c7a3aba7d789cdf9e2d48899387ac2f9f7c19a28916
       depends_on: []
+      provides:
+        - mist
     - name: install-mitmproxy
       description: Install mitmproxy for inspecting HTTP(S) traffic during development
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-mitmproxy.md
-      sha256: 4a1ab1d3adfd43a4fd7538c9ccba36d5909797c6d5b1a97b8825e88a8b61334b
+      sha256: 0caf8093f1f15c05c5da659bb1a4b972834905cf85bef6b19d59b33c017956d2
       depends_on: []
+      provides:
+        - mitmproxy
     - name: install-mkcert
       description: Install mkcert for locally-trusted development TLS certificates
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-mkcert.md
-      sha256: 6f4e170121b5e221f6e3c95b9891f59ff5d407b7935a90c8fa6d685f3506345d
+      sha256: 6547a6724aa685fbd2b19d74f04def9665af1f235206488c92cf00c6b5c3ee1a
       depends_on: []
+      provides:
+        - mkcert
     - name: install-mkdocs
       description: Install MkDocs and the Material theme via pipx
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-mkdocs.md
-      sha256: 2bc549affc7e8bb67a68dab9159b944585e0b0d4a31ba0e3e1884fbce52aac05
+      sha256: 9c8b19c0d968078bce596c263f74b03f0ffefaa55f231e1edb0d8a6c84b8bf3b
       depends_on:
         - install-pipx
+      provides:
+        - mkdocs
     - name: install-mockgen
       description: Install mockgen for generating Go mocks from interfaces
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-mockgen.md
-      sha256: 786284c1119e3c99d48b7f1cbf605c2ba59aa2be104521ea45b10fa788773502
+      sha256: 458a162acd12a8cff95850e348b4cc5521c951ed21913eaa38035953f33dfbd3
       depends_on:
         - install-golang
+      provides:
+        - mockgen
     - name: install-mongosh
       description: Install the MongoDB Shell
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-mongosh.md
-      sha256: 2f60b24a539c5db328e2416582017ae66c9214323ff34c973f1f8fd3da3c7326
+      sha256: 865217d7369c546555b9a78b92adac4896b6597974549c9f0a1ed89886268971
       depends_on: []
+      provides:
+        - mongosh
     - name: install-mypy
       description: Install the mypy Python type checker
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-mypy.md
-      sha256: 30e1717d8e53536bbf9e14e3dcb748f08edb03852e8c6594fe59841dd09d02e4
+      sha256: 05f8eee9346da6296107ff8b344fad2643fffcbcd34a7b7155f2b16e2797d17b
       depends_on:
         - install-pipx
+      provides:
+        - mypy
     - name: install-mysql-client
       description: Install the mysql command-line client
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-mysql-client.md
-      sha256: 79de91b271c7aca07516ab24bef55edaec8925cae537bc71e520744982fe84a2
+      sha256: 28524d8c52b90844c44b03e32886ebeb2fcd9eac4694df32653b6adf81c810f2
       depends_on: []
+      provides:
+        - mysql
     - name: install-nats-cli
       description: Install the NATS command-line client
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-nats-cli.md
-      sha256: a1511aa66c5ae8215d7a143fb8b483f23726af6acc2760610b0d88881ed456f6
+      sha256: 1e67cab18186df8e9245b52542975346f8c0c04b5bccdd24a6bfedf732c1a26d
       depends_on: []
+      provides:
+        - nats
     - name: install-ncdu
       description: Install ncdu, an interactive disk usage analyzer
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-ncdu.md
-      sha256: 96c5303f6c9cf7f17e2287eba86953f7819092595b54d53ad5619710f4510065
+      sha256: 2ad2b190e0893436e625ae1b41cface07c202300f9bf81dc762733e43e778518
       depends_on: []
+      provides:
+        - ncdu
     - name: install-neovim
       description: Install the Neovim text editor
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-neovim.md
-      sha256: d70186e8d22e97dc3977e24abc2d41be07bb63cb96811b0ddd0143875c977551
+      sha256: 062afc75249e91c857d3cb956f14a0a0685280129a23867a29c08af2b03da31f
       depends_on: []
+      provides:
+        - nvim
     - name: install-netlify-cli
       description: Install the Netlify command-line interface
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-netlify-cli.md
-      sha256: 53230398ca58872a120518093bad847f5fce7384192c43ba795426cdceb394d3
+      sha256: 00c4f4723d7169c804defbbe9ec5313900291af5885b28a1176bfee9d359901e
       depends_on:
         - install-nodejs
+      provides:
+        - netlify
     - name: install-nginx
       description: Install the nginx web server
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-nginx.md
-      sha256: cae93097c1e646cd5b0e87db79f05363a25b16690d3a1f47f7a3a676e84ad051
+      sha256: 317861b3cc5062a013eae432fc8dc8d9297067c980bcd94db0eb484aa940d0e6
       depends_on: []
+      provides:
+        - nginx
     - name: install-ngrok
       description: Install ngrok for exposing local servers through public tunnels
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-ngrok.md
-      sha256: 0d3b00b0f96e50315a76654aa287ed828940d1e0de939e205eb645724d6642a8
+      sha256: dc33cc961cb885f33a2c438699e7a8653c64c1fb7d5c13af40d9b98f3ffba7da
       depends_on: []
+      provides:
+        - ngrok
     - name: install-nodejs
       description: Install the Node.js JavaScript runtime and npm
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-nodejs.md
-      sha256: ae0f77055786e6e241748461d0380c68ae5047921b97102bfb986cadd5818955
+      sha256: ab7380bae55744ea021b02f008f7ac68401551a693f7e6ad2ff746765fe8fa78
       depends_on: []
+      provides:
+        - node
+        - npm
     - name: install-nomad
       description: Install the HashiCorp Nomad CLI and agent binary
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-nomad.md
-      sha256: e61ac4dc90fb4130983a4afd3ca172c959a9becc66d50175e469b68f9f3c56da
+      sha256: be05b55f0bbde8147f8729dde316dbb1fc3324a169b2e4bfc2a1820f32d08866
       depends_on: []
+      provides:
+        - nomad
     - name: install-nvm
       description: Install nvm, the Node.js version manager
       version: 1.0.0
@@ -1102,279 +1349,371 @@ packages:
       description: Install Ollama for running language models locally
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-ollama.md
-      sha256: 91a1e9d216507af7a615cfd338836b1facb1078f4ad3ff36b51531c540276fa7
+      sha256: 039186a450cfd9abb04540b40bf6644c56002be4a130d4710ce62d15a1a04fa2
       depends_on: []
+      provides:
+        - ollama
     - name: install-opa
       description: Install Open Policy Agent for policy evaluation
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-opa.md
-      sha256: 07434266f8b8771440af62fb72016ec8bf9461db20d1e8ea74b6f5e443025299
+      sha256: 1bd832bf1a4458f5022c5dddee4569771917150ef3894e63cb7bdb723040e560
       depends_on: []
+      provides:
+        - opa
     - name: install-openjdk
       description: Install the OpenJDK Java Development Kit
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-openjdk.md
-      sha256: 0bdccb99596f9e9a2d8a4de88872c79748fabc35fa2aa05f672c05fa25fae94f
+      sha256: 440b687cfbc64cf582c4ec224b79b1209e56f9b41737ddd3474ee20eee5349b6
       depends_on: []
+      provides:
+        - java
+        - javac
     - name: install-opentofu
       description: Install the OpenTofu infrastructure-as-code CLI
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-opentofu.md
-      sha256: bc51e4fbd1f3057f32e8d647c955ed8770ed7e866188f125f1b32a2ffc84c9f2
+      sha256: 604bdfbf9658932eaa31ca73c9b115adb8ccfc05a4db47f5845f4818ab823fac
       depends_on: []
+      provides:
+        - tofu
     - name: install-osquery
       description: Install osquery for endpoint inventory and compliance queries
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-osquery.md
-      sha256: a730c04ed2b32169ca01290ceff78bd907682e97065052e6b5abaa5fc152054b
+      sha256: 8072dbd22541787a7b4f68fa6ac4b712cfa2e6b4ac441fae39b5a4971f401934
       depends_on: []
+      provides:
+        - osqueryi
     - name: install-osv-scanner
       description: Install OSV-Scanner for dependency vulnerability scanning
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-osv-scanner.md
-      sha256: 24b9b7af47d3916eb47639d92a14662354bb01cbe3cc405ac4bfb8ef9a13ed01
+      sha256: efd00c760a1c1df134f3c9d529bdeed757dcbc2d87becf10228184f6f1c43536
       depends_on: []
+      provides:
+        - osv-scanner
     - name: install-packer
       description: Install HashiCorp Packer for building machine images
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-packer.md
-      sha256: 84a21790678d79313671811c1b3692c13e61b8985accd1d1a3ee39c6ca39bc6b
+      sha256: 3b2cbdc47b06b273301e83b76fba32a19eb66cc27b7c6fba80abc7bccc174a92
       depends_on: []
+      provides:
+        - packer
     - name: install-pandoc
       description: Install Pandoc, the universal document converter
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-pandoc.md
-      sha256: 7e673fe283d1ea487c41495cdd9cc45abe77fa172a9048d34dbda90c686ae77e
+      sha256: be62801a98432f924e6c3252de238bee66f8ef000068826162ad7d2abf3d6ac2
       depends_on: []
+      provides:
+        - pandoc
     - name: install-pgcli
       description: Install pgcli, an enhanced PostgreSQL command-line client
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-pgcli.md
-      sha256: b705954db763b510557b9d26a6cf2d778ba8d92a77728ec5c94ff373a485e0a9
+      sha256: b4a20ee4d1173d3805675fb9a7ef2e6e2e11f26cc925dae505f2876f0622a901
       depends_on:
         - install-pipx
+      provides:
+        - pgcli
     - name: install-php
       description: Install the PHP CLI interpreter
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-php.md
-      sha256: 2fe1279ee253733e7cbcf0c0bbb5d673b0f0fbe7b172f76050560c41c44776a0
+      sha256: 6a7047ee97636ca4b3a01e9dadf21bce092c246fd301097f1f9b2cca212b3764
       depends_on: []
+      provides:
+        - php
     - name: install-pipx
       description: Install pipx for running Python applications in isolated environments
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-pipx.md
-      sha256: 7f1d0d7cabbd78e522af5395315d0a1952e3dbe22121a5dfd6518ca735f44109
+      sha256: 86f2e714edbe66de39739ec7037303bd0c8c56c4491133ac22f69ac2690ae089
       depends_on: []
+      provides:
+        - pipx
     - name: install-playwright
       description: Install the Playwright browser automation CLI
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-playwright.md
-      sha256: 63212b266df9327c4c1bb158195e88e017bb1aa45ab3ba13f8910b4bf3c4c4f1
+      sha256: c995a2d04734cf99d0b5548742bbb10585138b70371ceafd9dc63f23225c9e09
       depends_on:
         - install-nodejs
+      provides:
+        - playwright
     - name: install-pnpm
       description: Install the pnpm package manager for Node.js
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-pnpm.md
-      sha256: 15aee2901cdee58a9acf4ec86a46ac8b910bee84d4bcee9526bed09d8b96a487
+      sha256: 6abbd5c75d2fabf4b037c335c69f198b18ff38b56e09e5f724cd9ea89ffb3932
       depends_on: []
+      provides:
+        - pnpm
     - name: install-podman
       description: Install the Podman container engine
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-podman.md
-      sha256: a6050bdbf4fdf8c69b1d620d9b2455a1cd3050d1b7cefa3b228a3e52bf2b54b9
+      sha256: 2fa71840b0dfca31c21c36adf1df704f24a54431889e81b7e0ede59410e3eec9
       depends_on: []
+      provides:
+        - podman
     - name: install-poetry
       description: Install Poetry, the Python packaging and dependency manager
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-poetry.md
-      sha256: e338749fc9f48f25939d5a0bc1994e75dd383101aeae66761b39fabf69dc44e3
+      sha256: 68857b239d54ae2f0c095d9d2f69053e08e59f726dab7ab9fb95e0cd7fa1db10
       depends_on:
         - install-pipx
+      provides:
+        - poetry
     - name: install-postgres-client
       description: Install psql, the PostgreSQL interactive terminal
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-postgres-client.md
-      sha256: 7c228b233db8b7490247bddd3d2adf35c69e572059636eaf4de3eebd4d5b34a4
+      sha256: d93db11d332e4372d7117518d9ddfac19351e0422c36b955af54ec43dfaf47c8
       depends_on: []
+      provides:
+        - psql
     - name: install-pre-commit
       description: Install the pre-commit git hook framework
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-pre-commit.md
-      sha256: ac3a38ed818a8f4da808ba0ab73eb1146de5b525d8a9c1cf38a586cb71cab887
+      sha256: 9cfd48da2b22417098b9ded789c8e05d4b585bbcb2c8aa74b679029b33d24095
       depends_on:
         - install-pipx
+      provides:
+        - pre-commit
     - name: install-protobuf
       description: Install the Protocol Buffers compiler
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-protobuf.md
-      sha256: 2e6d8567cf8fd5dec30e16382ed76d0dee437c4b5f8edd92917f9e549464cacb
+      sha256: 1daa2330e6bf3b1e4af6c60115a178ac5996155f67839e4edef37fc9eabd9ca7
       depends_on: []
+      provides:
+        - protoc
     - name: install-pulumi
       description: Install the Pulumi infrastructure-as-code CLI
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-pulumi.md
-      sha256: a4a3c8aa229f622cb98471ceafd03390bc6c83faf1c70f3d2868aa2c856c0e70
+      sha256: c15c4096bd85c287d68c901670c66e5135608dffbce28d0752d4021b226cfe2b
       depends_on: []
+      provides:
+        - pulumi
     - name: install-pyenv
       description: Install pyenv, the Python version manager
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-pyenv.md
-      sha256: a624b691c1b58a22c9a9afdcc14c478b9c4005c03767387871cc7ba706fe780c
+      sha256: 6aa825fbd5a3a5c035ebec9eb3a512fa177cebf788a017cbfc9afadc5c286ede
       depends_on: []
+      provides:
+        - pyenv
     - name: install-python3
       description: Install Python 3 with pip and venv support
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-python3.md
-      sha256: 3c9918a863b033655bee61b7aeadcb3f4c859cd4cd4b0228278f0ca6418592c9
+      sha256: ff48404ccd0277c8a685e1570fe3623d8dc45e1fcd9e5f1d333ee1acc97eafa5
       depends_on: []
+      provides:
+        - python3
     - name: install-rclone
       description: Install rclone for syncing files with cloud storage
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-rclone.md
-      sha256: d39cbc5dc0aad0a6f7233c85b40aef9f5553b4319d0477cead0133100f559507
+      sha256: 716939838e004edc8400a734c6a70cbe92d8a56ab9e3b7987986b23cc4e2f583
       depends_on: []
+      provides:
+        - rclone
     - name: install-redis-cli
       description: Install redis-cli for talking to Redis servers
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-redis-cli.md
-      sha256: a700b891bf04f20c2c96023f08281f337086ecb22b7ee01def730c07dac96f41
+      sha256: 2b32528303bd8acda43d4621593714c0f3303a58708b8ea2fed386f47160a6c5
       depends_on: []
+      provides:
+        - redis-cli
     - name: install-restic
       description: Install the restic backup tool
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-restic.md
-      sha256: f1afe2bd841bb7e7cfde1ba0027c19c56a761aa013ae3d0f9a2305f5cf663297
+      sha256: a9fdf23b9851376af9fde04f4e618411f9716ada080cfbb826aee07e373f3724
       depends_on: []
+      provides:
+        - restic
     - name: install-ripgrep
       description: Install ripgrep, a fast recursive line-oriented search tool
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-ripgrep.md
-      sha256: 4892a3d013488357a3aa7b736fccffe0369adc09399b098833bea3e143c587e6
+      sha256: 9fc74a0e93fc47f581123b992fddf854d43c7e1a0ba92c40f930477a3e3c2bee
       depends_on: []
+      provides:
+        - rg
     - name: install-ruby
       description: Install the Ruby programming language
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-ruby.md
-      sha256: 866b9385e538f6de98098ce861895198e7174ab9b97301f8dc70284930e91a60
+      sha256: 985f739113181a8e9bcfe820df92fbfcd50f885720592a6b16abf5893e6e4218
       depends_on: []
+      provides:
+        - ruby
     - name: install-ruff
       description: Install the Ruff Python linter and formatter
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-ruff.md
-      sha256: c33f8d7494aff95ce78570983ab2238fb4da6321dbde1b5af6e907ef8342f59f
+      sha256: e5459582961b39ab60853f6826163c8ffb035ec23e41b6a2aab8a9b02efc1c17
       depends_on: []
+      provides:
+        - ruff
     - name: install-rustup
       description: Install the Rust toolchain using rustup
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-rustup.md
-      sha256: 127183107bcf80cd9903fd1605ede9a7cb3bbd9037c58456337247d17210edd5
+      sha256: 4ae5add2b1d19e9064bc67564563bcb70ab5af7bf546b0cf365eb2589258b428
       depends_on: []
+      provides:
+        - cargo
+        - rustc
     - name: install-santa
       description: Install Santa, the macOS binary allow/deny listing agent
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-santa.md
-      sha256: b17ee6ca0aa30def3a971fd1badc070e971a10217f05310adf4b2c7a9bbf3089
+      sha256: 86b0b52ccaafbd5ef58da39576dff50560c13ccac7106638af154f001bd4b099
       depends_on: []
+      provides:
+        - santactl
     - name: install-sd
       description: Install sd, a simpler alternative to sed for find-and-replace
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-sd.md
-      sha256: 2ddac501250b640f86e174f0374f007f7b09114c8101dde389ae28fc504dc4dc
+      sha256: 77b76ab561c939a05dfe69ba78d2e8938cf51c6a6b044069b15b44a987c65d72
       depends_on: []
+      provides:
+        - sd
     - name: install-semgrep
       description: Install Semgrep for static analysis and security scanning
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-semgrep.md
-      sha256: a5255e494b89e097cf4d01d15ca1b5988a9888416d67d46a35aa85fa04adfbe7
+      sha256: d3afdf90d76feea848348d69ccf94d6d1b5baf9f363db4286a05fda69a6a736b
       depends_on: []
+      provides:
+        - semgrep
     - name: install-shellcheck
       description: Install ShellCheck, a static analysis tool for shell scripts
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-shellcheck.md
-      sha256: 83be77e061fd50d60453b16164b08dd42ce67587c2a145a66236adb614a4eb57
+      sha256: a1c6d56d95e56709fe66b1d3b37f5ebebd2e1b8d564c91b298af2c88d32e3d76
       depends_on: []
+      provides:
+        - shellcheck
     - name: install-shfmt
       description: Install shfmt, a shell script formatter
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-shfmt.md
-      sha256: f10633c3905f3ca720b1505a9aeb2b1a3861a6ddb6f66dc713042d39d7e9c2eb
+      sha256: b85fcdc4c2c7df5b9b048dd7f98b48ca5c73bdc140cee384fc699ae94435acc9
       depends_on: []
+      provides:
+        - shfmt
     - name: install-skaffold
       description: Install Skaffold for iterative Kubernetes application development
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-skaffold.md
-      sha256: 5c479ab4ecbfdcbb4fe7d7da915496eccc410cc948b351980d42e8e9c5d2f8f9
+      sha256: 73667c3610af2b79bc0d93b523aa050c03a16cffc6c9a643dc5e49e50e15d700
       depends_on: []
+      provides:
+        - skaffold
     - name: install-sops
       description: Install SOPS for managing encrypted secret files
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-sops.md
-      sha256: 7ede48d1b9cb3ae1d2967602aaedd1b6479c3cd454ed7de073721b7827410e7c
+      sha256: 45a8aba27238430008d8f5dfed3f0ba3f15edae1313bb76d2d68a5701f2142d2
       depends_on: []
+      provides:
+        - sops
     - name: install-sqlc
       description: Install sqlc for generating type-safe Go from SQL
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-sqlc.md
-      sha256: 016665d433a1916482eeb75c35d48a1e1542279ca19ed9455ec7b9f497e2d6fb
+      sha256: 6cea7bd8585d4a385cb581447db2c64b06a1ce519dde7a455ec71161fdc81909
       depends_on:
         - install-golang
+      provides:
+        - sqlc
     - name: install-sqlfluff
       description: Install the SQLFluff SQL linter and formatter
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-sqlfluff.md
-      sha256: 3373baec9657f0e35a62b52bb9b00e939d280f461f9b2922b649d4eac8379b85
+      sha256: 2a69a4cb76ec6406d16f863e6bdb2553c0e7c5ee1db5985dcb48be53edeb4c21
       depends_on:
         - install-pipx
+      provides:
+        - sqlfluff
     - name: install-sqlite
       description: Install the SQLite command-line shell
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-sqlite.md
-      sha256: 80537dd4103af6455f839d58755a4fca958badea77f48662961ccfea3779f76b
+      sha256: f84869e2b72e031f86e59770a17e50bc2ce3aeaf0faf8e8a608ffd544e9fcad4
       depends_on: []
+      provides:
+        - sqlite3
     - name: install-starship
       description: Install the Starship cross-shell prompt
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-starship.md
-      sha256: af18b6792e1213d0ce88a7a6afd9ab0bdbae86acf525f63074d56c866e504ae7
+      sha256: 003353055e1e7953891e34d4cc57a72047ef4ac39efcb2c49872a7306dc8a1e2
       depends_on: []
+      provides:
+        - starship
     - name: install-staticcheck
       description: Install staticcheck, an advanced Go linter
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-staticcheck.md
-      sha256: e40b9e537b5c18acdf720fa4267b8a59b75cbf38cc96753f34ab8dcfbb67cffb
+      sha256: 06af6dd3895b63d069170ff5cf88b0f38fe4caace5f8ee79d1579e7fa150c199
       depends_on:
         - install-golang
+      provides:
+        - staticcheck
     - name: install-stern
       description: Install stern for tailing logs from multiple Kubernetes pods
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-stern.md
-      sha256: e78ef949354c910e6a639d11f98870cbdbbda8a4e547c296e942bb372db21027
+      sha256: b7dc1bf060655e5e43afc47220f4c3ae6230df021bcd24acc3d4a662d90047ba
       depends_on: []
+      provides:
+        - stern
     - name: install-stripe-cli
       description: Install the Stripe command-line interface
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-stripe-cli.md
-      sha256: e97d5599e18dc5bd6692716a927a7916140f2df92a0dccef38a0ca5557a0cc13
+      sha256: 765f13066e380e1692507c792980b2868799934c32e440eefc1793410b46076a
       depends_on: []
+      provides:
+        - stripe
     - name: install-supabase-cli
       description: Install the Supabase command-line interface
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-supabase-cli.md
-      sha256: 378544a16bbc10dd8ae7299918645fc43b36116cfd5028461e70b93bc6d2dc3e
+      sha256: 2d33f276e648e5223f406fe8e5cd56e3ad43e9f3e5f26683f9a789ed02c1bc11
       depends_on: []
+      provides:
+        - supabase
     - name: install-swiftdialog
       description: Install swiftDialog for building user-facing dialogs in management scripts
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-swiftdialog.md
-      sha256: 00e91209d71b5dcfb6ae5a2f5ce9d99d31c18fc01189df030aa895b85464fc88
+      sha256: b80e3e5216a59096759301facdd39b56c4f3ac1fd30c56fd0937fdf61a38b55a
       depends_on: []
+      provides:
+        - dialog
     - name: install-syft
       description: Install Syft for generating software bills of materials
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-syft.md
-      sha256: 49325447c5ed7b758678a2881e3df9acc4dca5a56d063febda0e5d8d5a0e8a49
+      sha256: 3edb8de0319eb173af00781b326c463ac41517286631341e37765b73896f67db
       depends_on: []
+      provides:
+        - syft
     - name: install-tableplus
       description: Install TablePlus, a GUI client for relational and NoSQL databases
       version: 1.0.0
@@ -1385,158 +1724,208 @@ packages:
       description: Install tealdeer, a fast tldr pages client
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-tealdeer.md
-      sha256: 06dad88dc313fd95904b6d8cf54b01c86ca2eb104282322db653d264b0343148
+      sha256: 9267be6ec0067078a3ec0f2f3b8db3a3f71e1a8a73beb385b14351b56a9af4ed
       depends_on: []
+      provides:
+        - tldr
     - name: install-terraform-docs
       description: Install terraform-docs for generating Terraform module documentation
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-terraform-docs.md
-      sha256: f76a0240e9ba63646a20a3a76774075ad28aa7c6420612ca19edc076b6525373
+      sha256: 538dd185a6e29a3251e06fde866ef57e43c48b4456e2baaea77c03385db0fced
       depends_on: []
+      provides:
+        - terraform-docs
     - name: install-terraform
       description: Install HashiCorp Terraform for infrastructure as code
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-terraform.md
-      sha256: d20a8e1107aeeaea84f9743775b967e16ee3c1afc0f4dde890c52f4eba25add7
+      sha256: 679f32392906be1d486903ac7b3eb9a3729fb15ce20bc8b9b94bfca927de1b64
       depends_on: []
+      provides:
+        - terraform
     - name: install-terragrunt
       description: Install Terragrunt for keeping Terraform configurations DRY
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-terragrunt.md
-      sha256: cf48f7c70a42dd0a1621d57138de04780ec7d3e67fe791fea520b93853ae416d
+      sha256: e63ecc90aba408478ec382e02afa02318e8c82043e37dc46b979164251d30fb0
       depends_on:
         - install-terraform
+      provides:
+        - terragrunt
     - name: install-tflint
       description: Install TFLint, a Terraform linter
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-tflint.md
-      sha256: 7ba2b980152e72b0a3372995bd9faa189e9ba7df47329dffc6d06487a5a6421e
+      sha256: af73c4edd88ee4750eda10f47d2f0051d31005fbc11f114ab1cc2c420dc878b2
       depends_on: []
+      provides:
+        - tflint
     - name: install-tfsec
       description: Install tfsec for static analysis of Terraform code
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-tfsec.md
-      sha256: 53b57deec42ccf5c64c471278503ff6983fe3286102caa1233e6b76bdf5c7b68
+      sha256: 48d5578b97e883a31b9b5e6debb084086a3d7f2d9fd55b026146da7c83ec2497
       depends_on: []
+      provides:
+        - tfsec
     - name: install-tilt
       description: Install Tilt for local Kubernetes development loops
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-tilt.md
-      sha256: 3bac2f76ff0904513904ee42451b61408000e443bb41c486d15e3910e47e2f1a
+      sha256: 1e899f8e188e600401fe3d3bfaeaae93d4414ca6150540b34cc28c63f2041a1f
       depends_on:
         - install-kubectl
+      provides:
+        - tilt
     - name: install-tmux
       description: Install tmux, a terminal multiplexer
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-tmux.md
-      sha256: cff63165fa23a00d2dc36d8d8a0282b01cde4a26d65058f479e8ec050f92dc95
+      sha256: b27919df5a08979cdc06658f6e5744c65093315c805af9d3d8c37a3c60f7efde
       depends_on: []
+      provides:
+        - tmux
     - name: install-tokei
       description: Install tokei for counting lines of code by language
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-tokei.md
-      sha256: 8eda53fddbba1645facde1eb5a4885cb8c5b65cdc1a2adf70784c153633bf88f
+      sha256: 7062c2a37d56da3319b32e6de33e73471ea3ff72fd258d049dc55cdcdccfdbc7
       depends_on: []
+      provides:
+        - tokei
     - name: install-tree
       description: Install the tree directory listing utility
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-tree.md
-      sha256: dd03cf5745e35d2251dacbc5ae1b95ebce2d1147877bd01bf889e5a0db1726e7
+      sha256: 65d4efd4690bea2ba38133740a1aec5834996eafdf1f691dd4e00428ee19a506
       depends_on: []
+      provides:
+        - tree
     - name: install-trivy
       description: Install Trivy, a vulnerability scanner for containers and filesystems
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-trivy.md
-      sha256: 81b8c779d32077058264859010f28d1fd4df47162a84e86f48caa45e5d99072d
+      sha256: 4495763b543bccc1d56037bf006e537124b6b808a7b7f839c2c40baf001b1b88
       depends_on: []
+      provides:
+        - trivy
     - name: install-uv
       description: Install uv, an extremely fast Python package and project manager
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-uv.md
-      sha256: d16f3bcaf075921acc596f634f836340ba6ff3bdffcad1e4ce9aed6ea105f4dd
+      sha256: 46e1a81282e7357f8e0ab6fce770c3685ede307bc5b77ce279952206d8927052
       depends_on: []
+      provides:
+        - uv
     - name: install-vale
       description: Install Vale for linting prose and documentation
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-vale.md
-      sha256: fe40963f6cdc241bbb00e8f52cf9cacd9a33d0e2cd9d0d228c1c133dc51a446b
+      sha256: dbd74838f4c472a87c5838006e12b78e4e1a5654baba0833872d984736ff74cc
       depends_on: []
+      provides:
+        - vale
     - name: install-vault-cli
       description: Install the HashiCorp Vault command-line client
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-vault-cli.md
-      sha256: 928026710c2c91fd23a964ae5f37e61e096680c84572fe27d8b204319b91087d
+      sha256: da3d6b8897de879d61db60a3a558757354b2198c57cddd15ce6dbe240200a948
       depends_on: []
+      provides:
+        - vault
     - name: install-vegeta
       description: Install the Vegeta HTTP load testing tool
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-vegeta.md
-      sha256: 4267e7fc8797738067d18c0dfecbb3579da0837167a3dfbf91da7045fcb8fc21
+      sha256: 9b5a0a44877a10232444d0dbffd940a2bc5442fcf59306fe24a08702543ee46c
       depends_on: []
+      provides:
+        - vegeta
     - name: install-vercel-cli
       description: Install the Vercel command-line interface
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-vercel-cli.md
-      sha256: e897c6e24998d9e93294dd837c4f825458a37f4f18f006b348beec98f378a95b
+      sha256: 466708c8e3a6cfe918115fa871044e4ca39ee92f9c7b1592fc45583bd4027ecd
       depends_on:
         - install-nodejs
+      provides:
+        - vercel
     - name: install-watchexec
       description: Install watchexec for running commands on file changes
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-watchexec.md
-      sha256: 84e384e818dfcb6fde3d05c4b56e3d04d82adb0c73a8bb47b7ec1b25994f1d09
+      sha256: 04043955f0400545695c34aeff6bf36555513fca0b744a8d408e58b79fc63de9
       depends_on: []
+      provides:
+        - watchexec
     - name: install-websocat
       description: Install websocat for interacting with WebSocket endpoints
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-websocat.md
-      sha256: 2a41a5d25a805d26f0d2af623ef1e1fd73a877c71a9d4457021d2d1035b4f010
+      sha256: 8d388681b32d1791880cbb4dd0d1da99cab6927fb63a380762483576df9d1c04
       depends_on: []
+      provides:
+        - websocat
     - name: install-wget
       description: Install the wget network downloader
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-wget.md
-      sha256: 6dfc71991a27aee2e5b57286171924660701fb048135bd5f6f4b9b0d9a664d1e
+      sha256: 23892e0c3a5a0bb9c55bd1d4a93312f23b426c7887d6a6ef1f74290682f907ba
       depends_on: []
+      provides:
+        - wget
     - name: install-wrangler
       description: Install Wrangler, the Cloudflare Workers CLI
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-wrangler.md
-      sha256: 745afdc08baabc7c1969360b5b62f573b1bdda1ca16028d595e363076c9f6bf7
+      sha256: 67e84ed8db7a29038b921fcd852eed195c27ff901568255785f5b89ded665c20
       depends_on:
         - install-nodejs
+      provides:
+        - wrangler
     - name: install-yamllint
       description: Install yamllint for checking YAML syntax and style
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-yamllint.md
-      sha256: 2a077d935a58b5fc224a4f2b2f0a8642d4af1676d609d8e1370242674da18b49
+      sha256: 6b37156bfc35c0c91180ea05eb4d59db97b3ac0fa1a05087f6e7d6406c23e7b6
       depends_on:
         - install-pipx
+      provides:
+        - yamllint
     - name: install-yarn
       description: Install the Yarn package manager via corepack
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-yarn.md
-      sha256: 2dbedb603f4da8763994d57d5a25cc4f4527f7037a6d1b6fc9dde2ee752f7c73
+      sha256: 4ad88ba7ad7ecedaecbaf6e955d4772e42bf873a81b9c7a1cc7f2453d7ce3d67
       depends_on:
         - install-nodejs
+      provides:
+        - yarn
     - name: install-yq
       description: Install the yq command-line YAML processor
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-yq.md
-      sha256: e27c85ee5515ad0dde352415174692654aa1b91a974c49cd32e94b1a6ea2f3d8
+      sha256: c7fff362ec3b3850033ea77f87b88a296ed98b324ae82b0fe88ee33465c52962
       depends_on: []
+      provides:
+        - yq
     - name: install-zig
       description: Install the Zig compiler toolchain
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-zig.md
-      sha256: d1395934b2ef301da29a7c602fbcb57ed535bfe7a6ae84e0e7e67f4ec9d991e2
+      sha256: a26f3e042b920d1dcbd23e27626c0e4c562d9c5ff8d835fa0e767a4dc89e8d25
       depends_on: []
+      provides:
+        - zig
     - name: install-zoxide
       description: Install zoxide, a smarter cd command
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/install-zoxide.md
-      sha256: 17a4b34fab3635e1f1bb4b3d3a0f1cd6c910efc9fcecde4d60128921210e3061
+      sha256: 5fd1ef7001923ebd894df73ca989756b4e9867db6e2072d128d2e94365faac9d
       depends_on: []
+      provides:
+        - zoxide
     - name: installed-apps-inventory
       description: Inventory installed applications with versions, sources, and signing status
       version: 1.0.0
@@ -1612,8 +2001,9 @@ packages:
       description: Add a LICENSE file to the project
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/license-adder.md
-      sha256: 2480a47a13d3c02bbfdec2f20c805aa0fbbb1b188928d918b226afa5275789f6
-      depends_on: []
+      sha256: 19f1e56c123d19b1e66a28ba2d8ffd57c7df5df41e63b5ea912fc306ed8619ca
+      depends_on:
+        - install-git
     - name: license-compliance-report
       description: Inventory dependency licenses and flag obligations and conflicts
       version: 1.0.0
@@ -1624,8 +2014,9 @@ packages:
       description: Run the project's configured linters and apply only their safe automatic fixes
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/lint-fix-sweep.md
-      sha256: 25e8fa696098764af65e8552fa8ca4be935b8afa83bcd89167f85888a3c788ed
-      depends_on: []
+      sha256: aeeb4e57221d4e241aa2e621edf5f4ba6e3a0533efa98362bfd3955abe40d4a8
+      depends_on:
+        - install-git
     - name: listening-ports-report
       description: Report which processes are listening on which local ports
       version: 1.0.0
@@ -1636,8 +2027,9 @@ packages:
       description: Report lines of code by language and largest files in the repository
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/loc-report.md
-      sha256: 178e6c19a22a7cfbe14c724f0ee22568b856b41c5108adda828f21edf9dde110
-      depends_on: []
+      sha256: 0d3e774785245c7854e060264944bf090a67351cd8ac149d2eaa38aed4996ba9
+      depends_on:
+        - install-git
     - name: logging-audit
       description: Audit logging for consistency, level discipline, and accidental secret exposure
       version: 1.0.0
@@ -1690,8 +2082,9 @@ packages:
       description: Migrate a legacy .eslintrc configuration to ESLint flat config, verified by running the linter before and after
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/migrate-eslint-config.md
-      sha256: abaaa1876340895f47ed45a75d50b1ac1a3bb6c8015e765358025c02a38e4d35
-      depends_on: []
+      sha256: f345c46da0138487470e542a7c46159b0e2e2eb838e76a7667a0864a0e93e843
+      depends_on:
+        - install-git
     - name: onboarding-guide
       description: Write a new-developer onboarding guide by verifying the setup path end to end
       version: 1.0.0
@@ -1739,26 +2132,30 @@ packages:
       description: Write a pull request description from the actual diff against the base branch
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/pr-description-gen.md
-      sha256: cf4d09f1f5ffb87b46bd434c4a7e77a1f255aa998fc613f77d306c06ee825415
-      depends_on: []
+      sha256: c5b9ac4e2111955d7b7da84b1d7b4ec7a69daf1de0866dd5acd69317f72ab156
+      depends_on:
+        - install-git
     - name: pr-template-gen
       description: Add a GitHub pull request template fitted to the project
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/pr-template-gen.md
-      sha256: 626402eac06d5b42ca4f19319abf5b504cfd2de623803673f64a804410bae73c
-      depends_on: []
+      sha256: b6a123d6a02ee4d63f04880350195d5e1e7b357279b0b87f35258c3296bde4cb
+      depends_on:
+        - install-git
     - name: precommit-hooks
       description: Set up the pre-commit framework with sensible hooks for the project
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/precommit-hooks.md
-      sha256: 503f917bf3987130fe3cdfaa8571cad74d6b05dddca5c4307ff05940f35f1641
-      depends_on: []
+      sha256: a95d0b6c221cdc2293d8d7c3a6c242cc05fab9ec4b1ed6f487b53d0c800f6116
+      depends_on:
+        - install-pre-commit
     - name: prepare-open-source-release
       description: Get a private repository ready to open-source — license, docs, community files, secret sweep — and produce a go/no-go checklist
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/prepare-open-source-release.md
-      sha256: 1dd8c394be7fecbb18a7cfbb73b2a2629cdec4c8d2ea5398f6c79875140d94a1
-      depends_on: []
+      sha256: 918e1f5a54785af09933924bac749e7a8f533968d931b7c192440beb2267d748
+      depends_on:
+        - install-git
     - name: prettier-setup
       description: Add Prettier code formatting to a Node.js project
       version: 1.0.0
@@ -1775,8 +2172,9 @@ packages:
       description: Add accurate status badges to the README
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/readme-badges.md
-      sha256: f31548448e5972a49f2631f9c532acd5cc56ab0f0e37642248f8179844cfa479
-      depends_on: []
+      sha256: 6c6665af159e8f2e83952c4934d952a908102b6a7363d79860ff459f9b96e22d
+      depends_on:
+        - install-git
     - name: readme-writer
       description: Generate a README.md for the current project by inspecting the codebase
       version: 1.0.0
@@ -1787,9 +2185,10 @@ packages:
       description: Run a pre-release checklist and prepare the repository for tagging a version
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/release-checklist.md
-      sha256: 56cd556d5234eb37bbe76f8778013eab96dafa36c126ce3659fe163cd32023e0
+      sha256: acc7381e01a681d834258b12da2986a19e1c0acca20670dfd63f21e833e1b7cd
       depends_on:
         - changelog-gen
+        - install-git
     - name: renovate-config
       description: Add a Renovate configuration for automated dependency updates
       version: 1.0.0
@@ -1825,8 +2224,9 @@ packages:
       description: Scan the working tree and git history for committed secrets
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/secret-scanner.md
-      sha256: 5c1cd7e70afd6b05337c62b031bd52344b5a8537c35731489ecf08b55a17cb5c
+      sha256: 168685248b317596d40848e34c1e6ad8051248f2bd53d1a3abb84c13db90c65d
       depends_on:
+        - install-git
         - install-gitleaks
     - name: security-headers-audit
       description: Audit the web application's HTTP security headers and cookie flags
@@ -1838,14 +2238,16 @@ packages:
       description: Add a SECURITY.md describing supported versions and how to report vulnerabilities
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/security-policy-gen.md
-      sha256: 6b682154192b4da971f36dfd905df258c350453584b835fc4b08197dfbdace99
-      depends_on: []
+      sha256: 891fa4f4aab8e84ea3bad67e51c5a95c785479a8255f8323ac5b8ee3c860b90a
+      depends_on:
+        - install-git
     - name: semver-advisor
       description: Determine the correct next semantic version from the changes since the last release
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/semver-advisor.md
-      sha256: 99532488dc96180b578475fa9f1c25d9c11ad493d3e5aa40146b0433ac51987a
-      depends_on: []
+      sha256: c66819471a6584658eba7ac499bbd80f9e850158737a03a0bef9d02b7af8113a
+      depends_on:
+        - install-git
     - name: setup-adminer
       description: Run Adminer in Docker as a lightweight database web UI
       version: 1.0.0
@@ -2256,8 +2658,9 @@ packages:
       description: Scan the codebase for TODO, FIXME, and HACK comments and summarize them
       version: 1.0.0
       package_url: https://raw.githubusercontent.com/debarshibasak/clawx/master/registry/packages/todo-scanner.md
-      sha256: e01261b332d925ebf5f5d980ca517bf66e891da0361449f1e253b25c3b35f1c8
-      depends_on: []
+      sha256: 33d91161905ae6f119fe765d297cec5e2d7d7275388dc1042b2f09f72bf3f339
+      depends_on:
+        - install-git
     - name: user-accounts-audit
       description: Audit local user accounts, admin rights, and SSH access on this device
       version: 1.0.0

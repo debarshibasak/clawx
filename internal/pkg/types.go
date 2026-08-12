@@ -13,15 +13,21 @@ type PackageParam struct {
 
 // FrontMatter is the YAML header embedded in every package markdown file.
 type FrontMatter struct {
-	Name         string         `yaml:"name"`
-	Version      string         `yaml:"version"`
-	Description  string         `yaml:"description"`
-	Author       string         `yaml:"author"`
-	AuthorEmail  string         `yaml:"author_email"`
-	AllowedTools []string       `yaml:"allowed_tools"`
-	EnvRequired  []string       `yaml:"env_required"`
-	DependsOn    []string       `yaml:"depends_on"`
-	Params       []PackageParam `yaml:"params"`
+	Name         string   `yaml:"name"`
+	Version      string   `yaml:"version"`
+	Description  string   `yaml:"description"`
+	Author       string   `yaml:"author"`
+	AuthorEmail  string   `yaml:"author_email"`
+	AllowedTools []string `yaml:"allowed_tools"`
+	EnvRequired  []string `yaml:"env_required"`
+	DependsOn    []string `yaml:"depends_on"`
+	// Provides lists the executables this package puts on PATH. It lets clawx
+	// treat a dependency as satisfied when the tool is already present on the
+	// system, even if clawx never installed it. Leave empty for packages with
+	// no PATH binary (GUI apps, shell functions) — those fall back to
+	// installed.json alone.
+	Provides []string       `yaml:"provides,omitempty"`
+	Params   []PackageParam `yaml:"params"`
 }
 
 // Package is the fully resolved in-memory representation of a fetched package.
@@ -57,6 +63,7 @@ type RegistryEntry struct {
 	PackageURL  string   `yaml:"package_url" json:"package_url"`
 	SHA256      string   `yaml:"sha256"      json:"sha256"`
 	DependsOn   []string `yaml:"depends_on"  json:"depends_on,omitempty"`
+	Provides    []string `yaml:"provides,omitempty" json:"provides,omitempty"`
 }
 
 // RegistryIndex is the index.yaml served by a registry.

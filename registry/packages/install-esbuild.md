@@ -9,6 +9,8 @@ allowed_tools:
 env_required: []
 depends_on:
   - install-nodejs
+provides:
+  - esbuild
 params: []
 ---
 

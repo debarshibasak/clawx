@@ -8,6 +8,7 @@ allowed_tools:
   - bash
 env_required: []
 depends_on:
+  - install-git
   - install-golang
 params:
   - name: module_path
