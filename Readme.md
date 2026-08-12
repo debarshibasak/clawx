@@ -13,6 +13,37 @@
 [![CI](https://github.com/debarshibasak/clawx/actions/workflows/ci.yml/badge.svg)](https://github.com/debarshibasak/clawx/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/debarshibasak/clawx)](https://github.com/debarshibasak/clawx/releases/latest)
 
+## Install
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/debarshibasak/clawx/master/install.sh | sh
+```
+
+macOS and Linux. The script detects your platform, verifies the release archive
+against the release's `checksums.txt`, and installs to `/usr/local/bin` (falling
+back to `~/.local/bin`) — reporting each step as it goes:
+
+```
+  [1/5] ✔ Detecting platform   darwin/arm64
+  [2/5] ✔ Resolving release    v0.2.2
+  [3/5] ⠹ Downloading release  ███████████░░░░░░░░░░░  52%  1.8M/3.5M
+  [4/5] ✔ Verifying checksum   sha256:cc309ae1c107
+  [5/5] ✔ Installing           /usr/local/bin/clawx
+```
+
+Pin a version with `CLAWX_VERSION=v0.2.2`, change the destination with
+`CLAWX_INSTALL_DIR`, or set `NO_COLOR=1` for plain output (also the default when
+stdout is not a terminal, so CI logs stay clean). From a checkout,
+`make install-latest` runs the same script. See
+[Windows](#windows-powershell) and [other install options](#other-install-options)
+below.
+
+Clawx shells out to an agent CLI, so you also need one of `claude`, `codex`,
+`opencode`, `gemini` or `agy` on your `PATH`. The default is `claude`; select
+another with `CLAWX_PROVIDER`.
+
+---
+
 Reusable, versioned, checksummed tasks for coding agents — run with Claude Code,
 Codex, Gemini CLI, OpenCode, or Antigravity. Search → inspect → approve →
 execute, with a log of everything that ran.
@@ -153,19 +184,7 @@ Alongside those: [`repo-security-review`](registry/packages/repo-security-review
 and 350+ more install, setup, audit, and scaffolding packages in the
 [built-in registry](registry/packages/).
 
-## Install
-
-Install the latest release with one command (macOS and Linux):
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/debarshibasak/clawx/master/install.sh | sh
-```
-
-The script detects your platform, verifies the archive against the release's
-`checksums.txt`, and installs to `/usr/local/bin` (falling back to
-`~/.local/bin`). Pin a version with `CLAWX_VERSION=v0.2.1` or change the
-destination with `CLAWX_INSTALL_DIR`. From a checkout, `make install-latest`
-runs the same script.
+## Other install options
 
 Archives for darwin/linux (amd64, arm64) and windows/amd64 ship with every
 release, alongside a `checksums.txt` — grab one manually from the
@@ -222,10 +241,6 @@ Or build from source:
 go build -o clawx .      # or: make build
 go install .             # or: make install
 ```
-
-Clawx shells out to an agent CLI, so you need one of `claude`, `codex`,
-`opencode`, `gemini` or `agy` on your `PATH`. The default is `claude`; select
-another with `CLAWX_PROVIDER`.
 
 ### Shell completion
 
